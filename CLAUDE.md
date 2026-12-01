@@ -7,8 +7,14 @@ Contenu : Dragon Ball / JoJo façon « Le savais-tu ? », repris de vidéos angl
 ## 1. Texte
 1. Recevoir le lien TikTok de la vidéo.
 2. Récupérer la transcription via **Tokscript**.
-3. Traduire en français et l'envoyer.
-4. Garder le texte traduit **tel quel** (pas d'accroche, d'apport perso ni de boucle ajoutés).
+3. Traduire en français, puis **réécrire le script pour TikTok** (validé le 01/12) et l'envoyer :
+   - **Accroche forte** dans les 2 premières phrases : une affirmation choc + pourquoi on peut croire celui qui parle.
+   - Garder les faits et chiffres de la vidéo d'origine (ne rien inventer), mais reformuler librement : phrases courtes, ton parlé, raisons numérotées, révélation gardée pour le bon moment.
+   - Caler l'ordre du texte sur les images (ce qui est dit doit correspondre à ce qu'on voit à l'écran à ce moment-là).
+   - Supprimer les contradictions et le remplissage de l'original ; finir par une chute claire + question pour les commentaires + appel à s'abonner.
+   - Remplacer les termes anglais par l'équivalent français naturel (ex. « country club » → « club de golf », « club public / privé »).
+   - Longueur : ~290–300 mots (≈ 65–70 s avec la voix Brandon) pour rester au-dessus de 61 s.
+4. Indiquer à l'utilisateur le nombre de crédits Fish Audio consommés pour la voix off.
 
 ## 2. Voix off (Fish Audio) — recette « Bishop/Euphoria » (validée le 17/11, à utiliser pour TOUTES les voix off)
 **Génération**
