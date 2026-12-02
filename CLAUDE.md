@@ -10,6 +10,7 @@ Contenu : Dragon Ball / JoJo façon « Le savais-tu ? », repris de vidéos angl
 3. Traduire en français et l'envoyer.
 4. **Toujours une bonne accroche** : les 2 premières phrases doivent captiver tout de suite (question choc, révélation, « Tu savais que… ? »). Si l'accroche d'origine est faible, la réécrire pour qu'elle soit percutante.
 5. **Aucun mot anglais** : tout traduire en français, y compris les termes de l'anime quand ils ont un nom VF (ex. *power level* → *niveau de puissance*, *fun fact* → *anecdote*, *Stand* garde son nom). Seuls les noms propres et les noms de techniques sans équivalent VF restent tels quels.
+   - Toujours dire **« club de golf »** quand la vidéo dit *country club*.
 6. En dehors de l'accroche, garder le texte traduit fidèle (pas d'apport perso ni de boucle ajoutés).
 
 ## 2. Voix off (Fish Audio) — recette « Bishop/Euphoria » (validée le 17/11, à utiliser pour TOUTES les voix off)
