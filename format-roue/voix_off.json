@@ -1,0 +1,161 @@
+{
+ "voix": "4f2a0684dd0247dda68f339738c780e6 (Le narrateur, Fish Audio s2.1-pro)",
+ "date": "2026-12-04",
+ "clips": [
+  {
+   "nom": "i0",
+   "texte": "La roue bleue a choisi ton sauveur.",
+   "task_id": "06a711f0f1fb4c7e9d2c373685ebca93"
+  },
+  {
+   "nom": "i1",
+   "texte": "La roue rouge a choisi... ton cauchemar.",
+   "task_id": "79020120f12f43dc87612baccd4aa40a"
+  },
+  {
+   "nom": "i2",
+   "texte": "[emphasis] L'Enfant Scellé... contre le Roi Maudit.",
+   "task_id": "de959200fe144b72bb21534c7ec87a34"
+  },
+  {
+   "nom": "i3",
+   "texte": "[whispering] Survivras-tu ?",
+   "task_id": "597e8198b3fd47b0aa54e22caa541c0d"
+  },
+  {
+   "nom": "s0",
+   "texte": "Il est trois heures dix-sept.",
+   "task_id": "0d01f968d6dc4cfcb365ab581da4f8fd"
+  },
+  {
+   "nom": "s1",
+   "texte": "Tu gardes ta petite sœur chez ta grand-mère.",
+   "task_id": "ee535f55b86d4b4fa35a5e879ea56063"
+  },
+  {
+   "nom": "s2",
+   "texte": "[soft] Dehors... les oiseaux se taisent.",
+   "task_id": "526ca283b9cb4a948da89834156e8bab"
+  },
+  {
+   "nom": "s3",
+   "texte": "Ta sœur sort une boîte du grenier.",
+   "task_id": "b6bd035c23ab4d1090f156d9631571fa"
+  },
+  {
+   "nom": "s4",
+   "texte": "Dedans... un doigt noir, couvert de marques.",
+   "task_id": "c458400c3d5b4dd3a555ee4dd6473b81"
+  },
+  {
+   "nom": "s5",
+   "texte": "Elle chuchote : [whispering] il me parle.",
+   "task_id": "79723817ff6c4e36ae69395b7fdcbde4"
+  },
+  {
+   "nom": "s6",
+   "texte": "[soft] Les lampes s'éteignent... une par une.",
+   "task_id": "37611cb310ef49dab8b6bb6f8b7d7293"
+  },
+  {
+   "nom": "s7",
+   "texte": "Des marques noires rampent sur sa joue.",
+   "task_id": "7c0292f1695149c5920d06328bd7ff6a"
+  },
+  {
+   "nom": "s8",
+   "texte": "[emphasis] Le Roi Maudit.",
+   "task_id": "1b07623918ac41e889904a58090bd231"
+  },
+  {
+   "nom": "s9",
+   "texte": "Quatre yeux s'ouvrent sur son visage.",
+   "task_id": "ed1a5b4e51ac44e8aebe4851c7827736"
+  },
+  {
+   "nom": "s10",
+   "texte": "Une bouche s'ouvre dans sa main. [angry] Elle te mord !",
+   "task_id": "94e79b4096b54a1b8edab219f3c0d547"
+  },
+  {
+   "nom": "s11",
+   "texte": "Trois coups à la porte.",
+   "task_id": "fc12b3296a2c4f17bc30cd4e54f2113a"
+  },
+  {
+   "nom": "s12",
+   "texte": "Grand-mère disait : [whispering] si le bois est chaud... ouvre.",
+   "task_id": "9834b5faf1c749fc8ba89647b2550e37"
+  },
+  {
+   "nom": "s13",
+   "texte": "[emphasis] Le bois est brûlant.",
+   "task_id": "b8bcb4ffbfac47fc862078be50a11b74"
+  },
+  {
+   "nom": "s14",
+   "texte": "Un garçon... un sceau sur le ventre.",
+   "task_id": "1ddf3bbd113c4b408108c11d89913b7c"
+  },
+  {
+   "nom": "s15",
+   "texte": "[emphasis] L'Enfant Scellé.",
+   "task_id": "a7517e8b4c774df0b3f84b3c6f00c3a5"
+  },
+  {
+   "nom": "s16",
+   "texte": "Le Roi Maudit ricane : [chuckling] toi aussi... tu portes un monstre.",
+   "task_id": "3f36164f3a7d43118cca6813afd70bfb"
+  },
+  {
+   "nom": "s17",
+   "texte": "[angry] L'Enfant arrache son sceau !",
+   "task_id": "ff6eb47fda9c438798edafbb9e1c4723"
+  },
+  {
+   "nom": "s18",
+   "texte": "[emphasis] Neuf queues de feu envahissent la maison !",
+   "task_id": "a2cc4752be6e41abaa8917dcf195838e"
+  },
+  {
+   "nom": "s19",
+   "texte": "Le Roi Maudit quitte ta sœur pour posséder le renard.",
+   "task_id": "c9254195d5784356a873fe1a0b72a495"
+  },
+  {
+   "nom": "s20",
+   "texte": "[whispering] Mais on ne possède pas un démon.",
+   "task_id": "66fac46e6c8b487688dadc131ac441bb"
+  },
+  {
+   "nom": "s21",
+   "texte": "[angry] Le renard le dévore !",
+   "task_id": "1cb8f5382921405c8081ea4707fc665d"
+  },
+  {
+   "nom": "s22",
+   "texte": "[soft] Silence... Tu as survécu.",
+   "task_id": "35ff509cb4eb463faf1df0ea98064828"
+  },
+  {
+   "nom": "s23",
+   "texte": "[soft] Ta sœur dort. Les marques ont disparu.",
+   "task_id": "2b3caf3549534f69a566ce358957845a"
+  },
+  {
+   "nom": "s24",
+   "texte": "Mais la morsure sur ta main...",
+   "task_id": "5ae790c1cdc94e25b2a75dc1ff4b145a"
+  },
+  {
+   "nom": "s25",
+   "texte": "devient une bouche.",
+   "task_id": "29345680a50f400bbca05de2d0edba11"
+  },
+  {
+   "nom": "s26",
+   "texte": "Et elle chuchote : [whispering] plus que dix-neuf.",
+   "task_id": "4e29f5ebb4a04e138bfbe48042631dfb"
+  }
+ ]
+}

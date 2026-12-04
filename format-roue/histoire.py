@@ -54,8 +54,41 @@ SCRIPT = [
     ("Ta sœur dort. Les marques ont disparu.", "dort", {}),
     ("Mais la morsure sur ta main…", "twist", {}),
     ("…devient une bouche.", "twist", {}),
-    ("Elle chuchote : plus que dix-neuf.", "twist", {}),
+    ("Et elle chuchote : plus que dix-neuf.", "twist", {}),
 ]
+# --------------------------------------------------------------------------- voix off (Fish Audio)
+VOIX_DIR = os.environ.get("VOIX_DIR", "/tmp/claude-0/s/139923027966/scratchpad/voix/clips")
+SILENCE = ("silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.025:stop_periods=-1:"
+           "stop_duration=0.06:stop_threshold=-42dB:stop_silence=0.05")
+CHAINE = ("highpass=f=90,equalizer=f=220:t=q:w=1:g=-3.5,equalizer=f=500:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=3.5,"
+          "highshelf=f=8500:g=4,afftdn=nr=8,deesser,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=150,"
+          "loudnorm=I=-13:TP=-1.5:LRA=11")
+
+def _clip(nom):
+    """Clip de voix sans blancs (télécharge depuis Fish Audio si absent ; voir voix_off.json)."""
+    wav = os.path.join(VOIX_DIR, nom + ".wav")
+    if not os.path.exists(wav):
+        import json
+        man = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "voix_off.json")))
+        tid = next(c_["task_id"] for c_ in man["clips"] if c_["nom"] == nom)
+        os.makedirs(VOIX_DIR, exist_ok=True); mp3 = os.path.join(VOIX_DIR, "raw_" + nom + ".mp3")
+        url = None
+        for jour in (man["date"],):
+            url = f"https://platform.r2.fish.audio/tasks/{jour}/{tid}.mp3"
+        subprocess.run(["curl", "-s", "-o", mp3, url], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", SILENCE, "-ac", "1", "-ar", "44100", wav], check=True)
+    w = wave.open(wav)
+    return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+
+try:
+    VOIX = {n: _clip(n) for n in ["i0", "i1", "i2", "i3"] + [f"s{k}" for k in range(27)]}
+except Exception as ex:  # pas de voix : version texte seul
+    print("voix off indisponible :", ex); VOIX = {}
+
+def _syll(w):
+    import re
+    return max(1, len(re.findall(r"[aeiouyàâéèêëîïôûùœ]+", w.lower())))
+
 FIN = 1.8           # queue noire finale
 MOT = 0.29          # secondes par mot (débit d'une voix posée)
 
@@ -66,10 +99,20 @@ def _mots(s):
 def chronologie():
     beats, t, prev = [], 0.0, None
     for i, (txt, sc, op) in enumerate(SCRIPT):
-        n = len(_mots(txt))
-        d = 2.2 if op.get("rev") else 0.32 + MOT * n
-        if txt.endswith("."): d += 0.08
-        beats.append(dict(i=i, txt=txt, sc=sc, op=op, t0=t, d=d))
+        mots = _mots(txt); n = len(mots)
+        v = VOIX.get(f"s{i}")
+        if v is not None:
+            dv = len(v) / 44100; v0 = 0.25 if op.get("rev") else 0.12
+            d = max(2.2, dv + 0.9) if op.get("rev") else dv + v0 + 0.26
+            # temps de chaque mot dans la voix (syllabes + petites pauses sur la ponctuation)
+            pw = [_syll(w) + (0.8 if w[-1] in ".,:;!?…" else 0) for w in mots]; tot = sum(pw); x = v0; mt = []
+            for w_, p_ in zip(mots, pw):
+                l = dv * p_ / tot; mt.append((x, x + l * (_syll(w_) / p_))); x += l
+        else:
+            d = 2.2 if op.get("rev") else 0.32 + MOT * n
+            if txt.endswith("."): d += 0.08
+            v0, mt = 0.1, None
+        beats.append(dict(i=i, txt=txt, sc=sc, op=op, t0=t, d=d, v0=v0, mt=mt))
         t += d
     # temps de début de chaque scène + index du beat dans la scène
     s0, k = 0.0, 0
@@ -103,13 +146,18 @@ def _groupes(txt):
 def sous_titre(c, b, bt):
     """Une ligne de 2–3 mots, Anton capitales, contour noir épais, mot courant en jaune."""
     grp = _groupes(b["txt"]); mots = sum(grp, [])
-    dm = (b["d"] - 0.35) / len(mots)
-    i = min(len(mots) - 1, max(0, int((bt - 0.1) / dm)))
+    if b.get("mt"):
+        mt = b["mt"]; i = 0
+        for k_, (a_, _) in enumerate(mt):
+            if bt >= a_ - 0.03: i = k_
+    else:
+        dm = (b["d"] - 0.35) / len(mots); mt = [(0.1 + k_ * dm, 0) for k_ in range(len(mots))]
+        i = min(len(mots) - 1, max(0, int((bt - 0.1) / dm)))
     j = 0
     for g in grp:
         if i < j + len(g): break
         j += len(g)
-    debut = 0.1 + j * dm
+    debut = mt[j][0]
     pop = 1 + 0.18 * (1 - SEL.ease((bt - debut) / 0.12))
     size = 104
     c.save(); c.select_font_face(SOUS); c.set_font_size(size)
@@ -1635,10 +1683,36 @@ def audio_complet(path, cb, cr):
         hr[:, ch] += 0.2 * np.fft.irfft(np.fft.rfft(h[:, ch], L) * np.fft.rfft(ir, L), L)[:len(h)].astype(np.float32)
     hr /= max(1e-6, np.abs(hr).max())
     a[off:] += np.tanh(hr * 1.6) / np.tanh(1.6) * 0.9
+    if VOIX:
+        a = mix_voix(a, sr)
     fin = int(0.6 * sr); a[-fin:] *= np.linspace(1, 0, fin)[:, None]
     a /= max(1e-6, np.abs(a).max()) / 0.95
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a * 32767).astype(np.int16).tobytes())
+
+
+T_INTRO = {"i0": 0.5, "i1": 2.35, "i2": 5.75, "i3": None}
+
+def mix_voix(a, sr):
+    """Place la voix (intro sur la roue + histoire), applique la chaîne Bishop/Euphoria, baisse les bruitages sous la voix."""
+    v = np.zeros(len(a), np.float32)
+    def pose(t0, sig):
+        i = int(t0 * sr); n = min(len(sig), len(v) - i); v[i:i + n] += sig[:n]
+    for k, t0 in T_INTRO.items():
+        pose(t0 if t0 is not None else R.T_IMPACT + 0.4, VOIX[k])
+    for b in BEATS:
+        pose(R.DUR + b["t0"] + b["v0"], VOIX[f"s{b['i']}"])
+    tmp_in, tmp_out = "/tmp/claude-0/s/139923027966/scratchpad/voix/_v.wav", "/tmp/claude-0/s/139923027966/scratchpad/voix/_v2.wav"
+    with wave.open(tmp_in, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp_in, "-af", CHAINE, "-ar", str(sr), tmp_out], check=True)
+    w = wave.open(tmp_out); vt = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    vt = np.pad(vt, (0, max(0, len(a) - len(vt))))[:len(a)]
+    env = np.convolve(np.abs(vt), np.ones(int(0.05 * sr)) / int(0.05 * sr), mode="same")
+    duck = 1 - 0.55 * np.clip(env / 0.03, 0, 1)
+    duck = np.convolve(duck, np.ones(int(0.12 * sr)) / int(0.12 * sr), mode="same")
+    a = a / max(1e-6, np.abs(a).max()) * 0.42 * duck[:, None] + vt[:, None]
+    return np.tanh(a * 1.15) / np.tanh(1.15)
 
 
 # --------------------------------------------------------------------------- rendu
@@ -1676,7 +1750,7 @@ def render(out, cb=8, cr=8, nproc=4):
         for s in segs: f.write(f"file '{os.path.abspath(s[0])}'\n")
     wav = out + ".wav"; audio_complet(wav, cb, cr)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav,
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
+                    "-c:v", "copy", "-af", "loudnorm=I=-13:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
     for s in segs: os.remove(s[0])
     os.remove(lst); os.remove(wav)
 
