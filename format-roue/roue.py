@@ -14,9 +14,11 @@ BLEUE = renommer(cartes.BLEUE + anime.BLEUE_PLUS)
 ROUGE = renommer(cartes.ROUGE + anime.ROUGE_PLUS)
 from fond import fond, ligne_energie, badge_vs
 from typo import titre_fx, texte_simple, GOTH, METAL
+import selection as SEL
 
 W, H, FPS = 1080, 1920, 30
-DUR, SPIN = 7.0, 4.3
+DUR, SPIN = 8.5, 4.3
+T_FINAL = SPIN + 0.6 + 1.4
 STEP = 236
 BLEU, ROUGE_C = (0.25, 0.55, 1), (0.95, 0.15, 0.2)
 
@@ -60,16 +62,43 @@ def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
     texte_simple(c, petit, W / 2, y0 + 108, 64, font=GOTH, fill=(0.93, 0.93, 0.97), sw=9, glow=col, spacing=6)
     titre_fx(c, grand, W / 2, y0 + 212, 118, "glace" if col is BLEU else "sang", t, maxw=1000, seed=int(y0))
     # cartes (les plus éloignées d'abord)
+    rouge = col is not BLEU
     n = len(liste); f = offset / STEP; base = math.floor(f)
+    sel = round(f) % n
+    dim = 1 - 0.85 * SEL.ease(choc / 0.4) if choc is not None else 1.0
+    grossit = 1 + 0.1 * SEL.back_out(choc / 0.45) if choc is not None else 1.0
     ks = sorted(range(-4, 5), key=lambda k: -abs(base + k - f))
     for k in ks:
         i = base + k; d = i - f
-        sc = 1 - 0.16 * min(abs(d), 1.5)
+        choisie = choc is not None and abs(d) < 0.01
+        sc = (1 - 0.16 * min(abs(d), 1.5)) * (grossit if choisie else 1)
         x = W / 2 + d * STEP
         c.save(); c.translate(x, cy + CARD_H / 2 + 12 * min(abs(d), 2)); c.scale(sc, sc)
         c.translate(-CARD_W / 2, -CARD_H / 2)
-        carte(c, liste[i % n], i % n, col, t + i * 1.3, actif=max(0.4, 1 - 0.45 * min(abs(d), 1.4)))
+        actif = max(0.4, 1 - 0.45 * min(abs(d), 1.4))
+        if choisie:
+            SEL.halo_carte(c, rouge, liste[sel][4], min(1, choc / 0.25), t)
+        else:
+            actif = max(0.1, actif * dim)
+        carte(c, liste[i % n], i % n, col, t + i * 1.3, actif=actif)
+        if choisie:
+            SEL.liseré(c, rouge, liste[sel][4], min(1, choc / 0.25), t)
+            if rouge:
+                SEL.griffes(c, choc, t)
         c.restore()
+    if choc is not None:
+        ccx, ccy = W / 2, cy + CARD_H / 2
+        if rouge:  # crânes qui surgissent autour de la carte
+            for j, (dx, dy, sz) in enumerate(((-205, -150, 0.95), (175, -175, 1.15), (300, -95, 0.85))):
+                SEL.crane(c, ccx + dx, ccy + dy, sz, t, (choc - 0.35 - j * 0.15) / 0.3, j)
+        else:
+            SEL.etincelles(c, ccx, ccy, choc, t, liste[sel][4])
+        # étiquette « 09 - NOM »
+        ke = SEL.back_out((choc - 0.2) / 0.35)
+        fin = 0.0
+        if ke > 0 and fin < 1:
+            SEL.ligne_mixte(c, [(f"{sel + 1:02d} - ", (1, 1, 1), col), (liste[sel][0].upper(), (1, 1, 1), col)],
+                            W / 2, y0 + (858 if not rouge else 832), 52, 900, scale=ke * (1 - fin * 0.15), sw=9)
     # cadre de sélection à coins + flèches
     pulse = 1 if not gagne else 0.55 + 0.45 * math.sin(t * 14)
     x0, x1, y1, y2 = W / 2 - CARD_W / 2 - 28, W / 2 + CARD_W / 2 + 28, cy - 30, cy + CARD_H + 26
@@ -98,10 +127,11 @@ def frame(c, t, cible_b, cible_r):
                         SPIN + 0.6 if t > SPIN + 0.6 else 0, v(t - 0.6)); c.restore()
     ligne_energie(c, H / 2, t)
     badge_vs(c, W / 2, H / 2, t, lambda c, s, x, y, sz, fill: texte_simple(c, s, x, y, sz * 0.95, font=METAL, fill=fill))
-    if t > SPIN + 0.9:
-        k = back_out((t - SPIN - 0.9) / 0.35)
-        texte_simple(c, "La roue rouge a choisi", W / 2, H - 150, 74, font=GOTH, fill=(1, 1, 1), sw=11, scale=k)
-        titre_fx(c, "TON CAUCHEMAR", W / 2, H - 70, 70, "sang", t, maxw=980, scale=k, seed=99)
+    if t > T_FINAL:
+        k = back_out((t - T_FINAL) / 0.4)
+        nb = BLEUE[cible_b % len(BLEUE)][0].upper(); nr = ROUGE[cible_r % len(ROUGE)][0].upper()
+        SEL.ligne_mixte(c, [(nb, (0.55, 0.8, 1), (0.3, 0.6, 1)), ("  VS  ", (1, 1, 1), None), (nr, (1, 0.22, 0.25), (1, 0.05, 0.08))],
+                        W / 2, H - 48, 66, 1030, scale=k, sw=11)
 
 
 SONS = os.environ.get("SONS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sons"))
@@ -137,6 +167,15 @@ def sfx(path, cible_b, cible_r):
             add(tk, _pitch(tic, hauteur * rnd.uniform(0.97, 1.03)), g, pan)
     hit_b = _son(648534); add(SPIN - 1.748, hit_b, 0.9, -0.15)     # impact aligné sur l'arrêt bleu
     hit_r = _son(222517); add(SPIN + 0.6 - 0.325, hit_r, 0.95, 0.15)  # impact aligné sur l'arrêt rouge
+    stop_r = SPIN + 0.6
+    add(SPIN + 0.05, _son(562292), 0.7, -0.2)                       # étincelles sacrées (bleu)
+    add(stop_r + 0.15 - 0.16, _son(323526), 0.9, 0.2)               # griffures (rouge)
+    for j, d in enumerate((0.22, 0.29)):
+        add(stop_r + d - 0.16, _pitch(_son(118792), 0.9 + 0.1 * j), 0.6, 0.25)
+    pop = _son(245646)
+    for j in range(3):                                              # crânes qui surgissent
+        add(stop_r + 0.35 + j * 0.15, _pitch(pop, 0.62 - 0.06 * j), 0.75, (-0.4, 0.2, 0.5)[j])
+    add(T_FINAL - 0.2, _pitch(_son(169727), 1.3)[int(0.6 * sr):], 0.5)  # souffle sur le titre final
     fade = int(0.6 * sr); a[-fade:] *= np.linspace(1, 0, fade)[:, None]
     a /= max(1e-6, np.abs(a).max()) / 0.89
     with wave.open(path, "wb") as w:
