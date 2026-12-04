@@ -29,39 +29,35 @@ BLEU_NUIT = (0.35, 0.5, 1)
 # (texte affiché, scène, options) — options : rev = révélation (titre à la place du sous-titre)
 SCRIPT = [
     ("Il est trois heures dix-sept.", "maison", {}),
-    ("Tu gardes ta petite sœur chez ta grand-mère, au fond de la forêt.", "maison", {}),
-    ("Dehors, tous les oiseaux se taisent.", "maison", {}),
-    ("Ta sœur descend du grenier avec une vieille boîte.", "grenier", {}),
-    ("Dedans, un doigt. Noir. Sec. Couvert de marques.", "boite", {}),
+    ("Tu gardes ta petite sœur chez ta grand-mère.", "maison", {}),
+    ("Dehors, les oiseaux se taisent.", "maison", {}),
+    ("Ta sœur sort une boîte du grenier.", "grenier", {}),
+    ("Dedans, un doigt noir couvert de marques.", "boite", {}),
     ("Elle chuchote : il me parle.", "boite", {}),
     ("Les lampes s'éteignent, une par une.", "salon", {}),
-    ("Des marques noires rampent sur sa joue.", "visage", {"marques": 1}),
+    ("Des marques noires rampent sur sa joue.", "visage", {}),
     ("Le Roi Maudit.", "rev_roi", {"rev": True}),
-    ("Elle sourit. Mais ce n'est plus sa voix.", "visage2", {"sourire": 1}),
-    ("Quatre yeux s'ouvrent sur son visage.", "visage2", {"sourire": 1, "yeux": 1}),
-    ("Tu essaies de lui arracher la boîte.", "mains", {}),
-    ("Une bouche s'ouvre dans sa main. Elle te mord.", "mains", {}),
-    ("Puis, trois coups à la porte.", "porte", {}),
+    ("Quatre yeux s'ouvrent sur son visage.", "visage2", {}),
+    ("Une bouche s'ouvre dans sa main. Elle te mord.", "morsure", {}),
+    ("Trois coups à la porte.", "porte", {}),
     ("Grand-mère disait : si le bois est chaud, ouvre.", "porte", {}),
     ("Le bois est brûlant.", "porte", {}),
-    ("Un garçon. Des bandages. Un sceau sur le ventre.", "porte", {}),
+    ("Un garçon, un sceau sur le ventre.", "porte", {}),
     ("L'Enfant Scellé.", "rev_enfant", {"rev": True}),
-    ("Le Roi Maudit éclate de rire : toi aussi, tu portes un monstre.", "face", {}),
+    ("Le Roi Maudit ricane : toi aussi, tu portes un monstre.", "face", {}),
     ("L'Enfant arrache son sceau.", "sceau", {}),
-    ("Neuf queues de feu remplissent la maison.", "renard", {}),
-    ("Le Roi Maudit quitte le corps de ta sœur.", "fumee", {}),
-    ("Il veut le renard. Il saute dedans.", "fumee", {}),
+    ("Neuf queues de feu envahissent la maison.", "renard", {}),
+    ("Le Roi Maudit quitte ta sœur pour posséder le renard.", "fumee", {}),
     ("Mais on ne possède pas un démon.", "yeux", {}),
     ("Le renard le dévore.", "machoires", {}),
-    ("L'Enfant recolle son sceau. Ses mains tremblent.", "recolle", {}),
     ("Silence. Tu as survécu.", "aube", {}),
     ("Ta sœur dort. Les marques ont disparu.", "dort", {}),
-    ("Mais ta main… celle qu'elle a mordue…", "twist", {}),
-    ("…se referme en forme de bouche.", "twist", {}),
-    ("Et elle chuchote : plus que dix-neuf.", "twist", {}),
+    ("Mais la morsure sur ta main…", "twist", {}),
+    ("…devient une bouche.", "twist", {}),
+    ("Elle chuchote : plus que dix-neuf.", "twist", {}),
 ]
-FIN = 2.2           # queue noire finale
-MOT = 0.34          # secondes par mot (débit d'une voix posée)
+FIN = 1.8           # queue noire finale
+MOT = 0.29          # secondes par mot (débit d'une voix posée)
 
 
 def _mots(s):
@@ -71,8 +67,8 @@ def chronologie():
     beats, t, prev = [], 0.0, None
     for i, (txt, sc, op) in enumerate(SCRIPT):
         n = len(_mots(txt))
-        d = 2.3 if op.get("rev") else 0.5 + MOT * n
-        if txt.endswith("."): d += 0.15
+        d = 2.2 if op.get("rev") else 0.32 + MOT * n
+        if txt.endswith("."): d += 0.08
         beats.append(dict(i=i, txt=txt, sc=sc, op=op, t0=t, d=d))
         t += d
     # temps de début de chaque scène + index du beat dans la scène
@@ -90,7 +86,7 @@ IMPACTS = []        # instants (temps histoire) des chocs visuels -> aberration 
 for b in BEATS:
     if b["op"].get("rev"): IMPACTS.append(b["t0"])
 _t = {b["sc"] + str(b["k"]): b for b in BEATS}
-IMPACTS += [_t["mains1"]["t0"] + 0.55 * _t["mains1"]["d"], _t["sceau0"]["t0"] + 0.45 * _t["sceau0"]["d"],
+IMPACTS += [_t["morsure0"]["t0"] + 0.55 * _t["morsure0"]["d"], _t["sceau0"]["t0"] + 0.45 * _t["sceau0"]["d"],
             _t["renard0"]["t0"], _t["machoires0"]["t0"] + 0.45 * _t["machoires0"]["d"]]
 
 
@@ -1009,11 +1005,391 @@ def sc_fin(c, tf):
         titre_fx(c, "19", W / 2, 900, 420, "sang", tf, scale=0.9 + 0.1 * a, seed=9)
 
 
+# =========================================================================== scènes v2 (décors détaillés)
+import decors as D
+from fx import veines
+
+def _arbre_corbeaux(c, t, s=1.0, ox=0, oy=0, tete=0.0, yeux=0.0):
+    c.save(); c.translate(ox, oy); c.scale(s, s)
+    c.set_source_rgb(0.0, 0.0, 0.01); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_width(70); c.move_to(110, H); c.curve_to(140, 1300, 70, 900, 150, 520); c.stroke()
+    c.set_line_width(26); c.move_to(140, 640); c.curve_to(300, 610, 420, 640, 560, 600); c.stroke()
+    c.set_line_width(14); c.move_to(420, 630); c.line_to(500, 520); c.move_to(150, 560); c.line_to(60, 420); c.stroke()
+    c.set_line_width(6)
+    for x0, y0, x1, y1 in ((500, 520, 540, 470), (60, 420, 30, 360), (300, 620, 330, 560), (230, 625, 200, 570)):
+        c.move_to(x0, y0); c.line_to(x1, y1); c.stroke()
+    for i, cx_ in enumerate((240, 330, 430, 520)):
+        tt = min(1, max(0, tete * 1.6 - i * 0.2))
+        corbeau(c, cx_, 590 - 4 * (i % 2) + 2 * math.sin(t * 2 + i), 1.25, t, tt, yeux * tt)
+    c.restore()
+
+def sc_maison(c, e):
+    st, k, bt, t = e["st"], e["k"], e["bt"], e["t"]
+    fl = D.eclair_flash(t, (0.35, 5.9))
+    if k < 2:
+        cam_y = 160 - 70 * min(st, 3)                      # la caméra descend du ciel vers la maison
+        z = 1.0 + (0.5 * SEL.ease(bt / e["d"]) if k == 1 else 0.02 * bt)   # beat 2 : on fonce vers la fenêtre
+        c.save(); cam(c, z, 375, 1205 + cam_y * 0.6)
+        D.maison_nuit(c, t, cam_y, fl)
+        if fl > 0.3: D.eclair_ciel(c, 260, -50, 700, t, 3, fl)
+        D.fenetres_maison(c, t, cam_y)
+        AMB.brouillard(c, 1250, 500, (0.5, 0.6, 1), t, a=0.45, vit=18, seed=21)
+        c.restore()
+        _arbre_corbeaux(c, t, 1.0, -40 - 20 * st, 0)
+        D.pluie(c, t, 0.8, y_sol=1500)
+        if k == 0:  # l'heure
+            a = min(1, bt / 0.3) * (1 if e["u"] < 0.85 else (1 - e["u"]) / 0.15)
+            if math.sin(t * 23) > 0.9:
+                for dx, col in ((-8, (1, 0, 0.3)), (8, (0, 0.8, 1))):
+                    texte_simple(c, "3:17", W / 2 + dx, 620, 300, font=METAL, fill=col, alpha=0.5 * a)
+            texte_simple(c, "3:17", W / 2, 620, 300, font=METAL, fill=(1, 0.2, 0.2), sw=14, glow=(1, 0, 0), alpha=a,
+                         scale=1 + 0.06 * abs(math.sin(t * math.pi)) ** 8)
+    else:  # gros plan sur les corbeaux qui se retournent
+        D.flou_fond(c, lambda cc: (D.maison_nuit(cc, t, 0, fl), D.fenetres_maison(cc, t, 0)), sigma=18, assombrir=0.3)
+        tete = SEL.ease((bt - 0.5) / 0.5)
+        c.save(); cam(c, 1.0 + 0.03 * bt, 540, 700)
+        _arbre_corbeaux(c, t, 2.3, -380, -420, tete, tete)
+        c.restore()
+        D.pluie(c, t, 1.0, seed=3)
+    AMB.cendres(c, t)
+    if fl: c.set_source_rgba(0.8, 0.85, 1, 0.25 * fl); c.paint()
+
+def sc_grenier(c, e):
+    bt, t, d = e["bt"], e["t"], e["d"]
+    c.save(); cam(c, 1.05 + 0.04 * bt, 540, 1100, dx=-30 * bt / d)
+    D.grenier(c, t, dx=10 * math.sin(t * 0.3))
+    fl = 1 + 0.12 * math.sin(t * 17) * math.sin(t * 5)
+    c.save(); c.translate(700, 1560); c.scale(3, 3); C_bougie(c, 0, 0, 40, t); c.restore()
+    lueur(c, 700, 1400, 520 * fl, (1, 0.6, 0.25), 0.3)
+    p = SEL.ease(bt / d)  # elle sort de l'ombre et avance vers nous
+    fille_pied(c, 330 + 80 * p, 1500 + 160 * p, 1.2 + 0.5 * p, t, lueur_boite=0.5 + 0.4 * math.sin(t * 3), rim=(1, 0.65, 0.35))
+    c.restore()
+    AMB.brouillard(c, 1400, 500, (0.8, 0.6, 0.5), t, a=0.3, seed=22)
+    AMB.cendres(c, t)
+
+_MURMURES = ("ouvre-moi", "libère-moi", "il me parle", "nourris-moi", "un doigt...", "rends-moi")
+
+def sc_boite(c, e):
+    st, k, bt, t = e["st"], e["k"], e["bt"], e["t"]
+    D.flou_fond(c, lambda cc: D.grenier(cc, t), sigma=16, assombrir=0.55)
+    c.save(); c.translate(540, 1100); c.rotate(0.03 * math.sin(st * 0.6)); c.translate(-540, -1100)
+    cam(c, 1.0 + 0.05 * st, 540, 1100)
+    D.bois(c, -100, 1420, W + 200, 700, (0.16, 0.09, 0.05), 5, sens=1, planches=5)  # sol
+    c.set_source_rgba(0, 0, 0, 0.4); c.rectangle(-100, 1420, W + 200, 700); c.fill()
+    for x, y, hh, ph in ((170, 1600, 60, 0), (900, 1580, 45, 2), (300, 1720, 30, 4), (800, 1760, 70, 1)):  # bougies
+        c.save(); c.translate(x, y); c.scale(2.2, 2.2); C_bougie(c, 0, 0, hh, t + ph); c.restore()
+        lueur(c, x, y - hh * 2.2, 260, (1, 0.6, 0.25), 0.25)
+    lu = 0.6 + 0.4 * math.sin(t * 4) + 0.5 * k
+    tic = (math.sin(t * 17) * max(0, math.sin(t * 2.3)) ** 6) if k == 1 else 0.0
+    boite(c, 540, 1420, 600, 380, SEL.ease(st / 0.6), t, lueur=min(1, lu))
+    lev = SEL.ease((st - 0.3) / 0.8)
+    doigt(c, 560, 1270 - 330 * lev + 12 * math.sin(t * 1.3), 1.35 * (0.6 + 0.4 * lev), 1.25 + 0.05 * math.sin(t), t, lueur=lu * lev, tic=tic)
+    c.restore()
+    if k == 1:
+        rnd = random.Random(9)
+        for i in range(14):  # volutes rouges
+            p = (t * 0.35 + rnd.random()) % 1
+            lueur(c, 540 + rnd.uniform(-200, 200) + 60 * math.sin(t * 2 + i), 1000 - 650 * p, 60 + 70 * p, (0.9, 0.05, 0.08), 0.35 * (1 - p))
+        for i, m in enumerate(_MURMURES):  # murmures qui flottent
+            p = (t * 0.25 + i / len(_MURMURES)) % 1
+            x = 540 + 380 * math.sin(i * 2.3 + t * 0.4); y = 1150 - 800 * p
+            texte_simple(c, m, x, y, 46 + 10 * (i % 3), font=GOTH, fill=(1, 0.3, 0.3), glow=(0.8, 0, 0.05), alpha=0.5 * math.sin(math.pi * p))
+    AMB.cendres(c, t)
+
+def sc_salon(c, e):
+    u, t, bt, d = e["u"], e["t"], e["bt"], e["d"]
+    seuils = (0.2, 0.42, 0.64)
+    eteintes = sum(1 for s in seuils if u >= s)
+    lum = 1 - eteintes / 3
+    c.save(); cam(c, 1.02 + 0.08 * SEL.ease(bt / d), 540, 1000)
+    D.salon(c, t)
+    c.set_source_rgba(0, 0, 0, 0.55 * (1 - lum)); c.paint()
+    for k_, (x, y, w, h) in enumerate(D.PORTRAITS):  # les portraits ouvrent les yeux dans le noir
+        D.yeux_portrait(c, x, y, w, h, SEL.ease((u - seuils[min(k_, 2)] - 0.05) / 0.12), t)
+    for i, x in enumerate((240, 540, 840)):
+        on = u < seuils[i]; cli = on and seuils[i] - u < 0.06 and math.sin(t * 60) > 0
+        y = 330 + (40 if i == 1 else 0)
+        c.set_source_rgb(0.02, 0.02, 0.02); c.set_line_width(4); c.move_to(x, -100); c.line_to(x, y - 40); c.stroke()
+        c.move_to(x - 70, y); c.line_to(x - 30, y - 60); c.line_to(x + 30, y - 60); c.line_to(x + 70, y); c.close_path()
+        c.set_source_rgb(0.25, 0.15, 0.08); c.fill()
+        if on and not cli:
+            lueur(c, x, y + 40, 560, (1, 0.75, 0.4), 0.35)
+            g = cairo.LinearGradient(0, y, 0, 1600)
+            g.add_color_stop_rgba(0, 1, 0.8, 0.5, 0.16); g.add_color_stop_rgba(1, 1, 0.8, 0.5, 0)
+            c.set_source(g); c.move_to(x - 70, y); c.line_to(x + 70, y); c.line_to(x + 280, 1600); c.line_to(x - 280, 1600); c.close_path(); c.fill()
+            c.set_source_rgb(1, 0.92, 0.7); c.arc(x, y + 8, 20, 0, math.pi); c.fill()
+        elif not on and u - seuils[i] < 0.08:
+            q = (u - seuils[i]) / 0.08
+            for k_ in range(12):
+                a = k_ * 0.52; r = 20 + 140 * q
+                c.set_source_rgba(1, 0.9, 0.6, 1 - q); c.arc(x + r * math.cos(a), y + 10 + r * math.sin(a) + 90 * q * q, 3, 0, 2 * math.pi); c.fill()
+    rouge = 1 - lum
+    lueur(c, 540, 1250, 700, (0.9, 0.05, 0.08), 0.12 + 0.4 * rouge)
+    fille_pied(c, 540, 1640, 1.55, t, lueur_boite=0.3 + 0.7 * rouge, rim=(1, 0.3, 0.3) if rouge > 0.5 else (1, 0.8, 0.5))
+    if eteintes == 3:  # ses yeux s'allument dans le noir
+        ke = SEL.ease((u - 0.75) / 0.15)
+        for s in (-1, 1):
+            lueur(c, 540 + s * 24, 1640 - 1.55 * 498, 50, (1, 0.05, 0.05), 0.9 * ke)
+            c.set_source_rgba(1, 0.5, 0.4, ke); ell(c, 540 + s * 24, 1640 - 1.55 * 498, 9, 5); c.fill()
+    c.restore()
+    AMB.cendres(c, t)
+
+def fond_visage(c, t, rouge):
+    D.flou_fond(c, lambda cc: D.salon(cc, t), sigma=22, assombrir=0.65)
+    c.set_source_rgba(0.6, 0.0, 0.05, 0.25 + 0.35 * rouge); c.paint()
+    D.bokeh(c, t, [(1, 0.2, 0.2), (1, 0.5, 0.3), (0.6, 0.1, 0.3)], a=0.18 + 0.15 * rouge)
+    AMB.brouillard(c, 1150, 600, (0.8, 0.2, 0.3), t, a=0.35, seed=23)
+
+def sc_visage(c, e):
+    op = e["op"]; st, bt, t, d = e["st"], e["bt"], e["t"], e["d"]
+    deux = e["sc"] == "visage2"
+    marques = 1.0 if deux else SEL.ease(bt / (d * 0.85))
+    so = SEL.ease(bt / 0.8) if deux else 0.0
+    ye = SEL.back_out((bt - 0.9) / 0.5) if deux else 0.0
+    rouge = 1.0 if deux else 0.3 * marques
+    fond_visage(c, t, rouge)
+    c.save()
+    c.translate(540, 900); c.rotate((0.05 if deux else -0.04) * SEL.ease(bt / d)); c.translate(-540, -900)
+    cam(c, 1.0 + 0.08 * SEL.ease(bt / d) + (0.06 * max(0, 1 - (bt - 0.9) / 0.3) if deux and bt > 0.9 else 0), 540, 820)
+    if deux and 0.9 < bt < 1.3: secousse(c, 1 - (bt - 0.9) / 0.4, 0.6)
+    perso(c, fille_buste(marques, so, ye, 0, rouge=1.0 if deux else marques * 0.7), (0.9, 0.3, 0.35),
+          t, 540, 900, 3.3, halo=(0.9, 0.1, 0.15), ha=0.5 + 0.4 * rouge, rim=(1, 0.3, 0.3))
+    if not deux:  # veines sombres qui remontent le cou
+        for i in range(4):
+            veines(c, 470 + i * 45, 1350, -math.pi / 2 + (i - 1.5) * 0.25, 260 * marques, 40 + i, col=(0.1, 0.0, 0.05), a=0.7, w=5, depth=3)
+    c.restore()
+    if math.sin(t * 9.1) * math.sin(t * 3.3) > 0.85:  # glitch
+        c.set_source_rgba(1, 0, 0.2, 0.12); c.rectangle(0, 300 + 900 * abs(math.sin(t * 7)), W, 60); c.fill()
+    AMB.cendres(c, t)
+
+def sc_morsure(c, e):
+    bt, t, d = e["bt"], e["t"], e["d"]
+    fond_visage(c, t, 0.9)
+    tl = 0.55 * d
+    lunge = SEL.ease((bt - tl) / 0.18)
+    c.save()
+    cam(c, 1.0 + 0.04 * bt + 0.8 * lunge, 540, 1000)
+    secousse(c, max(0, 1 - (bt - tl) / 0.4) ** 2 if lunge > 0 else 0.08 * SEL.ease(bt / tl))
+    main(c, 540, 1080, 2.2, 0.06 * math.sin(t * 1.5), t, peau=PEAU, ombre=0.15)
+    _marques_paume(c, t)
+    bouche_paume(c, 540, 1110, 2.0, SEL.ease((bt - 0.2) / 0.8) * (1 - 0.6 * lunge) + 0.6 * lunge, t)
+    c.restore()
+    if lunge > 0:
+        c.set_source_rgba(0.8, 0.0, 0.03, 0.55 * math.exp(-(bt - tl) * 4)); c.paint()
+        rnd = random.Random(12)
+        for i in range(10):
+            splat(c, rnd.uniform(80, 1000), rnd.uniform(200, 1700), rnd.uniform(25, 70), i, 0.9)
+            coulure(c, rnd.uniform(80, 1000), rnd.uniform(0, 400), 120 + 300 * min(1, (bt - tl)), 6, t, 1)
+
+def sc_porte(c, e):
+    k, bt, t, d, st = e["k"], e["bt"], e["t"], e["d"], e["st"]
+    coups = (0.25, 0.55, 0.85)
+    coup = 0.0
+    if k == 0:
+        for tc in coups:
+            if 0 <= bt - tc < 0.18: coup = 1 - (bt - tc) / 0.18
+    chaleur = {0: 0.0, 1: 0.35 * SEL.ease(bt / d), 2: 0.35 + 0.65 * SEL.ease(bt / d), 3: 1.0}[k]
+    ouv = SEL.ease(bt / 0.9) if k == 3 else 0.0
+    z = 1.0 + 0.035 * st + 0.08 * coup + (0.25 * SEL.ease(bt / d) if k == 3 else 0)
+    c.save(); cam(c, z, 540, 1000); secousse(c, coup * 0.5)
+    D.couloir(c, t)
+    if chaleur: lueur(c, 540, 1000, 900, (1, 0.4, 0.05), 0.35 * chaleur)
+
+    def dehors(cc):
+        degrade(cc, (1, 0.7, 0.3), (1, 0.35, 0.05), 500, 1500)
+        lueur(cc, 540, 1000, 600, (1, 0.95, 0.7), 0.9)
+        flammes(cc, 540, 1600, t, 0.5, L=700)
+        perso(cc, A.ninja_renard, (1, 0.45, 0.15), t, 540, 1120 - 30 * SEL.ease(bt / d), 2.2, silhouette=0.92, rim=(1, 0.8, 0.4), fondu=0.15)
+    porte(c, 540, 1000, 560, 1000, t, ouv, chaleur, coup, dehors)
+    if k == 0:
+        for tc in coups:
+            q = bt - tc
+            if 0 <= q < 1.0:
+                rnd = random.Random(int(tc * 10))
+                for i in range(26):
+                    x = rnd.uniform(260, 820); y = 500 + 700 * q * q * rnd.uniform(0.6, 1.4)
+                    c.set_source_rgba(0.8, 0.75, 0.7, 0.6 * (1 - q)); c.arc(x, y, rnd.uniform(1.5, 4), 0, 2 * math.pi); c.fill()
+    if k == 1:  # souvenir de grand-mère : silhouette sépia en surimpression
+        a = 0.35 * math.sin(math.pi * min(1, bt / d))
+        c.save(); c.set_source_rgba(0.5, 0.35, 0.2, a * 0.6); c.paint()
+        c.set_source_rgba(0.95, 0.85, 0.7, a)
+        c.arc(820, 560, 70, 0, 2 * math.pi); c.fill()
+        c.move_to(700, 1200); c.curve_to(710, 760, 930, 760, 940, 1200); c.close_path(); c.fill()
+        c.arc(820, 470, 40, 0, 2 * math.pi); c.fill()  # chignon
+        c.restore()
+    if chaleur > 0.3:
+        AMB.brouillard(c, 1350, 400, (1, 0.6, 0.3), t, a=0.4 * chaleur, vit=40, seed=24)
+        rnd = random.Random(2)
+        for i in range(int(30 * chaleur)):  # braises qui passent sous la porte
+            p = (t * rnd.uniform(0.3, 0.6) + rnd.random()) % 1
+            c.set_source_rgba(1, 0.6, 0.2, 0.8 * (1 - p)); c.arc(260 + 560 * rnd.random() + 80 * math.sin(t + i), 1500 - 900 * p, 3, 0, 2 * math.pi); c.fill()
+    c.restore()
+    if k == 3:
+        AMB.flare(c, 540, 1000, 0.6 * ouv * (0.8 + 0.2 * math.sin(t * 9)), (1, 0.6, 0.2))
+    AMB.cendres(c, t)
+
+def sc_face(c, e):
+    bt, t = e["bt"], e["t"]
+    rire = abs(math.sin(t * 14)) * (0.5 + 0.5 * math.sin(t * 3))
+    ent = 1 - SEL.ease(bt / 0.5)
+    cam(c, 1.0 + 0.04 * bt, 540, 1000)
+    c.save(); c.move_to(0, 0); c.line_to(W, 0); c.line_to(W, 700); c.line_to(0, 1300); c.close_path(); c.clip()
+    fond_plein(c, (0.95, 0.15, 0.2), t, 700); D.bokeh(c, t, [(1, 0.2, 0.2)], n=12, a=0.2); c.restore()
+    c.save(); c.move_to(0, 1300); c.line_to(W, 700); c.line_to(W, H); c.line_to(0, H); c.close_path(); c.clip()
+    fond_plein(c, (1, 0.5, 0.12), t, 1350); D.feu_piece(c, t, 0.7); c.restore()
+    perso(c, A.roi_fleaux, (1, 0.2, 0.2), t, 330 - 600 * ent, 640 - 14 * rire, 2.0, halo=(0.9, 0.05, 0.1), rim=(1, 0.4, 0.4))
+    perso(c, A.ninja_renard, (1, 0.45, 0.15), t, 740 + 600 * ent, 1330, 2.0, halo=(1, 0.5, 0.1), rim=(1, 0.8, 0.4))
+    AMB.eclair(c, 0, 1300, W, 700, t, (1, 0.8, 0.9), 0.9, seed=2, branches=True)
+    if rire > 0.55:
+        rnd = random.Random(int(t * 7))
+        for j in range(2):
+            texte_simple(c, "HA", 600 + rnd.uniform(-80, 260), 300 + rnd.uniform(-60, 260), 80 + 30 * j, font=METAL, fill=(1, 0.2, 0.2), sw=8, alpha=0.8)
+    SEL.debris(c, 540, 1000, bt % 0.9, (1, 0.7, 0.4), n=25, seed=int(bt / 0.9), force=0.8)
+    AMB.cendres(c, t)
+
+def sc_renard(c, e):
+    bt, t = e["bt"], e["t"]
+    secousse(c, max(0, 1 - bt / 0.5) ** 2)
+    fond_plein(c, (1, 0.45, 0.08), t, 1100, bt)
+    D.feu_piece(c, t, 1.0)
+    flammes(c, 540, 1500, t, SEL.ease(bt / 0.7), L=1700)
+    z = 1.2 - 0.2 * SEL.back_out(bt / 0.5, 1.5) + 0.04 * bt
+    c.save(); cam(c, z, 540, 1000)
+    perso(c, A.renard_neuf_queues, (1, 0.55, 0.15), t, 540, 1000, 3.0, halo=(1, 0.5, 0.05), ha=1.0, rim=(1, 0.9, 0.5))
+    c.restore()
+    AMB.flare(c, 540, 860, 0.4 + 0.6 * math.exp(-bt * 2), (1, 0.6, 0.2))
+    SEL.debris(c, 540, 1000, bt % 1.0, (1, 0.6, 0.2), n=50, seed=int(bt), force=1.2)
+    if bt < 0.12:
+        c.set_source_rgba(1, 0.95, 0.8, 0.85 * (1 - bt / 0.12)); c.paint()
+    AMB.cendres(c, t + 5, 0.3)
+
+def sc_fumee(c, e):
+    bt, t, d = e["bt"], e["t"], e["d"]
+    D.salon(c, t); c.set_source_rgba(0.1, 0.02, 0.0, 0.55); c.paint()
+    D.feu_piece(c, t, 0.9)
+    flammes(c, 1250, 1700, t, 0.75, L=1500)
+    h1 = d * 0.45
+    if bt < h1:
+        p = SEL.ease(bt / h1)
+        c.save(); cam(c, 1.0 + 0.08 * p, 540, 1100)
+        lueur(c, 470, 1200, 600, (1, 0.45, 0.1), 0.45)
+        fille_pied(c, 470, 1650, 1.6, t, boite_k=0, penche=-0.3 * SEL.ease((bt - h1 * 0.7) / 0.3), rim=(1, 0.5, 0.2))
+        creature_fumee(c, 470, 820 - 200 * p, 0.6 + 0.9 * p, t, a=p)
+        rnd = random.Random(3)
+        for i in range(14):
+            q = (t * 0.6 + rnd.random()) % 1
+            lueur(c, 470 + rnd.uniform(-60, 60), 1000 - 220 * q, 70, (0.02, 0, 0.02), 0.5 * p * (1 - q))
+        c.restore()
+    else:
+        p = SEL.ease((bt - h1) / ((d - h1) * 0.85))
+        c.save(); cam(c, 1.0 + 0.1 * p, 700, 1000)
+        perso(c, A.renard_neuf_queues, (1, 0.55, 0.15), t, 820, 1050, 2.6, halo=(1, 0.5, 0.05), rim=(1, 0.9, 0.5))
+        x = 250 + (800 - 250) * p; y = 700 + 380 * p - 200 * math.sin(math.pi * p)
+        for j in range(6):
+            creature_fumee(c, x - (j + 1) * 50 * (1 - p * 0.5), y - (j + 1) * 15, 0.9 - j * 0.12, t, a=0.35 * (1 - j / 6) * (1 - p))
+        creature_fumee(c, x, y, 1.1 - 0.7 * p, t, a=1 - 0.6 * p ** 4, cri=0.5)
+        c.restore()
+    if abs(bt - h1) < 0.1:
+        c.set_source_rgba(0, 0, 0, 1 - abs(bt - h1) / 0.1); c.paint()
+    AMB.cendres(c, t, 0.2)
+
+def sc_aube(c, e):
+    bt, t, d = e["bt"], e["t"], e["d"]
+    c.save(); cam(c, 1.08 - 0.06 * SEL.ease(bt / d), 540, 1100, dx=20 * bt / d)
+    D.chambre(c, t)
+    c.set_source_rgb(0.4, 0.42, 0.6)  # couverture sur le canapé
+    c.move_to(230, 1280); c.curve_to(380, 1200, 700, 1210, 860, 1280); c.line_to(860, 1330); c.line_to(230, 1330); c.close_path(); c.fill()
+    c.set_source_rgb(0.05, 0.04, 0.08); c.arc(250, 1230, 55, 0, 2 * math.pi); c.fill()
+    c.set_source_rgb(*PEAU); ell(c, 268, 1240, 32, 36); c.fill()
+    rsp = 1 + 0.02 * math.sin(t * 2)
+    c.save(); c.translate(540, 1300); c.scale(1, rsp); c.translate(-540, -1300); c.restore()
+    a = 1 - SEL.ease((bt - 0.4) / 1.0)  # le garçon disparaît dans l'embrasure
+    if a > 0:
+        c.set_source_rgba(0.02, 0.02, 0.03, a)
+        x = 170 - 60 * (1 - a)
+        c.arc(x, 690, 46, 0, 2 * math.pi); c.fill()
+        c.move_to(x - 60, 760); c.line_to(x + 60, 760); c.line_to(x + 80, 1160); c.line_to(x - 80, 1160); c.close_path(); c.fill()
+        c.set_line_width(14)
+        for i in range(8):
+            ang = math.pi + i * math.pi / 7
+            c.move_to(x + 40 * math.cos(ang), 690 + 40 * math.sin(ang)); c.line_to(x + 80 * math.cos(ang), 690 + 80 * math.sin(ang)); c.stroke()
+    c.restore()
+    AMB.brouillard(c, 1450, 500, (1, 0.85, 0.8), t, a=0.2, seed=25)
+
+def sc_dort(c, e):
+    t, bt = e["t"], e["bt"]
+    D.flou_fond(c, lambda cc: D.chambre(cc, t), sigma=18, assombrir=0.35)
+    c.save(); cam(c, 1.0 + 0.04 * bt, 540, 900)
+    c.save(); c.translate(540, 920); c.rotate(-0.35); c.translate(-540, -920)
+    c.set_source_rgb(0.85, 0.85, 0.92); ell(c, 560, 1080, 420, 150); c.fill()  # oreiller
+    perso(c, fille_buste(0, 0, 0, dort=1), (0.6, 0.65, 0.9), t, 540, 920 + 6 * math.sin(t * 1.6), 3.2, halo=(0.7, 0.75, 1), ha=0.4, rim=(1, 0.85, 0.8))
+    c.restore()
+    c.save(); c.translate(860, 1080); c.rotate(0.3)  # lapin en peluche
+    c.set_source_rgb(0.9, 0.88, 0.92)
+    for s in (-1, 1):
+        ell(c, s * 30, -150, 22, 75); fill_outline(c, 4)
+    c.arc(0, -40, 75, 0, 2 * math.pi); fill_outline(c, 4)
+    c.set_source_rgb(0.1, 0.08, 0.1)
+    for s in (-1, 1): c.arc(s * 25, -50, 7, 0, 2 * math.pi); c.fill()
+    c.restore()
+    c.set_source_rgb(0.35, 0.38, 0.58)
+    c.move_to(-50, 1250); c.curve_to(300, 1150, 700, 1200, 1150, 1100); c.line_to(1150, H + 50); c.line_to(-50, H + 50); c.close_path(); c.fill()
+    c.save(); c.clip_preserve() if False else None
+    c.set_source_rgba(0.55, 0.6, 0.85, 0.5)
+    for j in range(5):  # motif étoiles sur la couverture
+        for i in range(7):
+            x = i * 170 + (85 if j % 2 else 0); y = 1300 + j * 130 - (i * 20)
+            for k_ in range(5):
+                a = -math.pi / 2 + k_ * 4 * math.pi / 5
+                (c.line_to if k_ else c.move_to)(x + 22 * math.cos(a), y + 22 * math.sin(a))
+            c.close_path(); c.fill()
+    c.restore()
+    c.restore()
+    D.chambre  # (décor flou déjà posé)
+
+def sc_twist(c, e):
+    k, bt, t, d, st = e["k"], e["bt"], e["t"], e["d"], e["st"]
+    D.flou_fond(c, lambda cc: D.chambre(cc, t), sigma=20, assombrir=0.75)
+    lueur(c, 540, 1000, 900, (0.5, 0.05, 0.1), 0.15 + 0.12 * k)
+    c.save(); cam(c, 1.0 + 0.07 * st, 650, 1150)
+    trem = 3 * k
+    c.translate(trem * math.sin(t * 31), trem * math.cos(t * 27))
+    main(c, 540, 1080, 2.3, 0.15, t, peau=(0.88, 0.74, 0.66), ombre=0.1)
+    cx, cy = 700, 1220
+    if k >= 1:  # veines qui partent de la morsure
+        for i in range(6):
+            veines(c, cx, cy, -math.pi / 2 + (i - 2.5) * 0.6, 120 + 160 * min(1, st / 4), 70 + i, col=(0.3, 0.0, 0.1), a=0.65, w=4, depth=3)
+    if k == 0:
+        c.set_source_rgba(0.55, 0.02, 0.05, 0.9)
+        for i in range(9):
+            a = math.pi * (0.1 + 0.8 * i / 8)
+            c.arc(cx + 98 * math.cos(a), cy - 10 + 35 * math.sin(a), 6, 0, 2 * math.pi); c.fill()
+            c.arc(cx + 72 * math.cos(a), cy - 10 - 25 * math.sin(a), 6, 0, 2 * math.pi); c.fill()
+        coulure(c, cx - 20, cy + 40, 50 + 20 * math.sin(t), 4, t, 1)
+    else:
+        ferme = SEL.ease(bt / (d * 0.8)) if k == 1 else 1.0
+        ouvre = 0.25 * ferme if k == 1 else 0.25 + 0.35 * abs(math.sin(bt * 5)) * min(1, bt / 0.3)
+        c.save(); c.translate(cx, cy); c.scale(1.2, 1); c.translate(-cx, -cy)
+        lueur(c, cx, cy, 170, (0.6, 0.0, 0.05), 0.5 * ferme)
+        bouche_paume(c, cx, cy, 1.0 * ferme, ouvre, t, a=ferme)
+        if ferme > 0.3:
+            c.set_source_rgba(0.55, 0.1, 0.15, ferme); c.set_line_width(10)
+            c.move_to(cx - 85, cy); c.curve_to(cx - 40, cy - 30 - 60 * ouvre, cx + 40, cy - 30 - 60 * ouvre, cx + 85, cy); c.stroke()
+        c.restore()
+    c.restore()
+    if k == 2 and bt > 0.3:
+        a = min(1, (bt - 0.3) / 0.4)
+        rnd = random.Random(int(t * 12))
+        texte_simple(c, "plus que dix-neuf…", 540 + rnd.uniform(-3, 3), 560 + rnd.uniform(-3, 3), 92, font=GOTH,
+                     fill=(0.95, 0.15, 0.2), sw=8, glow=(0.8, 0, 0.05), alpha=a, maxw=980)
+    AMB.cendres(c, t, 0.0)
+
+
 SCENES = {
     "maison": sc_maison, "grenier": sc_grenier, "boite": sc_boite, "salon": sc_salon,
-    "visage": sc_visage, "visage2": sc_visage, "mains": sc_mains, "porte": sc_porte, "face": sc_face,
+    "visage": sc_visage, "visage2": sc_visage, "morsure": sc_morsure, "porte": sc_porte, "face": sc_face,
     "sceau": sc_sceau, "renard": sc_renard, "fumee": sc_fumee, "yeux": sc_yeux, "machoires": sc_machoires,
-    "recolle": sc_recolle, "aube": sc_aube, "dort": sc_dort, "twist": sc_twist,
+    "aube": sc_aube, "dort": sc_dort, "twist": sc_twist,
     "rev_roi": lambda c, e: sc_revelation(c, e, A.roi_fleaux, (1, 0.2, 0.2), (0.95, 0.15, 0.2), "LE ROI MAUDIT", "sang"),
     "rev_enfant": lambda c, e: sc_revelation(c, e, A.ninja_renard, (1, 0.45, 0.15), (1, 0.55, 0.12), "L'ENFANT SCELLÉ", "or"),
 }
@@ -1064,7 +1440,13 @@ def sons(sr=44100):
         x, iv = t0, 0.8
         while x < t1:
             add(x - 0.173, S(22440), 0.6); x += iv; iv = max(0.42, iv * 0.94)
-    add(at("maison0") + 0.05, S(188033), 0.9)                                      # horloge
+    add(at("maison0") + 0.05, S(188033), 0.9)
+    pl = np.random.default_rng(4).normal(0, 1, int((at("grenier0") + 0.3) * sr)).astype(np.float32)  # pluie
+    pl = np.convolve(pl, np.ones(6) / 6, mode="same"); pl *= np.minimum(1, np.arange(len(pl)) / sr / 0.5)
+    pl[-int(0.3 * sr):] *= np.linspace(1, 0, int(0.3 * sr))
+    add(0, pl * 0.05, 1.0, -0.2); add(0.01, pl[::-1].copy() * 0.05, 1.0, 0.2)
+    for te in (0.35, 5.9):                                                          # orage
+        add(te - 0.294, S(475094), 0.7)                                      # horloge
     add(at("maison2") + 0.1 - 0.142, S(361470), 0.9, -0.4)                          # un corbeau... puis plus rien
     add(at("maison2") + 0.35 - 0.142, P(S(361470), 0.85), 0.6, 0.4)
     add(at("grenier0"), S(169727), 0.45)
@@ -1081,8 +1463,8 @@ def sons(sr=44100):
     add(at("rev_enfant0") + 0.1, S(562292), 0.6)
     add(at("visage20") + 0.2, P(S(234044), 0.65), 1.2)                              # « plus sa voix »
     for j in range(4):                                                               # quatre yeux
-        add(at("visage21") + 0.45 + j * 0.12, P(S(245646), 0.5 - 0.04 * j), 0.5, (-0.3, 0.3)[j % 2])
-    tm = at("mains1", 0.55)
+        add(at("visage20") + 0.9 + j * 0.12, P(S(245646), 0.5 - 0.04 * j), 0.5, (-0.3, 0.3)[j % 2])
+    tm = at("morsure0", 0.55)
     add(tm - 0.363, S(445987), 1.0); add(tm - 0.325, S(222517), 0.8); add(tm, R.AMB.sub(), 0.7)
     add(tm - 0.16, S(323526), 0.6)
     for u in (0.3, 0.62, 0.94):                                                      # trois coups
@@ -1097,7 +1479,7 @@ def sons(sr=44100):
     add(tr - 0.274, S(260554), 1.0); add(tr - 0.294, S(475094), 0.9); add(tr, R.AMB.sub(), 0.8)
     add(tr - 0.105, P(S(157245), 0.85), 0.8)
     add(at("fumee0") + 0.3, S(234044)[::-1].copy(), 1.0)
-    add(at("fumee1") + 0.4 - 0.687, S(683096), 2.0)
+    add(at("fumee0", 0.45) + 0.3 - 0.687, S(683096), 2.0)
     add(at("yeux0") + 0.1, R.AMB.sub(1.8, f0=50, f1=28), 0.6)
     tmc = at("machoires0", 0.45)
     add(tmc - 0.363, P(S(445987), 0.8), 1.2); add(tmc - 1.0, S(471095), 0.7); add(tmc - 0.105, S(157245), 1.0)
