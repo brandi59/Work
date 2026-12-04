@@ -193,7 +193,7 @@ def flicker(t, seed):
         v *= 0.45
     return v
 
-def carte_fx(draw, tint, t, seed=0):
+def carte_fx(draw, tint, t, seed=0, bg_fn=None, spray=None, dark=0.7, light=1.0, bloom=1.0):
     tint = np.array(tint, np.float32)
     # 1. personnage + sang (le spray ne tombe que sur le personnage : OPERATOR_ATOP)
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, CW, CH)
@@ -204,7 +204,7 @@ def carte_fx(draw, tint, t, seed=0):
         ex(c, t)
     c.set_operator(cairo.OPERATOR_ATOP)
     rnd = random.Random(seed * 7 + 1)
-    for _ in range(3 if draw in [f for _, f in CAUCHEMARS] else 1):
+    for _ in range(spray if spray is not None else (3 if draw in [f for _, f in CAUCHEMARS] else 1)):
         x, y = rnd.uniform(60, 240), rnd.uniform(60, 300)
         splat(c, x, y, rnd.uniform(5, 9), rnd.randint(0, 9999), 0.8)
     s.flush()
@@ -220,23 +220,28 @@ def carte_fx(draw, tint, t, seed=0):
     off = int((t * 18 + seed * 37) % CW)
     fog = FOG[:, off:off + CW][..., None]
     bg += tint * 0.18 * fog + 0.04 * fog
+    if bg_fn is not None:  # décor dessiné (scène) à la place du fond généré
+        sb = cairo.ImageSurface(cairo.FORMAT_ARGB32, CW, CH)
+        cb = cairo.Context(sb); bg_fn(cb, t); sb.flush()
+        decor = np.ndarray((CH, CW, 4), np.uint8, sb.get_data())[..., 2::-1].astype(np.float32) / 255
+        bg = decor * 0.85 + bg * 0.35
     # 3. contre-jour : halo derrière la silhouette
     halo = blur(a[..., 0], 22)[..., None]
     bg = bg * (1 - a) + tint * 0.9 * halo * (1 - a)
 
     # 4. personnage : plus sombre, contraste, éclairage par en dessous + liseré lumineux
-    col = col * 0.7
+    col = col * dark
     col = np.clip((col - 0.5 * a) * 1.18 + 0.5 * a, 0, None)
     col += (tint * 0.55 + np.array([0.15, 0.0, 0.0], np.float32)) * UPRAMP * a * 0.55
     edge = np.clip(a[..., 0] - blur(a[..., 0], 5), 0, 1)[..., None] * 2.2
     rim = np.clip(tint * 1.1 + 0.35, 0, 1)
-    col += rim * edge * a * 0.9
+    col += rim * edge * a * 0.9 * light
     out = bg * (1 - a) + col
 
     # 5. bloom (yeux, halos, reflets) + brouillard devant
     lum = out.max(axis=2, keepdims=True)
     bright = np.clip((lum - 0.72) / 0.25, 0, 1) * out
-    out += blur(bright, 16) * 1.1 + blur(bright, 4) * 0.45
+    out += (blur(bright, 16) * 1.1 + blur(bright, 4) * 0.45) * bloom
     out += (tint * 0.12 + 0.03) * np.clip(fog - 0.45, 0, 1) * 1.6 * UPRAMP
 
     # 6. vignette, scintillement, grain
