@@ -124,6 +124,7 @@ BLANC = ((1, 1, 1), (0.82, 0.82, 0.88), None)
 def ligne_mixte(c, parts, x, y, size, maxw, scale=1.0, sw=10, t=0.0):
     """Une ligne en plusieurs morceaux : parts = [(texte, police, (haut, bas, halo), facteur_taille)].
     Remplissage en dégradé, contour noir, halo, reflet qui balaie le texte."""
+    if scale <= 1e-4: return
     c.save(); c.translate(x, y); c.scale(scale, scale)
     larg = []
     for s_, font, _, f in parts:
