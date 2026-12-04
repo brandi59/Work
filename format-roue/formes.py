@@ -250,5 +250,6 @@ if __name__ == "__main__":
     import cartes as K
     from anime import BLEUE_PLUS, ROUGE_PLUS
     d = sys.argv[1] if len(sys.argv) > 1 else "."
-    planche(f"{d}/cartes_bleues.png", K.BLEUE + BLEUE_PLUS, (0.25, 0.55, 1))
-    planche(f"{d}/cartes_rouges.png", K.ROUGE + ROUGE_PLUS, (0.9, 0.15, 0.2))
+    from noms import renommer
+    planche(f"{d}/cartes_bleues.png", renommer(K.BLEUE + BLEUE_PLUS), (0.25, 0.55, 1))
+    planche(f"{d}/cartes_rouges.png", renommer(K.ROUGE + ROUGE_PLUS), (0.9, 0.15, 0.2))

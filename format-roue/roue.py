@@ -9,8 +9,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cartes import CARD_W, CARD_H
 from formes import carte
 import cartes, anime
-BLEUE = cartes.BLEUE + anime.BLEUE_PLUS
-ROUGE = cartes.ROUGE + anime.ROUGE_PLUS
+from noms import renommer
+BLEUE = renommer(cartes.BLEUE + anime.BLEUE_PLUS)
+ROUGE = renommer(cartes.ROUGE + anime.ROUGE_PLUS)
 from fond import fond, ligne_energie, badge_vs
 from typo import titre_fx, texte_simple, GOTH, METAL
 
@@ -156,6 +157,6 @@ def render(out, cible_b=2, cible_r=2):
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "roue.mp4"
-    b = int(sys.argv[2]) if len(sys.argv) > 2 else 8   # LE NINJA RENARD
-    r = int(sys.argv[3]) if len(sys.argv) > 3 else 8   # LE ROI DES FLÉAUX
+    b = int(sys.argv[2]) if len(sys.argv) > 2 else 8   # L'Enfant Scellé
+    r = int(sys.argv[3]) if len(sys.argv) > 3 else 8   # Le Roi Maudit
     render(out, b, r); print("ok ->", out)

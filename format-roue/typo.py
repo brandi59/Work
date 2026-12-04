@@ -116,6 +116,8 @@ def titre_fx(c, s, x, y, size, style, t, maxw=None, font=SANG_F, coulures=True, 
 
 def nom_carte(s):
     """'LE NINJA RENARD' -> 'Le Ninja Renard' (petits mots en minuscule)."""
+    if s != s.upper():
+        return s  # déjà écrit en casse soignée (noms.py)
     petits = {"AU", "AUX", "DE", "DU", "DES", "À", "ET"}
     out = []
     for i, w in enumerate(s.split(" ")):
