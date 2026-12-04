@@ -116,26 +116,41 @@ def etincelles(c, cx, cy, choc, t, col):
         c.move_to(x - r, y); c.line_to(x + r, y); c.move_to(x, y - r); c.line_to(x, y + r); c.stroke()
 
 
-def ligne_mixte(c, parts, x, y, size, maxw, scale=1.0, sw=10):
-    """Texte sur une ligne en plusieurs couleurs : parts = [(texte, couleur, halo)]."""
+GLACE = ((1, 1, 1), (0.45, 0.72, 1), (0.3, 0.6, 1))
+SANG = ((1, 0.35, 0.3), (0.5, 0.0, 0.04), (1, 0.05, 0.08))
+BLANC = ((1, 1, 1), (0.82, 0.82, 0.88), None)
+
+
+def ligne_mixte(c, parts, x, y, size, maxw, scale=1.0, sw=10, t=0.0):
+    """Une ligne en plusieurs morceaux : parts = [(texte, police, (haut, bas, halo), facteur_taille)].
+    Remplissage en dégradé, contour noir, halo, reflet qui balaie le texte."""
     c.save(); c.translate(x, y); c.scale(scale, scale)
-    c.select_font_face(ANTON); c.set_font_size(size)
-    largeurs = [c.text_extents(s).x_advance for s, _, _ in parts]
-    tot = sum(largeurs)
-    if tot > maxw:
-        size *= maxw / tot; c.set_font_size(size); largeurs = [w * maxw / tot for w in largeurs]; tot = maxw
-    e = c.text_extents("".join(p[0] for p in parts))
+    larg = []
+    for s_, font, _, f in parts:
+        c.select_font_face(font); c.set_font_size(size * f); larg.append(c.text_extents(s_).x_advance)
+    tot = sum(larg); k = min(1.0, maxw / tot)
+    c.scale(k, k)
     xx = -tot / 2; chemins = []
-    for (s, col, halo), w in zip(parts, largeurs):
-        c.new_path(); c.move_to(xx, -e.y_bearing - e.height / 2); c.text_path(s)
-        chemins.append((c.copy_path(), col, halo)); xx += w
+    for (s_, font, sty, f), w in zip(parts, larg):
+        c.select_font_face(font); c.set_font_size(size * f)
+        e = c.text_extents("Hg")
+        c.new_path(); c.move_to(xx, size * 0.36); c.text_path(s_)
+        chemins.append((c.copy_path(), sty, size * f)); xx += w
     c.set_line_join(cairo.LINE_JOIN_ROUND)
-    for p, col, halo in chemins:
+    for p, (haut, bas, halo), sz in chemins:
         if halo:
-            for lw, a in ((30, 0.1), (18, 0.2)):
-                c.new_path(); c.append_path(p); c.set_source_rgba(*halo, a); c.set_line_width(lw + sw); c.stroke()
-    for p, col, halo in chemins:
+            for lw, a in ((34, 0.1), (20, 0.2), (10, 0.3)):
+                c.new_path(); c.append_path(p); c.set_source_rgba(*halo, a * (0.8 + 0.2 * math.sin(t * 5))); c.set_line_width(lw + sw); c.stroke()
+    for p, sty, sz in chemins:
+        c.save(); c.translate(4, 5); c.new_path(); c.append_path(p); c.set_source_rgba(0, 0, 0, 0.6); c.fill(); c.restore()
         c.new_path(); c.append_path(p); c.set_source_rgb(0, 0, 0); c.set_line_width(sw); c.stroke()
-    for p, col, halo in chemins:
-        c.new_path(); c.append_path(p); c.set_source_rgb(*col); c.fill()
+    for p, (haut, bas, halo), sz in chemins:
+        g = cairo.LinearGradient(0, -sz * 0.45, 0, sz * 0.4)
+        g.add_color_stop_rgb(0, *haut); g.add_color_stop_rgb(1, *bas)
+        c.new_path(); c.append_path(p); c.set_source(g); c.fill_preserve()
+        c.save(); c.clip()
+        ph = ((t * 0.5) % 1.6 - 0.3) * tot * 1.3 - tot * 0.65
+        sg = cairo.LinearGradient(ph - 60, -sz, ph + 60, sz)
+        sg.add_color_stop_rgba(0, 1, 1, 1, 0); sg.add_color_stop_rgba(0.5, 1, 1, 1, 0.7); sg.add_color_stop_rgba(1, 1, 1, 1, 0)
+        c.set_source(sg); c.paint(); c.restore(); c.new_path()
     c.restore()

@@ -97,8 +97,9 @@ def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
         ke = SEL.back_out((choc - 0.2) / 0.35)
         fin = 0.0
         if ke > 0 and fin < 1:
-            SEL.ligne_mixte(c, [(f"{sel + 1:02d} - ", (1, 1, 1), col), (liste[sel][0].upper(), (1, 1, 1), col)],
-                            W / 2, y0 + (858 if not rouge else 832), 52, 900, scale=ke * (1 - fin * 0.15), sw=9)
+            SEL.ligne_mixte(c, [(f"{sel + 1:02d}", METAL, SEL.BLANC, 0.9), ("  ", GOTH, SEL.BLANC, 1),
+                                (liste[sel][0], GOTH, SEL.SANG if rouge else SEL.GLACE, 1.0)],
+                            W / 2, y0 + (858 if not rouge else 832), 62, 900, scale=ke, sw=9, t=t)
     # cadre de sélection à coins + flèches
     pulse = 1 if not gagne else 0.55 + 0.45 * math.sin(t * 14)
     x0, x1, y1, y2 = W / 2 - CARD_W / 2 - 28, W / 2 + CARD_W / 2 + 28, cy - 30, cy + CARD_H + 26
@@ -129,9 +130,9 @@ def frame(c, t, cible_b, cible_r):
     badge_vs(c, W / 2, H / 2, t, lambda c, s, x, y, sz, fill: texte_simple(c, s, x, y, sz * 0.95, font=METAL, fill=fill))
     if t > T_FINAL:
         k = back_out((t - T_FINAL) / 0.4)
-        nb = BLEUE[cible_b % len(BLEUE)][0].upper(); nr = ROUGE[cible_r % len(ROUGE)][0].upper()
-        SEL.ligne_mixte(c, [(nb, (0.55, 0.8, 1), (0.3, 0.6, 1)), ("  VS  ", (1, 1, 1), None), (nr, (1, 0.22, 0.25), (1, 0.05, 0.08))],
-                        W / 2, H - 48, 66, 1030, scale=k, sw=11)
+        nb = BLEUE[cible_b % len(BLEUE)][0]; nr = ROUGE[cible_r % len(ROUGE)][0]
+        SEL.ligne_mixte(c, [(nb, GOTH, SEL.GLACE, 1.0), ("  VS  ", METAL, SEL.BLANC, 0.85), (nr, GOTH, SEL.SANG, 1.0)],
+                        W / 2, H - 48, 80, 1030, scale=k, sw=11, t=t)
 
 
 SONS = os.environ.get("SONS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sons"))
