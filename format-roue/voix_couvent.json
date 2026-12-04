@@ -1,0 +1,161 @@
+{
+ "voix": "4f2a0684dd0247dda68f339738c780e6 (Le narrateur, Fish Audio s2.1-pro)",
+ "date": "2026-12-04",
+ "clips": [
+  {
+   "nom": "i0",
+   "texte": "La roue bleue a choisi ton sauveur.",
+   "task_id": "06a711f0f1fb4c7e9d2c373685ebca93"
+  },
+  {
+   "nom": "i1",
+   "texte": "La roue rouge a choisi... ton cauchemar.",
+   "task_id": "79020120f12f43dc87612baccd4aa40a"
+  },
+  {
+   "nom": "i2",
+   "texte": "[emphasis] Le Réceptacle... contre la Sœur Damnée.",
+   "task_id": "1e63ab1922d84de7883dae6cb9f029ce"
+  },
+  {
+   "nom": "i3",
+   "texte": "[whispering] Survivras-tu ?",
+   "task_id": "597e8198b3fd47b0aa54e22caa541c0d"
+  },
+  {
+   "nom": "s0",
+   "texte": "Pensionnat Sainte-Agathe. Un ancien couvent.",
+   "task_id": "42d70bd46a4349ab8c8df137485ddbd0"
+  },
+  {
+   "nom": "s1",
+   "texte": "Une seule règle : à trois heures... n'ouvre jamais la porte.",
+   "task_id": "973529db9d5043589fe972d7b9c656f3"
+  },
+  {
+   "nom": "s2",
+   "texte": "[soft] Trois heures. Toc. Toc. Toc.",
+   "task_id": "190b264a196447e3b81e7eb7adb6abe8"
+  },
+  {
+   "nom": "s3",
+   "texte": "[whispering] Ouvre-moi. C'est Sœur Marie.",
+   "task_id": "434dfe8e5e1f409fa5255a34c3238a9e"
+  },
+  {
+   "nom": "s4",
+   "texte": "Sœur Marie est morte... en mille neuf cent cinquante-deux.",
+   "task_id": "d3bb22e20f354e57aaf70dd1a37545ca"
+  },
+  {
+   "nom": "s5",
+   "texte": "Sous la porte, des doigts gris s'allongent.",
+   "task_id": "11ef61cc8e384097ab2686d2b1efc2cd"
+  },
+  {
+   "nom": "s6",
+   "texte": "[whispering] La serrure tourne toute seule.",
+   "task_id": "7bab058a1cbf47e5a9fcfdfcaa204c79"
+  },
+  {
+   "nom": "s7",
+   "texte": "[emphasis] La Sœur... Damnée.",
+   "task_id": "f24b6c1fe18349a4814eddefe5aa2fc7"
+  },
+  {
+   "nom": "s8",
+   "texte": "Elle cherche une âme pour remplacer la sienne.",
+   "task_id": "6966b27e281345ce8d0b51fa5a1bf1b5"
+  },
+  {
+   "nom": "s9",
+   "texte": "[whispering] Cette nuit... c'est toi.",
+   "task_id": "cb8b6071fdd740929c99004daa991854"
+  },
+  {
+   "nom": "s10",
+   "texte": "Tu hurles. Les autres dorment... les yeux ouverts.",
+   "task_id": "09246cceea6349fb84e8f2852ba9f0df"
+  },
+  {
+   "nom": "s11",
+   "texte": "Elle te traîne jusqu'à la chapelle.",
+   "task_id": "c3953063c7da46f69dea96b3cdbf98af"
+  },
+  {
+   "nom": "s12",
+   "texte": "Sur l'autel, ton nom est déjà gravé.",
+   "task_id": "635c10c87257435c9628b6c49aa8ec3d"
+  },
+  {
+   "nom": "s13",
+   "texte": "Elle lève son couteau.",
+   "task_id": "4a5cceca39e544819d35608b8e402bc6"
+  },
+  {
+   "nom": "s14",
+   "texte": "[emphasis] Lâche-la. [pause] Le nouveau. Celui qui ne parle jamais.",
+   "task_id": "daf329e345354a51a66cd1204bfb84bb"
+  },
+  {
+   "nom": "s15",
+   "texte": "[emphasis] Le... Réceptacle.",
+   "task_id": "3fdcd9637b9f4160ab66dff32bac5b62"
+  },
+  {
+   "nom": "s16",
+   "texte": "Un démon est scellé dans son corps.",
+   "task_id": "46833faf9a704f5aa135cf922384a94d"
+  },
+  {
+   "nom": "s17",
+   "texte": "[whispering] Si je le libère... je ne pourrai peut-être plus l'arrêter.",
+   "task_id": "ab4aa3c898854816a20c3418ccf28b4c"
+  },
+  {
+   "nom": "s18",
+   "texte": "Tu n'as qu'une seconde. Tu murmures : [whispering] fais-le.",
+   "task_id": "694931b90382477caeb6ba66f62e3702"
+  },
+  {
+   "nom": "s19",
+   "texte": "Il arrache ses bandages. Les marques noires le dévorent.",
+   "task_id": "7c0d4837790847de87691f325365dc41"
+  },
+  {
+   "nom": "s20",
+   "texte": "Deux autres yeux s'ouvrent sous les siens.",
+   "task_id": "12a6cffe21ae4e238650aa564944632a"
+  },
+  {
+   "nom": "s21",
+   "texte": "[excited] La nonne hurle. Les bancs volent.",
+   "task_id": "6d19677bacda4cc6b16d93cbd7c60c49"
+  },
+  {
+   "nom": "s22",
+   "texte": "Son couteau lui traverse l'épaule. [pause] Il sourit.",
+   "task_id": "5df31099368b4269a8afa234688ad681"
+  },
+  {
+   "nom": "s23",
+   "texte": "Sa main noire la saisit à la gorge.",
+   "task_id": "35c1df0b857e42cbac9d78a7ff4622e8"
+  },
+  {
+   "nom": "s24",
+   "texte": "La Sœur Damnée part en cendres. [emphasis] Le Réceptacle a gagné.",
+   "task_id": "def00ab4431d46939964fa1112deb0e9"
+  },
+  {
+   "nom": "s25",
+   "texte": "[soft] Mais ses quatre yeux... ne se referment pas.",
+   "task_id": "0ad965ab70924526a7f703129a3b7676"
+  },
+  {
+   "nom": "s26",
+   "texte": "[whispering] Merci... de m'avoir libéré.",
+   "task_id": "563e5ab9af054fe3935a9a35a419b47d"
+  }
+ ]
+}
