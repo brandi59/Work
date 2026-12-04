@@ -102,24 +102,43 @@ def frame(c, t, cible_b, cible_r):
         titre_fx(c, "TON CAUCHEMAR", W / 2, H - 70, 70, "sang", t, maxw=980, scale=k, seed=99)
 
 
+SONS = os.environ.get("SONS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sons"))
+
+def _son(fid):
+    w = wave.open(os.path.join(SONS, f"{fid}.wav"))
+    return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+
+def _pitch(sig, k):
+    """Change la hauteur (et la durée) d'un facteur k."""
+    n = int(len(sig) / k)
+    return np.interp(np.arange(n) * k, np.arange(len(sig)), sig).astype(np.float32)
+
 def sfx(path, cible_b, cible_r):
-    sr = 44100; a = np.zeros(int(sr * DUR))
-    def add(t0, sig):
-        i = int(t0 * sr); a[i:i + len(sig)] += sig[: max(0, len(a) - i)]
-    def tick(f):
-        n = int(0.03 * sr); tt = np.arange(n) / sr
-        return 0.3 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 220)
-    def boom(f0=70, g=0.8):
-        n = int(0.8 * sr); tt = np.arange(n) / sr
-        return g * np.sin(2 * np.pi * (f0 - 40 * tt) * tt) * np.exp(-tt * 6)
-    for delay, cards, f in ((0, len(BLEUE) * 2 + cible_b, 2600), (0.6, len(ROUGE) * 2 + cible_r, 1700)):
+    """Bruitages Freesound (CC0) : tic de roue, glissement de départ, impacts à l'arrêt. Stéréo."""
+    sr = 44100; a = np.zeros((int(sr * DUR), 2), np.float32)
+    if not os.path.exists(os.path.join(SONS, "244774.wav")):
+        subprocess.run([os.path.join(SONS, "telecharger.sh")], check=True)
+    def add(t0, sig, g=1.0, pan=0.0):
+        i = int(max(t0, 0) * sr); j = int(max(-t0, 0) * sr); sig = sig[j:]
+        n = min(len(sig), len(a) - i)
+        if n <= 0: return
+        a[i:i + n, 0] += sig[:n] * g * (1 - max(pan, 0)); a[i:i + n, 1] += sig[:n] * g * (1 + min(pan, 0))
+    tic_a, tic_b = _son(244774), _son(268108)
+    tic = np.zeros(max(len(tic_a), len(tic_b)), np.float32)
+    tic[:len(tic_a)] += tic_a * 0.8; tic[:len(tic_b)] += tic_b * 0.55
+    rnd = random.Random(1)
+    add(0.0, _son(169727), 0.55)                                   # départ : glissement horrifique
+    for delay, cards, hauteur, pan in ((0, len(BLEUE) * 2 + cible_b, 1.08, -0.35), (0.6, len(ROUGE) * 2 + cible_r, 0.82, 0.35)):
         for k in range(1, cards + 1):
-            add(SPIN * (1 - (1 - k / cards) ** (1 / 3.2)) + delay, tick(f))
-        add(SPIN + delay, boom())
-    add(SPIN + 0.9, boom(55, 0.6))
-    a = np.clip(a, -1, 1)
+            tk = SPIN * (1 - (1 - k / cards) ** (1 / 3.2)) + delay
+            g = 0.35 + 0.35 * (k / cards) ** 2                     # les derniers tics plus présents
+            add(tk, _pitch(tic, hauteur * rnd.uniform(0.97, 1.03)), g, pan)
+    hit_b = _son(648534); add(SPIN - 1.748, hit_b, 0.9, -0.15)     # impact aligné sur l'arrêt bleu
+    hit_r = _son(222517); add(SPIN + 0.6 - 0.325, hit_r, 0.95, 0.15)  # impact aligné sur l'arrêt rouge
+    fade = int(0.6 * sr); a[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    a /= max(1e-6, np.abs(a).max()) / 0.89
     with wave.open(path, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a * 32767).astype(np.int16).tobytes())
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a * 32767).astype(np.int16).tobytes())
 
 
 def render(out, cible_b=2, cible_r=2):
