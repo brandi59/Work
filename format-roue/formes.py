@@ -125,6 +125,14 @@ def carte(c, perso, idx, roue_col, t, actif=1.0):
         c.set_source(g); c.fill()
         crochets(c, t)
 
+    # 1b. épaisseur de la carte (tranche en relief) + ombre portée douce
+    for k, a in ((16, 0.10), (11, 0.16), (7, 0.25)):
+        c.save(); c.translate(k * 0.5, k); forme(c, rouge, ox - k * 0.3, oy, ow + k * 0.6, oh); c.restore()
+        c.set_source_rgba(0, 0, 0, a); c.fill()
+    for k in range(6, 0, -1):
+        c.save(); c.translate(0, k); forme(c, rouge, ox, oy, ow, oh); c.restore()
+        c.set_source_rgb(*((0.09, 0.03, 0.02) if rouge else (0.16, 0.17, 0.22))); c.fill()
+
     # 2. cadre extérieur : bois de cercueil ou pierre
     forme(c, rouge, ox, oy, ow, oh)
     g = cairo.LinearGradient(0, 0, W, H)
@@ -139,6 +147,12 @@ def carte(c, perso, idx, roue_col, t, actif=1.0):
         c.set_source_rgba(0, 0, 0, 0.18); c.set_line_width(1.5)  # joints de pierre
         for yy in range(30, H, 34):
             c.move_to(-10, yy); c.line_to(W + 10, yy); c.stroke()
+    c.restore()
+    # biseau : arête éclairée en haut à gauche, sombre en bas à droite
+    c.save(); forme(c, rouge, ox, oy, ow, oh); c.clip()
+    for dx, dy, col_b in ((-3, -3, (1, 1, 1, 0.28 if not rouge else 0.16)), (3, 3, (0, 0, 0, 0.45))):
+        c.save(); c.translate(-dx, -dy); forme(c, rouge, ox, oy, ow, oh); c.restore()
+        c.set_source_rgba(*col_b); c.set_line_width(7); c.stroke()
     c.restore()
     forme(c, rouge, ox, oy, ow, oh); c.set_source_rgb(*OUT); c.set_line_width(4); c.stroke()
 
@@ -166,6 +180,17 @@ def carte(c, perso, idx, roue_col, t, actif=1.0):
             c.move_to(W / 2, iy); c.line_to(W / 2 + (k - 2) * 40, iy + 58); c.line_to(W / 2 + (k - 1) * 40, iy + 58); c.close_path()
             c.set_source_rgba(*col, 0.28 + 0.08 * math.sin(t * 2 + k)); c.fill()
         c.restore()
+    # reflet de vitre : grande diagonale douce + lueur qui suit la lumière
+    c.save(); forme(c, rouge, ix, iy, iw, ih); c.clip()
+    gx = ix + iw * (0.25 + 0.1 * math.sin(t * 0.5 + idx))
+    g = cairo.LinearGradient(gx - 70, iy, gx + 40, iy + 90)
+    g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(0.45, 1, 1, 1, 0.13)
+    g.add_color_stop_rgba(0.6, 1, 1, 1, 0.05); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+    c.set_source(g); c.paint()
+    g = cairo.LinearGradient(0, iy + ih * 0.55, 0, iy + ih)  # pied de la fenêtre dans l'ombre
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.45)
+    c.set_source(g); c.paint()
+    c.restore()
     for k, a in ((12, 0.4), (5, 0.55)):  # ombre intérieure
         forme(c, rouge, ix, iy, iw, ih); c.set_source_rgba(0, 0, 0, a); c.set_line_width(k); c.stroke()
     forme(c, rouge, ix, iy, iw, ih); c.set_source_rgb(*OUT); c.set_line_width(3); c.stroke()
