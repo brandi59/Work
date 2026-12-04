@@ -65,6 +65,7 @@ def glow_text(c, s, x, y, size, col, scale=1.0):
 # --------------------------------------------------------------- personnages
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 from personnages import SAUVEURS, CAUCHEMARS
+from fx import carte_fx
 
 def face(c, cx, cy, s, kind, col):
     """Visage placeholder (remplacé par des images générées en production)."""
@@ -91,6 +92,7 @@ def face(c, cx, cy, s, kind, col):
 
 # --------------------------------------------------------------------- roue
 CARD_W, CARD_H, GAP = 250, 330, 24
+ACCENT_FX = {(0.25, 0.6, 1): (0.3, 0.55, 1), (1, 0.25, 0.3): (1, 0.18, 0.15)}
 STEP = CARD_W + GAP
 
 def wheel_half(c, y0, names, accent, title_top, title_big, offset, hue_bg, t, winner):
@@ -136,7 +138,9 @@ def wheel_half(c, y0, names, accent, title_top, title_big, offset, hue_bg, t, wi
         c.set_source(g); c.fill_preserve()
         c.save(); c.clip()
         name, draw = names[i % n]
-        c.save(); c.translate(0, 22); c.scale(CARD_W / 300, CARD_W / 300); draw(c, accent, t + i); c.restore()
+        k = CARD_W / 300
+        c.save(); c.scale(k, (CARD_H - 50) / 320)
+        c.set_source_surface(carte_fx(draw, ACCENT_FX[accent], t + i * 1.7, i % n)); c.paint(); c.restore()
         c.restore()
         arch(c, 0, 0, CARD_W, CARD_H)
         c.set_source_rgba(*accent, 0.9); c.set_line_width(5); c.stroke()
