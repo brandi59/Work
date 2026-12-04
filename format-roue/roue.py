@@ -7,6 +7,7 @@ import cairo
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cartes import carte, BLEUE, ROUGE, CARD_W, CARD_H
+from fond import fond, ligne_energie, badge_vs
 
 W, H, FPS = 1080, 1920, 30
 DUR, SPIN = 7.0, 4.3
@@ -41,33 +42,18 @@ def titre(c, s, x, y, size, font="Anton", fill=(1, 1, 1), sw=0, glow=None, spaci
     c.restore()
 
 
-def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne):
-    # fond : dégradé, grand cercle, étoiles
-    g = cairo.LinearGradient(0, y0, 0, y0 + H / 2)
-    if col is BLEU:
-        g.add_color_stop_rgb(0, 0.03, 0.08, 0.2); g.add_color_stop_rgb(1, 0.12, 0.3, 0.6)
-    else:
-        g.add_color_stop_rgb(0, 0.45, 0.04, 0.07); g.add_color_stop_rgb(1, 0.2, 0.01, 0.03)
-    c.set_source(g); c.rectangle(0, y0, W, H / 2); c.fill()
-    c.save(); c.rectangle(0, y0, W, H / 2); c.clip()
-    c.set_source_rgba(*col, 0.22); c.set_line_width(2)
-    c.arc(W / 2, y0 + 500, 520, 0, 2 * math.pi); c.stroke()
-    c.arc(W / 2, y0 + 500, 470, 0, 2 * math.pi); c.stroke()
-    for i in range(16):
-        a = i * math.pi / 8 + t * 0.12
-        x, y = W / 2 + 495 * math.cos(a), y0 + 500 + 495 * math.sin(a)
-        c.save(); c.translate(x, y); c.rotate(a)
-        c.move_to(-8, -8); c.line_to(8, 0); c.line_to(-8, 8); c.stroke(); c.restore()
-    rnd = random.Random(int(y0) + 1)
-    for _ in range(45):
-        x, y = rnd.uniform(0, W), y0 + rnd.uniform(0, H / 2)
-        c.set_source_rgba(1, 1, 1, 0.25 + 0.25 * math.sin(t * 3 + x)); c.arc(x, y, rnd.uniform(1.2, 3), 0, 2 * math.pi); c.fill()
-    c.restore()
+def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
+    cy = y0 + 345
+    choc = (t - gagne) if gagne else None
+    # secousse de caméra à l'arrêt
+    if choc is not None and choc < 0.45:
+        k = (1 - choc / 0.45) ** 2
+        c.translate(14 * k * math.sin(choc * 90), 10 * k * math.cos(choc * 70))
+    fond(c, y0, col, t, vitesse, choc, cy + CARD_H / 2)
     # titres
     titre(c, petit, W / 2, y0 + 118, 54, fill=(0.88, 0.88, 0.92), sw=8, spacing=14)
     titre(c, grand, W / 2, y0 + 218, 140, fill=(1, 1, 1), glow=col)
     # cartes (les plus éloignées d'abord)
-    cy = y0 + 345
     n = len(liste); f = offset / STEP; base = math.floor(f)
     ks = sorted(range(-4, 5), key=lambda k: -abs(base + k - f))
     for k in ks:
@@ -100,17 +86,12 @@ def frame(c, t, cible_b, cible_r):
     tours = 3
     off_b = ease_out(t / SPIN) * STEP * (len(BLEUE) * tours + cible_b)
     off_r = ease_out((t - 0.6) / SPIN) * STEP * (len(ROUGE) * tours + cible_r)
-    demi_roue(c, 0, BLEUE, BLEU, "LA ROUE BLEUE", "SAUVEUR", off_b, t, SPIN if t > SPIN else 0)
-    demi_roue(c, H / 2, ROUGE, ROUGE_C, "LA ROUE ROUGE", "CAUCHEMAR", off_r, t, SPIN + 0.6 if t > SPIN + 0.6 else 0)
-    g = cairo.LinearGradient(0, 0, W, 0)
-    g.add_color_stop_rgb(0, 0.5, 0.75, 1); g.add_color_stop_rgb(0.5, 1, 1, 1); g.add_color_stop_rgb(1, 1, 0.4, 0.45)
-    c.set_source(g); c.rectangle(0, H / 2 - 5, W, 10); c.fill()
-    s = 1 + 0.06 * math.sin(t * 6)
-    c.save(); c.translate(W / 2, H / 2); c.scale(s, s)
-    c.arc(0, 0, 70, 0, 2 * math.pi); c.set_source_rgb(0.95, 0.95, 0.95); c.fill_preserve()
-    c.set_source_rgb(0.1, 0.1, 0.12); c.set_line_width(8); c.stroke()
-    titre(c, "VS", 0, 0, 80, fill=(0.1, 0.1, 0.12))
-    c.restore()
+    v = lambda tt: (1 - min(max(tt / SPIN, 0), 1)) ** 2.2 if tt > 0 else 0.0
+    c.save(); demi_roue(c, 0, BLEUE, BLEU, "LA ROUE BLEUE", "SAUVEUR", off_b, t, SPIN if t > SPIN else 0, v(t)); c.restore()
+    c.save(); demi_roue(c, H / 2, ROUGE, ROUGE_C, "LA ROUE ROUGE", "CAUCHEMAR", off_r, t,
+                        SPIN + 0.6 if t > SPIN + 0.6 else 0, v(t - 0.6)); c.restore()
+    ligne_energie(c, H / 2, t)
+    badge_vs(c, W / 2, H / 2, t, titre)
     if t > SPIN + 0.9:
         k = back_out((t - SPIN - 0.9) / 0.35)
         titre(c, "LA ROUE ROUGE A CHOISI", W / 2, H - 125, 66, sw=12, scale=k)
