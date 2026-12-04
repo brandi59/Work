@@ -145,7 +145,7 @@ def tete(c, x, y, s, defait=0.0, fil=0.0, cri=0.0, trempee=0.0, recousue=False, 
     c.restore()
 
 
-def corps(c, s, trempee=0.0, bras=0.0):
+def corps(c, s, trempee=0.0, bras=0.0, aiguille=0.0):
     """Corps assis : robe vichy, col blanc, bras ballants, jambes en collants rayés (origine = bas, centre)."""
     robe = tuple(v * (1 - 0.35 * trempee) for v in ROBE)
     # jambes vers l'avant
@@ -183,6 +183,15 @@ def corps(c, s, trempee=0.0, bras=0.0):
         c.set_source(grad_lin(c, -16, 0, 16, 0, [(0, tuple(v * 0.7 for v in LIN)), (0.5, LIN), (1, tuple(v * 0.6 for v in LIN))])); c.fill()
         for k in range(5):
             _point(c, -12, 15 + k * 18, -16, 22 + k * 18, (0.35, 0.25, 0.18), 1.6)
+        if sgn == 1 and aiguille > 0:   # grande aiguille tenue dans la main, fil rouge
+            c.save(); c.translate(0, 104); c.rotate(-0.5)
+            c.move_to(0, 10); c.curve_to(30, 80 * aiguille, -40, 120 * aiguille, 20, 190 * aiguille)
+            c.set_source_rgba(0.75, 0.05, 0.05, aiguille); c.set_line_width(3); c.stroke()
+            c.move_to(-3, -10); c.line_to(0, -150 * aiguille); c.line_to(3, -10); c.close_path()
+            c.set_source(grad_lin(c, -4, 0, 4, 0, [(0, (0.45, 0.47, 0.5)), (0.5, (0.95, 0.96, 1)), (1, (0.4, 0.42, 0.45))])); c.fill()
+            c.save(); c.translate(0, 0); c.scale(1, 2.2); c.arc(0, 0, 3.2, 0, 2 * math.pi); c.restore()
+            c.set_source_rgb(0.55, 0.57, 0.6); c.set_line_width(1.5); c.stroke()
+            c.restore()
         c.restore()
 
 
@@ -190,6 +199,6 @@ def poupee_assise(c, x, y, s, t=0.0, **etat):
     c.save(); c.translate(x, y); c.scale(s, s)
     c.save(); c.translate(0, 20); c.scale(1, 0.22); c.arc(0, 0, 120, 0, 2 * math.pi); c.restore()
     c.set_source(grad_rad(c, 0, 20, 10, 130, [(0, (0, 0, 0, 0.55)), (1, (0, 0, 0, 0))])); c.fill()
-    corps(c, s, etat.get("trempee", 0.0), etat.pop("bras", 0.0))
+    corps(c, s, etat.get("trempee", 0.0), etat.pop("bras", 0.0), etat.pop("aiguille", 0.0))
     tete(c, 0, -235, 0.95, t=t, **etat)
     c.restore()

@@ -1,6 +1,6 @@
 """Histoire après la roue : « La Pleureuse contre La Poupée Cousue » — décors réalistes.
 
-Version de validation SANS voix off (sous-titres au rythme d'une voix posée). Décors : reel.py,
+Version « combat » : la Poupée Cousue veut te tuer, la Pleureuse arrive et la combat. Voix off : voix_combat.json. Décors : reel.py,
 chambre_reel.py, exterieurs_reel.py ; personnages : poupee.py, personnages_reel.py.
 
 Usage : python3 histoire_poupee.py <sortie.mp4> [nb_processus]
@@ -27,43 +27,45 @@ W, H, FPS = 1080, 1920, 30
 B_POUPEE, R_PLEUREUSE = 2, 5            # index sur les roues : La Pleureuse (bleue), La Poupée Cousue (rouge)
 
 SCRIPT = [
-    ("Dimanche matin, vide-grenier du village.", "brocante", {}),
-    ("Tu achètes une poupée à ta fille. Deux euros.", "brocante", {}),
-    ("La vendeuse refuse de la toucher.", "brocante", {}),
+    ("Vide-grenier du dimanche.", "brocante", {}),
+    ("Ta mère t'achète une poupée. Deux euros.", "brocante", {}),
+    ("La vendeuse chuchote : ne dors jamais près d'elle.", "brocante", {}),
     ("Sa bouche est cousue. Ses yeux aussi.", "gros_plan", {}),
     ("Le soir, tu la poses sur l'étagère.", "chambre", {}),
-    ("Deux heures du matin. Le babyphone grésille.", "babyphone", {}),
-    ("La poupée n'est plus sur l'étagère.", "babyphone", {}),
-    ("Elle est assise sur le lit de ta fille.", "babyphone", {}),
-    ("Tu allumes : elle est sur l'étagère.", "allume", {}),
-    ("Au réveil, un fil pend de sa bouche.", "fil", {}),
-    ("Ta fille chuchote : elle veut ma voix.", "fille", {}),
+    ("Deux heures du matin. Elle est sur ton lit.", "lit", {}),
+    ("Elle découd sa bouche, point par point.", "points", {}),
+    ("Dans sa main : une aiguille et un fil rouge.", "aiguille", {}),
     ("La Poupée Cousue.", "rev_poupee", {"rev": True}),
-    ("Chaque nuit, un point de couture se défait.", "points", {}),
-    ("La troisième nuit, ta fille ne parle plus.", "muette", {}),
-    ("Dehors, il pleut. La rivière déborde.", "riviere", {}),
-    ("Sur l'écran, une femme trempée, au pied du lit.", "babyphone2", {}),
-    ("Elle pleure.", "babyphone2", {}),
+    ("Elle coud la bouche de ceux qui la voient.", "coud", {}),
+    ("Un point. Deux points.", "coud", {}),
+    ("Tu ne peux plus crier. Tu étouffes.", "etouffe", {}),
+    ("Soudain, l'eau monte sous la porte.", "crue", {}),
     ("La Pleureuse.", "rev_pleureuse", {"rev": True}),
-    ("On dit qu'elle cherche ses enfants noyés.", "pleureuse", {}),
-    ("Mais elle ne touche pas à ta fille.", "visite", {}),
-    ("Elle arrache la poupée de l'étagère.", "visite", {}),
-    ("La poupée hurle avec la voix de ta fille.", "cri", {}),
+    ("Elle n'a pas sauvé ses enfants.", "pleureuse", {}),
+    ("Elle te sauvera, toi.", "pleureuse", {}),
+    ("La poupée lance ses fils.", "combat", {}),
+    ("Ils s'enroulent autour de sa gorge.", "combat", {}),
+    ("La Pleureuse hurle. Les vitres explosent.", "combat", {}),
+    ("Les fils cassent.", "combat", {}),
+    ("Elle attrape la poupée.", "attrape", {}),
+    ("La poupée hurle, avec ta voix.", "cri", {}),
     ("La rivière l'avale.", "noyade", {"pad": 0.7}),
-    ("Au matin, ta fille parle à nouveau.", "matin", {}),
-    ("Dimanche suivant, la vendeuse est revenue.", "brocante2", {}),
-    ("Sur sa table, une poupée trempée.", "brocante2", {}),
+    ("Les fils de ta bouche tombent. Tu respires.", "matin", {}),
+    ("Tu as survécu… cette fois.", "matin", {}),
+    ("Dimanche suivant, une poupée trempée sur la table.", "brocante2", {}),
     ("Sa bouche est recousue.", "recousue", {}),
 ]
 
-VOIX_DIR = os.environ.get("VOIX_DIR_POUPEE", "/tmp/claude-0/s/139923027966/scratchpad/voix/poupee")
+# --------------------------------------------------------------------------- voix off (Fish Audio, manifeste voix_combat.json)
+MANIFESTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voix_combat.json")
+VOIX_DIR = os.environ.get("VOIX_DIR_POUPEE", "/tmp/claude-0/s/139923027966/scratchpad/voix/combat")
 
 def _clip(nom):
-    """Clip de voix sans blancs (téléchargé depuis Fish Audio si absent ; voir voix_poupee.json)."""
+    """Clip de voix sans blancs (téléchargé depuis Fish Audio si absent)."""
     wav = os.path.join(VOIX_DIR, nom + ".wav")
     if not os.path.exists(wav):
         import json
-        man = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "voix_poupee.json")))
+        man = json.load(open(MANIFESTE))
         tid = next(c_["task_id"] for c_ in man["clips"] if c_["nom"] == nom)
         os.makedirs(VOIX_DIR, exist_ok=True); mp3 = os.path.join(VOIX_DIR, "raw_" + nom + ".mp3")
         subprocess.run(["curl", "-sf", "-o", mp3, f"https://platform.r2.fish.audio/tasks/{man['date']}/{tid}.mp3"], check=True)
@@ -71,10 +73,12 @@ def _clip(nom):
     w = wave.open(wav)
     return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 
-try:
-    VOIX = {n: _clip(n) for n in ["i0", "i1", "i2", "i3"] + [f"s{k}" for k in range(len(SCRIPT))]}
-except Exception as ex:  # pas de voix : version muette
-    print("voix off indisponible :", ex); VOIX = {}
+VOIX = {}
+if os.path.exists(MANIFESTE) and not os.environ.get("SANS_VOIX"):
+    try:
+        VOIX = {n: _clip(n) for n in ["i0", "i1", "i2", "i3"] + [f"s{k}" for k in range(len(SCRIPT))]}
+    except Exception as ex:  # pas de voix : version muette
+        print("voix off indisponible :", ex); VOIX = {}
 FIN = 2.4
 MOT = H1.MOT
 _mots, _syll = H1._mots, H1._syll
@@ -110,11 +114,15 @@ def at(key, u=0.0):
     b = T[key]; return b["t0"] + u * b["d"]
 
 # instants clés
-T_POPS = [at("points0", u) for u in (0.3, 0.55, 0.8)]          # points de couture qui sautent
-T_ARRACHE = at("visite1", 0.42)
-T_ECLAIRS = [at("riviere0", 0.18), at("riviere0", 0.75), at("pleureuse0", 0.6)]
+T_POPS = [at("points0", u) for u in (0.3, 0.55, 0.8)]          # points de sa bouche qui sautent
+T_COUD = [at("coud0", 0.55), at("coud1", 0.1), at("coud1", 0.55)]   # points cousus sur ta bouche
+T_FILS = at("combat0", 0.15)                                   # la poupée lance ses fils
+T_HURLE = at("combat2", 0.1)                                   # cri de la Pleureuse
+T_CASSE = at("combat3", 0.12)                                  # les fils cassent
+T_ARRACHE = at("attrape0", 0.35)
+T_ECLAIRS = [at("crue0", 0.5), T_HURLE, at("pleureuse0", 0.6)]
 T_PLOUF = at("noyade0", 0.62)
-IMPACTS = [b["t0"] for b in BEATS if b["op"].get("rev")] + [T_ARRACHE, at("cri0", 0.05), T_PLOUF] + T_POPS
+IMPACTS = [b["t0"] for b in BEATS if b["op"].get("rev")] + [T_ARRACHE, at("cri0", 0.05), T_PLOUF, T_HURLE, T_CASSE] + T_POPS + T_COUD
 
 
 # --------------------------------------------------------------------------- outils
@@ -306,7 +314,8 @@ def sc_fille(c, e, muette=False, matin=False):
         if muette:
             PR.fille(cc, t, peur=0.7, main_gorge=ease(bt / 0.8), coutures=ease((bt - 0.6) / 1.4) * 0.9, regard=(0.3 * math.sin(t * 3), 0))
         elif matin:
-            PR.fille(cc, t, bouche=0.7 if bt < d - 0.4 else 0.0, sourire=0.9)
+            st_ = e["st"]
+            PR.fille(cc, t, coutures=0.9 * (1 - ease(st_ / 1.0)), bouche=0.5 if 1.3 < st_ < 2.6 else 0.0, sourire=0.9 * ease((st_ - 2.0) / 1.0))
         else:
             PR.fille(cc, t, bouche=0.35 if 0.2 < bt < d - 0.3 else 0.0, regard=(0.4, 0.2))
     if matin:
@@ -323,7 +332,7 @@ def sc_points(c, e):
     nb = sum(1 for tp in T_POPS if e["t"] >= tp)
     choc = max([math.exp(-(e["t"] - tp) * 12) for tp in T_POPS if e["t"] >= tp] + [0])
     c.save(); tremble(c, t, 0.5); H1.secousse(c, choc, 0.6)
-    c.save(); cam(c, 2.4, *CR.ETAGERE_POUPEE); RL.poser(c, flou_cache("nuit-et", lambda: CR.surface("nuit", "etagere"), 20, 0.2)); c.restore()
+    c.save(); cam(c, 2.0, 700, 950); RL.poser(c, flou_cache("nuit-vide", lambda: CR.surface("nuit", None), 22, 0.35)); c.restore()
     cam(c, 1.06 + 0.08 * nb + 0.03 * choc, 540, 1000)
     gros_plan_poupee(c, t, 540, 1740, 3.0, cle=(0.7, 0.78, 1.0), cote=-1, fill=(0.12, 0.1, 0.16), rim=(1, 0.6, 0.35), rim_k=1.2, ombre=0.9,
                      defait=nb / 7, fil=0.6 if nb else 0.3)
@@ -343,29 +352,36 @@ def sc_riviere(c, e):
         c.set_source_rgba(0.75, 0.82, 1, 0.55 * ecl); c.paint()
 
 def sc_pleureuse(c, e):
-    """On dit qu'elle cherche ses enfants noyés : gros plan, cheveux trempés, visage entrevu."""
-    t, bt, d = e["t"], e["bt"], e["d"]
+    """Elle n'a pas sauvé ses enfants... : gros plan dans la chambre inondée, visage entrevu."""
+    t, bt, d, st = e["t"], e["bt"], e["d"], e["st"]
     c.save(); tremble(c, t, 0.7)
-    c.save(); cam(c, 1.6, 540, 1000); RL.poser(c, flou_cache("riv", lambda: X.riviere(), 16, 0.1)); X.eau_anim(c, t); c.restore()
-    c.set_source_rgba(0, 0.01, 0.03, 0.35); c.paint()
+    c.save(); cam(c, 1.5, 560, 1000); RL.poser(c, flou_cache("nuit-vide", lambda: CR.surface("nuit", None), 22, 0.35)); c.restore()
+    c.set_source_rgba(0, 0.01, 0.03, 0.3); c.paint()
     s = 2.3
-    z = 1.0 + 0.1 * ease(bt / d)
-    cam(c, z, 540, 600)
+    cam(c, 1.0 + 0.06 * st, 540, 600)
     def dr(cc):
         cc.scale(s, s); cc.translate(0, -20)
-        PR.pleureuse(cc, t, visage=0.3 + 0.7 * ease((bt - 0.3) / 1.2), cri=0.3 * abs(math.sin(t * 2)))
+        PR.pleureuse(cc, t, visage=0.3 + 0.7 * ease((st - 0.3) / 1.4), cri=0.3 * abs(math.sin(t * 2)))
     PR.eclairer_perso(c, dr, 540 - 250 * s, 120, 500 * s, 820 * s, cle=(0.48, 0.56, 0.75), cote=-1, fill=(0.04, 0.05, 0.09), rim=(0.6, 0.75, 1), rim_k=1.2, ombre=0.95)
     c.restore()
-    D.pluie(c, t, 0.8, 0.15, seed=7)
+    gouttes(c, t)
     te = T_ECLAIRS[2]
     if t >= te and t - te < 0.5:
         c.set_source_rgba(0.75, 0.82, 1, 0.5 * math.exp(-(t - te) * 7)); c.paint()
 
-def _femme_chambre(c, t, x, y, s, flip=False, bras=0.0, tend=0.0, poupee_main=False, cle=(0.62, 0.72, 1.0)):
+def gouttes(c, t, n=26):
+    """Gouttes qui tombent des cheveux et de la robe trempée (premier plan)."""
+    rnd = random.Random(11)
+    for k in range(n):
+        x = rnd.uniform(60, 1020); v = rnd.uniform(500, 900); y0 = rnd.uniform(-200, 1900)
+        y = (y0 + v * t) % 2100 - 100
+        c.move_to(x, y); c.line_to(x, y + 26); c.set_source_rgba(0.75, 0.85, 1, 0.35); c.set_line_width(3); c.stroke()
+
+def _femme_chambre(c, t, x, y, s, flip=False, bras=0.0, tend=0.0, poupee_main=False, cle=(0.62, 0.72, 1.0), visage=0.0, cri=0.0):
     def dr(cc):
         cc.scale(s, s)
         if flip: cc.translate(500, 0); cc.scale(-1, 1)
-        PR.pleureuse(cc, t, bras=bras, tend=tend, visage=0.0)
+        PR.pleureuse(cc, t, bras=bras, tend=tend, visage=visage, cri=cri)
         if poupee_main:   # la poupée pend au bout de son bras
             cc.save(); cc.translate(470, 520 + 10 * math.sin(t * 6)); cc.rotate(0.4 * math.sin(t * 5)); PP.poupee_assise(cc, 0, 0, 0.62, t=t, cri=0.6, bras=0.8); cc.restore()
     PR.eclairer_perso(c, dr, x - 250 * s, y - 1100 * s, (560 if poupee_main else 500) * s, 1180 * s, cle=cle, cote=-1, fill=(0.06, 0.07, 0.12), rim=(1, 0.65, 0.35), rim_k=0.7, ombre=0.85)
@@ -385,6 +401,196 @@ def sc_visite(c, e):
         H1.secousse(c, max(0, 1 - (t - T_ARRACHE) / 0.35) if grab else 0)
         _femme_chambre(c, t, 640 if not grab else 660, 1560, 0.82, flip=True, bras=0.3 + 0.7 * ease(bt / 0.5), tend=0.5, poupee_main=grab)
     c.restore()
+
+# --------------------------------------------------------------------------- nouvelles scènes (version combat)
+def eau_chambre(c, t, niv):
+    """La chambre inondée : eau noire qui monte du sol, reflets de lune et vaguelettes."""
+    if niv <= 0: return
+    y0 = H + 60 - niv
+    c.move_to(-200, y0)
+    for k in range(0, 1500, 40):
+        c.line_to(-200 + k, y0 + 6 * math.sin(k * 0.02 + t * 2.4) + 4 * math.sin(k * 0.05 - t * 3.3))
+    c.line_to(1400, H + 300); c.line_to(-200, H + 300); c.close_path()
+    c.set_source(RL.grad_lin(c, 0, y0, 0, H + 100, [(0, (0.05, 0.09, 0.13, 0.78)), (1, (0.01, 0.02, 0.04, 0.95))])); c.fill()
+    for j in range(16):   # reflet de la fenêtre / de la lune
+        yy = y0 + 12 + j * 14
+        if yy > H: break
+        dx = 18 * math.sin(yy * 0.05 + t * 2.8)
+        c.rectangle(330 + dx - 90 * (1 - j / 20), yy, 180 * (1 - j / 20), 3); c.set_source_rgba(0.6, 0.72, 1, 0.3 * (1 - j / 16)); c.fill()
+    for k in range(10):   # rides
+        rr = random.Random(k * 13); x = rr.uniform(0, W); p = (t * 0.7 + k * 0.17) % 1
+        c.save(); c.translate(x, y0 + 30 + rr.uniform(0, max(1, niv - 60))); c.scale(1, 0.2); c.arc(0, 0, 30 + 120 * p, 0, 2 * math.pi); c.restore()
+        c.set_source_rgba(0.6, 0.72, 0.95, 0.25 * (1 - p)); c.set_line_width(2); c.stroke()
+
+def sc_lit(c, e):
+    """Deux heures du matin. Elle est sur ton lit."""
+    t, bt, d = e["t"], e["bt"], e["d"]
+    p = ease(bt / d)
+    c.save(); tremble(c, t, 0.8)
+    cam(c, 1.0 + 0.9 * p, CR.LIT_POUPEE[0], CR.LIT_POUPEE[1] - 80)
+    RL.poser(c, CR.surface("nuit", "lit")); faisceau_lune(c, t); guirlande_anim(c, t)
+    c.restore()
+
+def sc_aiguille(c, e):
+    """Dans sa main : une aiguille et un fil rouge."""
+    t, bt, d = e["t"], e["bt"], e["d"]
+    c.save(); tremble(c, t, 0.5)
+    c.save(); cam(c, 2.0, 700, 950); RL.poser(c, flou_cache("nuit-vide", lambda: CR.surface("nuit", None), 22, 0.35)); c.restore()
+    cam(c, 1.08 + 0.14 * ease(bt / d), 640, 1150)
+    gros_plan_poupee(c, t, 540, 1740, 3.0, cle=(0.7, 0.78, 1.0), cote=-1, fill=(0.12, 0.1, 0.16), rim=(1, 0.5, 0.35), rim_k=1.2, ombre=0.9,
+                     defait=3 / 7, fil=0.6, bras=0.35 * ease(bt / 0.6), aiguille=ease(bt / 0.7))
+    c.restore()
+
+def _aiguille_ecran(c, x, y, ang, L=420, fil=1.0):
+    """Grande aiguille au premier plan (pointe en x, y), fil rouge derrière."""
+    c.save(); c.translate(x, y); c.rotate(ang)
+    c.move_to(L, 0); c.curve_to(L + 120, 40, L + 200, -60, L + 380 * fil, 30)
+    c.set_source_rgba(0.7, 0.03, 0.03, 0.95); c.set_line_width(7); c.stroke()
+    c.move_to(0, 0); c.line_to(L, -9); c.line_to(L, 9); c.close_path()
+    c.set_source(RL.grad_lin(c, 0, -9, 0, 9, [(0, (0.4, 0.42, 0.46)), (0.5, (0.97, 0.98, 1)), (1, (0.35, 0.37, 0.4))])); c.fill()
+    c.save(); c.translate(L - 30, 0); c.scale(2.6, 1); c.arc(0, 0, 4, 0, 2 * math.pi); c.restore()
+    c.set_source_rgb(0.1, 0.1, 0.12); c.fill()
+    c.restore()
+
+def sc_coud(c, e, etouffe=False):
+    """Elle coud ta bouche (points qui s'ajoutent), puis tu étouffes."""
+    t, bt, d, st = e["t"], e["bt"], e["d"], e["st"]
+    nb = sum(1 for tp in T_COUD if t >= tp)
+    choc = max([math.exp(-(t - tp) * 10) for tp in T_COUD if t >= tp] + [0])
+    c.save(); tremble(c, t, 0.6 + (1.4 * ease(bt / d) if etouffe else 0)); H1.secousse(c, choc, 0.5)
+    c.save(); cam(c, 1.8, 500, 1000); RL.poser(c, flou_cache("nuit", lambda: CR.surface("nuit", "etagere"), 24)); c.restore()
+    z = 1.0 + (0.08 * st if not etouffe else 0.15 + 0.15 * ease(bt / d))
+    cam(c, z, 540, 760 if not etouffe else 1000)
+    sc_ = 2.0
+    cout = (0.9 + 0.1 * ease(bt / d)) if etouffe else min(0.9, 0.12 + 0.26 * nb)
+    def dr(cc):
+        cc.scale(sc_, sc_)
+        PR.fille(cc, t, peur=1.0, main_gorge=ease(bt / 0.6) if etouffe else 0.0, coutures=cout,
+                 regard=(0.35 * math.sin(t * (9 if etouffe else 3)), 0.1))
+    PR.eclairer_perso(c, dr, 540 - 300 * sc_, 1940 - 800 * sc_, 600 * sc_, 800 * sc_, cle=(1.0, 0.62, 0.35), cote=1, fill=(0.14, 0.18, 0.32), rim=(0.55, 0.65, 1), rim_k=1.0, ombre=0.85)
+    if not etouffe:   # l'aiguille entre et ressort à chaque point
+        ph = min([abs(t - tp) for tp in T_COUD] + [9])
+        k = math.exp(-ph * 5)
+        _aiguille_ecran(c, 585 + 240 * (1 - k), 1300 - 90 * (1 - k), -0.35, fil=1.0)
+    c.restore()
+    if etouffe:
+        c.set_source(RL.grad_rad(c, 540, 900, 250, 1050, [(0, (0, 0, 0, 0)), (1, (0, 0, 0, 0.75 * ease(bt / d)))])); c.paint()
+    if choc > 0.05:
+        c.set_source_rgba(0.6, 0, 0, 0.2 * choc); c.paint()
+
+def sc_crue(c, e):
+    """Soudain, l'eau monte sous la porte : la chambre s'inonde, les lumières vacillent."""
+    t, bt, d = e["t"], e["bt"], e["d"]
+    c.save(); tremble(c, t, 0.7); cam(c, 1.06 + 0.06 * ease(bt / d), 540, 1000)
+    RL.poser(c, CR.surface("nuit", "lit")); faisceau_lune(c, t, 0.05); guirlande_anim(c, t, 0.3 + 0.5 * ease(bt / d))
+    c.restore()
+    eau_chambre(c, t, 30 + 260 * ease(bt / d))
+    te = T_ECLAIRS[0]
+    if t >= te and t - te < 0.4:
+        c.set_source_rgba(0.75, 0.82, 1, 0.45 * math.exp(-(t - te) * 8)); c.paint()
+
+PL = (310, 1760, 1.0)           # la Pleureuse dans la chambre (pieds, échelle)
+PD = (790, 1290, 0.85)          # la poupée au pied du lit, côté caméra (base, échelle)
+
+def _fils(c, t, p, serre=0.0, casse=-1.0):
+    """Fils rouges lancés de la main de la poupée vers la gorge de la Pleureuse."""
+    hx, hy = PD[0] - 150 * PD[2], PD[1] - 105 * PD[2]
+    nx, ny = PL[0] + 5, PL[1] - 1100 * PL[2] + 300 * PL[2]
+    rnd = random.Random(5)
+    for k in range(9):
+        a0 = rnd.uniform(-1, 1); a1 = rnd.uniform(-1, 1)
+        c1 = (hx + (nx - hx) * 0.3, hy - 260 * a0 - 120)
+        c2 = (hx + (nx - hx) * 0.7, ny - 200 * a1 - 60)
+        tx, ty = nx + 24 * math.cos(k * 0.7 + t * 5) * (1 - serre), ny + 14 * math.sin(k * 1.3 + t * 4) * (1 - serre)
+        pts = []
+        for j in range(41):
+            u = j / 40 * p
+            x = (1 - u) ** 3 * hx + 3 * (1 - u) ** 2 * u * c1[0] + 3 * (1 - u) * u * u * c2[0] + u ** 3 * tx
+            y = (1 - u) ** 3 * hy + 3 * (1 - u) ** 2 * u * c1[1] + 3 * (1 - u) * u * u * c2[1] + u ** 3 * ty
+            pts.append((x + 3 * math.sin(j + t * 20) * (1 - serre), y))
+        if casse >= 0:   # fils cassés : chaque moitié se replie
+            q = min(1, casse / 0.5); m = len(pts) // 2
+            pts = pts[:int(m * (1 - q)) + 1] + [(None, None)] + pts[m + int(m * q):]
+        c.new_path(); first = True
+        for x, y in pts:
+            if x is None: first = True; continue
+            if first: c.move_to(x, y); first = False
+            else: c.line_to(x, y)
+        c.set_source_rgba(0.85, 0.05, 0.05, 0.95); c.set_line_width(4); c.stroke()
+    if serre > 0:   # tours de fil serrés autour du cou
+        for r in range(5):
+            c.save(); c.translate(nx, ny - 8 + r * 7); c.scale(1, 0.28); c.arc(0, 0, 40 - 8 * serre, 0, 2 * math.pi); c.restore()
+            c.set_source_rgba(0.8, 0.04, 0.04, 0.9 * serre); c.set_line_width(4); c.stroke()
+
+def _eclats(c, t, t0):
+    """Éclats de vitre projetés depuis la fenêtre."""
+    q = t - t0
+    if q < 0 or q > 1.4: return
+    x0, y0, x1, y1 = CR.FENETRE; rnd = random.Random(9)
+    for _ in range(70):
+        sx, sy = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+        vx, vy = (sx - 435) * rnd.uniform(1.5, 4), rnd.uniform(-500, 300)
+        x = sx + vx * q; y = sy + vy * q + 1500 * q * q; r = rnd.uniform(6, 22); a = rnd.uniform(0, 6) + q * rnd.uniform(-9, 9)
+        c.save(); c.translate(x, y); c.rotate(a)
+        c.move_to(-r, -r * 0.3); c.line_to(r * 0.8, -r * 0.6); c.line_to(r * 0.2, r * 0.7); c.close_path(); c.restore()
+        c.set_source_rgba(0.8, 0.9, 1, 0.75 * max(0, 1 - q / 1.4)); c.fill()
+
+def sc_combat(c, e):
+    """Le combat dans la chambre inondée : fils lancés, gorge serrée, cri qui fait exploser les vitres, fils cassés."""
+    t, k, bt, d = e["t"], e["k"], e["bt"], e["d"]
+    sec = 0
+    if t >= T_HURLE: sec = max(sec, math.exp(-(t - T_HURLE) * 3))
+    if t >= T_CASSE: sec = max(sec, math.exp(-(t - T_CASSE) * 6))
+    c.save(); tremble(c, t, 0.8); H1.secousse(c, sec, 1.0)
+    z = (1.3 + 0.06 * bt, 1.55 + 0.25 * ease(bt / d), 1.45 - 0.15 * ease(bt / 0.4), 1.35)[k]
+    foyer = ((560, 1130), (400, 1000), (450, 1060), (600, 1130))[k]
+    cam(c, z, *foyer)
+    RL.poser(c, CR.surface("nuit", None)); faisceau_lune(c, t, 0.05 if t < T_HURLE else 0.12)
+    guirlande_anim(c, t, 0.4 if t < T_HURLE else 1.0)
+    # la poupée, debout sur le lit, bras levé
+    recul = 30 * math.exp(-(t - T_CASSE) * 4) if t >= T_CASSE else 0
+    c.save(); c.translate(recul, -recul * 0.3); c.translate(2 * PD[0], 0); c.scale(-1, 1)
+    gros_plan_poupee(c, t, PD[0], PD[1], PD[2], cle=(0.7, 0.75, 0.95), cote=1, fill=(0.1, 0.08, 0.12), rim=(1, 0.4, 0.3), rim_k=1.3, ombre=0.9,
+                     defait=5 / 7, fil=0.6, bras=0.9, aiguille=1.0 if k < 3 else 0.0, cri=0.4 if k >= 2 else 0.0)
+    c.restore()
+    if k == 0: _fils(c, t, ease(bt / 0.7))
+    elif k == 1: _fils(c, t, 1.0, serre=ease(bt / 0.8))
+    elif k == 2: _fils(c, t, 1.0, serre=1.0 - 0.3 * ease((t - T_HURLE) / 1.2) if t >= T_HURLE else 1.0)
+    else: _fils(c, t, 1.0, serre=0.7, casse=t - T_CASSE if t >= T_CASSE else -1)
+    hurle = k == 2 and t >= T_HURLE
+    _femme_chambre(c, t, PL[0], PL[1] + 6 * math.sin(t * 9) * (k == 1), PL[2], flip=False,
+                   bras=(0.2, 0.75, 0.9, 0.5)[k], tend=(0.2, 0.0, 0.3, 0.6)[k], visage=1.0 if k >= 2 else 0.2,
+                   cri=1.0 if hurle else (0.4 if k == 1 else 0.0), cle=(0.7, 0.8, 1.1) if hurle else (0.62, 0.72, 1.0))
+    _eclats(c, t, T_HURLE)
+    if hurle:   # onde de choc depuis sa bouche
+        q = t - T_HURLE; hx, hy = PL[0], PL[1] - 1100 * PL[2] + 200 * PL[2]
+        for j in range(3):
+            r = 80 + 1400 * ((q * 0.9 + j * 0.18) % 1)
+            c.arc(hx, hy, r, 0, 2 * math.pi); c.set_source_rgba(0.8, 0.9, 1, 0.35 * (1 - r / 1500)); c.set_line_width(18); c.stroke()
+    c.restore()
+    eau_chambre(c, t, 250 + (70 * math.sin(t * 6) * math.exp(-(t - T_HURLE) * 2) if t >= T_HURLE else 0))
+    if t >= T_HURLE and t - T_HURLE < 0.35:
+        c.set_source_rgba(0.85, 0.9, 1, 0.6 * (1 - (t - T_HURLE) / 0.35)); c.paint()
+    if t >= T_CASSE and t - T_CASSE < 0.25:
+        c.set_source_rgba(0.7, 0, 0, 0.3 * (1 - (t - T_CASSE) / 0.25)); c.paint()
+
+def sc_attrape(c, e):
+    """Elle attrape la poupée sur le lit."""
+    t, bt, d = e["t"], e["bt"], e["d"]
+    grab = t >= T_ARRACHE
+    c.save(); tremble(c, t, 0.6)
+    cam(c, 1.35 + 0.15 * ease(bt / d), 600, 1130)
+    RL.poser(c, CR.surface("nuit", None)); faisceau_lune(c, t, 0.12); guirlande_anim(c, t, 1.0)
+    H1.secousse(c, max(0, 1 - (t - T_ARRACHE) / 0.35) if grab else 0)
+    if not grab:
+        c.save(); c.translate(2 * PD[0], 0); c.scale(-1, 1)
+        gros_plan_poupee(c, t, PD[0], PD[1], PD[2], cle=(0.7, 0.75, 0.95), cote=1, fill=(0.1, 0.08, 0.12), rim=(1, 0.4, 0.3), rim_k=1.3, ombre=0.9,
+                         defait=5 / 7, fil=0.6, bras=0.3, cri=0.3)
+        c.restore()
+    x = 330 + 230 * ease(bt / (T_ARRACHE - e["t0"] + 0.01)) if not grab else 560
+    _femme_chambre(c, t, x, 1760, 1.0, flip=False, bras=0.4 + 0.6 * ease(bt / 0.4), tend=0.6, poupee_main=grab, visage=0.6)
+    c.restore()
+    eau_chambre(c, t, 250)
 
 def sc_cri(c, e):
     """La poupée hurle avec la voix de ta fille : bouche arrachée, fils qui volent, main blanche."""
@@ -459,10 +665,10 @@ POUPEE_CARTE = cartes.pantin
 PLEUREUSE_CARTE = cartes.llorona
 SCENES = {
     "brocante": sc_brocante, "brocante2": lambda c, e: sc_brocante(c, e, gris=True), "gros_plan": sc_gros_plan,
-    "chambre": sc_chambre, "babyphone": sc_babyphone, "babyphone2": lambda c, e: sc_babyphone(c, e, femme=True),
-    "allume": sc_allume, "fil": sc_fil, "fille": sc_fille, "muette": lambda c, e: sc_fille(c, e, muette=True),
-    "matin": lambda c, e: sc_fille(c, e, matin=True), "points": sc_points, "riviere": sc_riviere,
-    "pleureuse": sc_pleureuse, "visite": sc_visite, "cri": sc_cri, "noyade": sc_noyade, "recousue": sc_recousue,
+    "chambre": sc_chambre, "lit": sc_lit, "points": sc_points, "aiguille": sc_aiguille,
+    "coud": sc_coud, "etouffe": lambda c, e: sc_coud(c, e, etouffe=True), "crue": sc_crue,
+    "pleureuse": sc_pleureuse, "combat": sc_combat, "attrape": sc_attrape, "cri": sc_cri, "noyade": sc_noyade,
+    "matin": lambda c, e: sc_fille(c, e, matin=True), "recousue": sc_recousue,
     "rev_poupee": lambda c, e: H1.sc_revelation(c, e, POUPEE_CARTE, (0.85, 0.6, 1), (0.85, 0.2, 0.35), "LA POUPÉE COUSUE", "sang"),
     "rev_pleureuse": lambda c, e: H1.sc_revelation(c, e, PLEUREUSE_CARTE, (0.8, 0.9, 1), (0.35, 0.6, 1), "LA PLEUREUSE", "glace"),
 }
@@ -492,7 +698,7 @@ def avant_plan(c, b, e):
     if sc == "brocante":
         x = 1150 - 60 * st   # piquet de parasol au premier plan
         H1._flou_trait(c, [(x, -100), (x - 20, H + 100)], 70, (0.2, 0.15, 0.1), 0.85)
-    elif sc in ("chambre", "visite"):
+    elif sc in ("chambre", "lit", "crue", "attrape"):
         x = -40 + 40 * st    # montant du lit / rideau au premier plan
         H1._flou_trait(c, [(x, -100), (x + 10, H + 100)], 120, (0.02, 0.02, 0.04), 0.9)
     elif sc == "riviere":
@@ -507,7 +713,7 @@ _scs = []
 for b_ in BEATS:
     if b_["k"] == 0 and not b_["op"].get("rev"): _scs.append(b_["sc"])
 TRANS = {sc_: TYPES_TRANS[i % len(TYPES_TRANS)] for i, sc_ in enumerate(_scs)}
-TRANS.update({"babyphone": "glitch", "babyphone2": "glitch", "allume": "flash", "cri": "glitch", "riviere": "flash"})
+TRANS.update({"lit": "glitch", "crue": "flash", "combat": "glitch", "cri": "glitch", "etouffe": "glitch", "noyade": "flash", "attrape": "whip"})
 TRANS_D = 0.24
 
 def fx_post(arr, th):
@@ -570,62 +776,61 @@ def sons(sr=44100):
         x = t0
         while x < t1:
             seg = part(sig, 0, min(len(sig) / sr, t1 - x + 0.05), min(fondu, (t1 - x) / 3)); add(x, seg, g, pan); x += len(sig) / sr - 0.3
-    # vide-grenier : rumeur de rue, oiseaux
-    t_b1 = at("gros_plan0")
-    boucle(S(93340), 0, t_b1 + 0.4, 0.35)
+    # vide-grenier : rumeur de rue, oiseaux, chuchotement de la vendeuse
+    boucle(S(93340), 0, at("gros_plan0") + 0.4, 0.35)
     add(0.2, part(S(414710), 0, 6), 0.35, 0.3)
-    add(at("brocante2") + 0.35, R.AMB.sub(1.2, f0=60, f1=35), 0.4)   # la vendeuse recule
+    add(at("brocante2") + 0.25, P(S(234044), 1.15), 0.9, -0.3)
     add(at("gros_plan0") + 0.05, R.AMB.inverse(S(475094), dur=0.6), 0.35)
     # nappe d'angoisse dès la nuit
     drone = S(457046)
     x = at("chambre0")
     while x < at("matin0"):
         add(x, drone, 1.1); x += len(drone) / sr - 0.05
-    # babyphone : souffle et grésillements
-    for key, dur in (("babyphone0", at("allume0") - at("babyphone0")), ("babyphone20", at("rev_pleureuse0") - at("babyphone20"))):
-        t0 = at(key); nn = int(dur * sr)
-        st_ = np.random.default_rng(3).normal(0, 1, nn).astype(np.float32)
-        st_ = np.convolve(st_, np.ones(3) / 3, mode="same") * (0.5 + 0.5 * (np.random.default_rng(4).random(nn // 2205 + 1).repeat(2205)[:nn] > 0.75))
-        f_ = int(0.05 * sr); st_[:f_] *= np.linspace(0, 1, f_); st_[-f_:] *= np.linspace(1, 0, f_)
-        add(t0, st_ * 0.05, 1.0)
-        add(t0, P(S(245646), 2.2), 0.25)   # bip de l'appareil
-    add(at("babyphone2") + 0.1, R.AMB.sub(1.0, f0=55, f1=30), 0.6)
-    for j in range(3):
-        add(at("babyphone2") + 0.4 + j * 0.62 - 0.173, P(S(22440), 1.0), 0.6)
-    # interrupteur + bourdonnement de l'ampoule
-    add(at("allume0") + 0.3 - 0.05, part(S(257958), 2.1, 2.6, 0.02), 1.2)
-    add(at("allume0") + 0.9, S(222517), 0.55)
-    # matin, chuchotement
-    add(at("fil0"), part(S(414710), 0, 4), 0.25, -0.3)
-    add(at("fille0") + 0.2, P(S(234044), 1.15), 0.9)
+    add(at("lit0") + 0.1, R.AMB.sub(1.2, f0=55, f1=30), 0.6)
+    add(at("lit0") + 0.2, R.AMB.inverse(S(475094), dur=0.8), 0.4)
+    # points de sa bouche qui sautent
+    for tp in T_POPS:
+        add(tp - 0.086, P(S(507756), 1.3), 1.4); add(tp, R.AMB.sub(0.6, f0=70, f1=40), 0.5)
+    # l'aiguille : reflet métallique
+    add(at("aiguille0") + 0.2, P(S(245646), 2.6), 0.3); add(at("aiguille0") + 0.15, R.AMB.montee(0.8, seed=2), 0.2)
     # révélations
     for key in ("rev_poupee0", "rev_pleureuse0"):
         add(at(key) - 0.105, S(157245), 0.9); add(at(key), R.AMB.sub(), 0.8)
         add(at(key) - 1.748, S(648534), 0.8); add(at(key) - 0.294, S(475094), 0.5)
         add(at(key) - 1.2, R.AMB.montee(1.2, seed=3), 0.25)
+    # elle coud ta bouche : chaque point = tissu qui se tend + cœur
+    for tp in T_COUD:
+        add(tp - 0.086, P(S(507756), 0.85), 1.2); add(tp - 0.141, P(part(S(93346), 0, 0.5, 0.05), 1.4), 0.5)
+    x = at("coud0")
+    for j in range(5):
+        add(x + j * 0.7 - 0.173, S(22440), 0.55)
+    # tu étouffes : cœur qui s'emballe
+    x = at("etouffe0"); j = 0
+    while x < at("crue0") - 0.1:
+        add(x - 0.173, S(22440), 0.8 + 0.05 * j); x += max(0.28, 0.5 - 0.04 * j); j += 1
+    # l'eau monte : ruissellement, orage, pleurs lointains
+    add(at("crue0"), P(S(539823), 0.7), 0.7); add(at("crue0") + 0.1, P(S(637823), 0.6), 0.35)
+    add(at("crue0") + 0.05, R.AMB.sub(1.4, f0=45, f1=28), 0.6)
+    boucle(S(380153), at("crue0"), at("matin0") + 0.2, 0.3)
+    add(T_ECLAIRS[0] - 0.294 + 0.25, S(475094), 0.8)
+    add(at("crue0") + 0.6, part(S(449439), 0.2, 2.6), 0.45, 0.4)
     add(at("rev_pleureuse0") + 0.1, part(S(449439), 0.2, 2.4), 0.8)
-    # points de couture qui sautent
-    for tp in T_POPS:
-        add(tp - 0.086, P(S(507756), 1.3), 1.4); add(tp, R.AMB.sub(0.6, f0=70, f1=40), 0.5)
-    # muette : battements de cœur
-    x = at("muette0")
-    for j in range(4):
-        add(x + j * 0.62 - 0.173, S(22440), 0.7)
-    # orage et pluie
-    pl = S(380153)
-    boucle(pl, at("riviere0"), at("visite0") + 0.3, 0.55)
-    boucle(pl, at("noyade0"), at("matin0") + 0.2, 0.55)
-    boucle(pl, at("brocante20"), DUREE, 0.3)
-    for te in T_ECLAIRS:
-        add(te - 0.294 + 0.25, S(475094), 0.85)
-    add(at("riviere0") + 0.3, P(S(637823), 0.7), 0.25)
-    # pleurs de la Pleureuse
-    add(at("babyphone21") + 0.05, part(S(449439), 0.2, at("babyphone21", 1.0) - at("babyphone21") + 0.6), 0.9)
     add(at("pleureuse0") + 0.2, P(part(S(449439), 3.0, 6.0), 0.9), 0.5)
-    # la visite
-    add(at("visite0") + 0.1, S(234044)[::-1].copy(), 0.6)
+    # combat
+    wh = S(683096)
+    add(T_FILS - 0.687, P(wh, 1.5), 0.9, -0.3); add(T_FILS - 0.6, P(wh, 1.8), 0.6, 0.3)
+    add(at("combat1") + 0.1, P(part(S(93346), 0, 1.6), 0.7), 0.9)   # les fils se serrent
+    add(at("combat1") + 0.2, P(S(234044), 0.7), 0.6)                  # souffle étranglé
+    add(T_HURLE - 0.1, P(part(S(449439), 0.2, 2.0), 1.25), 1.2)       # le cri
+    add(T_HURLE - 0.105, S(157245), 1.0); add(T_HURLE, R.AMB.sub(1.6, f0=50, f1=25), 1.0)
+    add(T_HURLE + 0.05, P(S(648534)[int(1.5 * sr):], 1.6), 0.6)       # vitres
+    add(T_HURLE + 0.05, P(S(507756), 2.2), 0.8, 0.4)
+    for j in range(3):
+        add(T_CASSE + j * 0.09 - 0.086, P(S(507756), 1.6 + 0.2 * j), 1.3, (-0.4, 0.4, 0)[j])
+    add(T_CASSE, R.AMB.sub(0.8, f0=70, f1=40), 0.6)
+    # elle attrape la poupée
     add(T_ARRACHE - 0.141, S(93346), 1.1); add(T_ARRACHE, R.AMB.sub(), 0.8); add(T_ARRACHE - 0.105, S(157245), 0.6)
-    # cri : voix de petite fille déformée (chuchotements accélérés + cri synthétique)
+    # cri : ta voix volée, déformée
     tcr = at("cri0")
     add(tcr, P(S(234044), 1.8), 1.4); add(tcr, P(S(449439), 1.55), 0.8)
     add(tcr, part(S(93346), 0.1, 1.5), 0.9)
@@ -633,16 +838,17 @@ def sons(sr=44100):
     # plongeon et bulles
     add(T_PLOUF - 0.552, S(637823), 1.6); add(T_PLOUF, R.AMB.sub(1.6, f0=50, f1=25), 0.8)
     add(T_PLOUF + 0.4, S(539823), 0.8)
-    # matin : oiseaux
-    add(at("matin0"), part(S(414710), 0, 4.5), 0.6, 0.2)
+    # matin : grande inspiration, oiseaux
+    add(at("matin0") + 0.8, P(S(234044), 0.85), 0.5)
+    add(at("matin0"), part(S(414710), 0, 6), 0.6, 0.2)
     add(at("matin0") + 0.1, P(S(562292), 0.8), 0.3)
+    boucle(S(380153), at("brocante20"), DUREE, 0.3)
     # chute finale
     add(at("recousue0") + 0.2, R.AMB.sub(1.5, f0=60, f1=30), 0.5)
     tf = BEATS[-1]["t0"] + BEATS[-1]["d"]
     add(tf + 0.2, P(S(507756), 0.8), 1.4); add(tf + 0.3, P(S(234044), 0.9), 1.0)
     add(tf + 1.5 - 0.105, S(157245), 0.9); add(tf + 1.5, R.AMB.sub(2.0, f0=55, f1=25), 0.9)
     # souffles de transition
-    wh = S(683096)
     for b_ in BEATS:
         if b_["k"] == 0 and b_["i"] > 0 and not b_["op"].get("rev"):
             typ = TRANS.get(b_["sc"], "whip")
