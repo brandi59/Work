@@ -63,8 +63,8 @@ def glow_text(c, s, x, y, size, col, scale=1.0):
     text(c, s, x, y, size, fill=(1, 1, 1), scale=scale)
 
 # --------------------------------------------------------------- personnages
-SAUVEURS = ["L'ANGE", "LE CHASSEUR", "LA SORCIÈRE", "LE MOINE", "LE ROBOT", "LE GARDIEN", "LE CHAMAN"]
-CAUCHEMARS = ["LE MIMIC", "LA DAME BLANCHE", "LE SANS-VISAGE", "LE CROQUEMITAINE", "L'OMBRE", "LE PANTIN", "LE SKINWALKER"]
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from personnages import SAUVEURS, CAUCHEMARS
 
 def face(c, cx, cy, s, kind, col):
     """Visage placeholder (remplacé par des images générées en production)."""
@@ -131,13 +131,21 @@ def wheel_half(c, y0, names, accent, title_top, title_big, offset, hue_bg, t, wi
         c.save()
         c.translate(x + CARD_W / 2, cy + CARD_H / 2); c.scale(sc, sc); c.translate(-CARD_W / 2, -CARD_H / 2)
         arch(c, 0, 0, CARD_W, CARD_H)
-        c.set_source_rgb(0.06, 0.07, 0.12); c.fill_preserve()
+        g = cairo.RadialGradient(CARD_W / 2, CARD_H * 0.45, 10, CARD_W / 2, CARD_H * 0.45, CARD_H * 0.7)
+        g.add_color_stop_rgb(0, *[v * 0.4 for v in accent]); g.add_color_stop_rgb(1, 0.02, 0.02, 0.04)
+        c.set_source(g); c.fill_preserve()
+        c.save(); c.clip()
+        name, draw = names[i % n]
+        c.save(); c.translate(0, 22); c.scale(CARD_W / 300, CARD_W / 300); draw(c, accent, t + i); c.restore()
+        c.restore()
+        arch(c, 0, 0, CARD_W, CARD_H)
         c.set_source_rgba(*accent, 0.9); c.set_line_width(5); c.stroke()
-        name = names[i % n]
-        face(c, CARD_W / 2, 150, 70, i % n, (0.55, 0.65, 0.95) if accent[2] > 0.5 else (0.85, 0.82, 0.85))
-        c.set_source_rgba(0, 0, 0, 0.6); c.rectangle(10, CARD_H - 70, CARD_W - 20, 48); c.fill()
-        text(c, name, CARD_W / 2, CARD_H - 46, 30 if len(name) < 13 else 24, fill=(0.95, 0.95, 0.95))
-        text(c, str(i % n + 1), CARD_W / 2, 50, 30, fill=(0.7, 0.7, 0.75))
+        c.set_source_rgba(0, 0, 0, 0.75); c.rectangle(6, CARD_H - 62, CARD_W - 12, 50); c.fill()
+        text(c, name, CARD_W / 2, CARD_H - 37, 30 if len(name) < 12 else (24 if len(name) < 16 else 20), fill=(0.95, 0.95, 0.95))
+        text(c, str(i % n + 1), 26, CARD_H - 85, 24, fill=(0.85, 0.85, 0.9), sw=5)
+        # assombrit les cartes éloignées du centre
+        if dist > 0.5:
+            arch(c, 0, 0, CARD_W, CARD_H); c.set_source_rgba(0, 0, 0, min(0.55, 0.25 * dist)); c.fill()
         c.restore()
     # cadre de sélection + flèches
     fx, fy = W / 2 - CARD_W / 2 - 24, cy - 24
