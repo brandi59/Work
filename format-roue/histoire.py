@@ -158,7 +158,9 @@ def perso(c, draw, tint, t, cx, cy, s, halo=None, ha=0.8, fondu=0.38, sombre=0.0
     """Personnage vectoriel agrandi (boîte 300x320) + halo flou, liseré et fondu au noir vers le bas."""
     P = int(50 * s); sw, sh = int(300 * s) + 2 * P, int(320 * s) + 2 * P
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, sw, sh); cc = cairo.Context(surf)
-    cc.translate(P, P); cc.scale(s, s); draw(cc, tint, t); surf.flush()
+    cc.translate(P, P); cc.scale(s, s)
+    cc.translate(150, 320); cc.scale(1 + 0.006 * math.sin(t * 2.1), 1 + 0.014 * math.sin(t * 2.1)); cc.translate(-150, -320)
+    draw(cc, tint, t); surf.flush()
     arr = np.ndarray((sh, sw, 4), np.uint8, surf.get_data(), strides=(surf.get_stride(), 4, 1))
     f = arr.astype(np.float32)
     a = f[..., 3] / 255
@@ -213,9 +215,15 @@ def fille_buste(marques=0.0, sourire=0.0, yeux=0.0, dort=0.0, rouge=0.0):
         for k in range(8, -1, -1):
             c.line_to(86 + k * 16 + 8, 118 + 10 * (k % 2)); c.line_to(86 + k * 16, 132 + 6 * (k % 3 == 0))
         c.close_path(); c.set_source_rgb(0.05, 0.04, 0.08); fill_outline(c, 4)
+        cligne = (not dort) and rouge < 0.9 and (t % 3.1) < 0.13
+        c.set_source_rgb(0.05, 0.04, 0.08); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for s in (-1, 1):  # mèches qui bougent
+            for j in range(3):
+                x0 = 150 + s * (62 + j * 6); sw = 6 * math.sin(t * 1.4 + j + s)
+                c.move_to(x0, 150); c.curve_to(x0 + s * 6 + sw, 190, x0 + s * 4 - sw, 230, x0 + s * 8 + sw * 1.5, 262 + 6 * j); c.stroke()
         for s in (-1, 1):
             x, y = 150 + s * 25, 154
-            if dort:
+            if dort or cligne:
                 c.arc(x, y - 4, 12, 0.3, math.pi - 0.3); c.set_source_rgb(*OUT); c.set_line_width(3.5); c.stroke()
                 continue
             ell(c, x, y, 15, 17); c.set_source_rgb(0.98, 0.96, 0.94); c.fill_preserve()
@@ -225,6 +233,9 @@ def fille_buste(marques=0.0, sourire=0.0, yeux=0.0, dort=0.0, rouge=0.0):
             c.set_source_rgb(*iris); ell(c, x, y + 2, 10, 12); c.fill()
             c.set_source_rgb(0, 0, 0); c.arc(x, y + 2, 4.5 * (1 - 0.5 * rouge), 0, 2 * math.pi); c.fill()
             c.set_source_rgb(1, 1, 1); c.arc(x - 4, y - 4, 3.5, 0, 2 * math.pi); c.fill()
+            c.set_source_rgb(*OUT); c.set_line_width(2.5)  # cils
+            for j in range(3):
+                c.move_to(x + s * (8 + j * 4), y - 14 + j * 3); c.line_to(x + s * (13 + j * 6), y - 20 + j * 3); c.stroke()
         if yeux > 0:
             for s, (x, y) in ((-1, (122, 184)), (1, (178, 184))):
                 c.save(); c.translate(x, y); c.scale(1, max(0.05, yeux)); c.translate(-x, -y)
@@ -848,7 +859,7 @@ def sc_fumee(c, e):
 
 def sc_yeux(c, e):
     bt, t = e["bt"], e["t"]
-    cam(c, 1.0 + 0.05 * bt, 540, 960)
+    cam(c, 1.0 + 0.12 * SEL.ease(bt / e["d"]), 540, 930)
     g = cairo.RadialGradient(540, 960, 100, 540, 960, 1100)
     g.add_color_stop_rgb(0, 0.85, 0.35, 0.06); g.add_color_stop_rgb(1, 0.2, 0.04, 0.0)
     c.set_source(g); c.paint()
@@ -864,7 +875,18 @@ def sc_yeux(c, e):
         ell(c, 0, 0, 220, 110); c.set_source_rgb(1, 0.88, 0.25); c.fill_preserve()
         c.set_source_rgb(*OUT); c.set_line_width(14); c.stroke()
         c.set_source_rgb(0.02, 0, 0); ell(c, 0, 0, 22, 100); c.fill()
+        c.save(); ell(c, 0, 0, 220, 110); c.clip()
+        for j in range(5):  # reflet des flammes dans l'œil
+            c.move_to(-220, 40 + j * 14)
+            for xx in range(-220, 221, 20): c.line_to(xx, 40 + j * 14 + 10 * math.sin(xx * 0.05 + t * 9 + j))
+            c.set_source_rgba(1, 0.45, 0.05, 0.35); c.set_line_width(6); c.stroke()
+        g = cairo.RadialGradient(-30, -20, 10, 0, 0, 230)
+        g.add_color_stop_rgba(0, 1, 1, 0.8, 0.0); g.add_color_stop_rgba(1, 0.4, 0.1, 0.0, 0.6)
+        c.set_source(g); c.paint()
+        c.restore()
+        c.set_source_rgb(0.02, 0, 0); ell(c, 0, 0, 22, 100); c.fill()
         lueur(c, 0, 0, 60, (1, 0.1, 0.05), 0.4 + 0.3 * math.sin(t * 8))   # le Roi Maudit, prisonnier dans la pupille
+        creature_fumee(c, 2 * math.sin(t * 13), 10 * math.sin(t * 3), 0.17, t, a=0.9, cri=1.0)
         c.set_source_rgba(1, 1, 1, 0.8); ell(c, -70, -40, 26, 16); c.fill()
         c.restore()
         c.set_source_rgb(0.15, 0.02, 0.0); c.set_line_width(24)
@@ -1409,13 +1431,90 @@ def frame(c, th):
     bt = th - b["t0"]
     e = dict(b, bt=bt, u=bt / b["d"], st=th - b["s0"], t=th)
     c.save(); SCENES[b["sc"]](c, e); c.restore()
-    # transition entre scènes : flash sombre rapide
-    if b["k"] == 0 and bt < 0.18 and b["i"] > 0:
-        c.set_source_rgba(0, 0, 0, 1 - bt / 0.18); c.paint()
+    avant_plan(c, b, e)
     if th < 0.5:
         c.set_source_rgba(0, 0, 0, 1 - th / 0.5); c.paint()
     if not b["op"].get("rev"):
         sous_titre(c, b, bt)
+
+
+# --------------------------------------------------------------------------- avant-plan, transitions, pellicule
+def _flou_trait(c, pts, w, col, a):
+    """Objet flou au premier plan (faux flou : traits superposés de plus en plus fins)."""
+    for k in range(6):
+        c.move_to(*pts[0])
+        for p_ in pts[1:]: c.line_to(*p_)
+        c.set_source_rgba(*col, a * 0.22); c.set_line_width(w * (1.6 - k * 0.2)); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+
+def avant_plan(c, b, e):
+    """Éléments flous très proches de la caméra, qui défilent plus vite que le décor (profondeur)."""
+    sc, st, t = b["sc"], e["st"], e["t"]
+    noir = (0.0, 0.0, 0.01)
+    if sc == "maison" and b["k"] < 2:
+        x = 1100 - 160 * st
+        _flou_trait(c, [(x, -100), (x - 80, 500), (x - 40, 900)], 90, noir, 0.9)
+        _flou_trait(c, [(x - 60, 300), (x - 300, 380)], 40, noir, 0.8)
+    elif sc == "porte":
+        for s_ in (-1, 1):  # montants de la rampe d'escalier
+            x = 540 + s_ * (620 + 90 * st)
+            _flou_trait(c, [(x, -100), (x, H + 100)], 120, (0.03, 0.015, 0.01), 0.9)
+    elif sc == "salon":
+        _flou_trait(c, [(-60, 1500 - 40 * st), (260, 1650 - 40 * st), (420, H + 80)], 160, (0.05, 0.01, 0.01), 0.85)
+    elif sc == "grenier":
+        x = -120 + 90 * st
+        _flou_trait(c, [(x, 260), (x + 260, 900), (x + 200, 1300)], 70, (0.6, 0.6, 0.65), 0.18)  # drap qui pend
+    elif sc in ("renard", "machoires", "face"):
+        rnd = random.Random(int(t * 3))
+        for i in range(3):  # braises énormes, floues, tout près de l'objectif
+            p_ = (t * 0.7 + i / 3) % 1
+            x = 100 + 880 * ((i * 0.37 + 0.2) % 1) + 60 * math.sin(t + i); y = H + 100 - (H + 300) * p_
+            lueur(c, x, y, 90, (1, 0.55, 0.15), 0.35 * math.sin(math.pi * p_))
+    elif sc == "aube":
+        _flou_trait(c, [(980 - 30 * st, -100), (1000 - 30 * st, H + 100)], 200, (0.25, 0.12, 0.2), 0.7)  # rideau
+
+TYPES_TRANS = ("whip", "glitch", "zoom", "whip", "flash", "glitch")
+_scs = []
+for b_ in BEATS:
+    if b_["k"] == 0 and not b_["op"].get("rev"): _scs.append(b_["sc"])
+TRANS = {sc_: TYPES_TRANS[i % len(TYPES_TRANS)] for i, sc_ in enumerate(_scs)}
+TRANS_D = 0.24
+_RAYURES = np.random.default_rng(1)
+
+def fx_post(arr, th):
+    """Transitions entre scènes (fouetté, glitch, zoom, flash) + texture de vieille pellicule."""
+    b = beat_at(th)
+    if b is not None and b["k"] == 0 and b["i"] > 0 and not b["op"].get("rev"):
+        bt = th - b["t0"]
+        if bt < TRANS_D:
+            p = 1 - bt / TRANS_D; typ = TRANS.get(b["sc"], "whip")
+            if typ == "whip":
+                sh = 380 * p * p; M_ = np.float32([[1, 0, sh], [0, 1, 0]])
+                arr[:] = cv2.warpAffine(arr, M_, (W, H), borderMode=cv2.BORDER_REFLECT)
+                k = int(10 + 150 * p); arr[:] = cv2.blur(arr, (k, 1))
+            elif typ == "zoom":
+                z = 1 + 0.45 * p * p; M_ = cv2.getRotationMatrix2D((W / 2, H / 2), 4 * p, z)
+                z1 = cv2.warpAffine(arr, M_, (W, H), borderMode=cv2.BORDER_REFLECT)
+                arr[:] = cv2.addWeighted(z1, 0.6, cv2.GaussianBlur(z1, (0, 0), 1 + 14 * p), 0.4, 0)
+            elif typ == "glitch":
+                rng = np.random.default_rng(int(th * 1000))
+                for _ in range(int(14 * p) + 3):
+                    y0 = rng.integers(0, H - 40); hh = rng.integers(8, 120); dx = int(rng.integers(-160, 160) * p)
+                    arr[y0:y0 + hh] = np.roll(arr[y0:y0 + hh], dx, axis=1)
+                d = int(24 * p) + 1
+                arr[..., 2] = np.roll(arr[..., 2], d, axis=1); arr[..., 0] = np.roll(arr[..., 0], -d, axis=1)
+            elif typ == "flash":
+                arr[..., :3] = np.clip(arr[..., :3].astype(np.float32) + 255 * p ** 1.5, 0, 255).astype(np.uint8)
+    # pellicule : poussières, rayures, léger scintillement
+    rng = np.random.default_rng(int(th * FPS) + 7)
+    for _ in range(rng.integers(3, 9)):
+        x, y = rng.integers(0, W), rng.integers(0, H); r = int(rng.integers(1, 4))
+        v = 0 if rng.random() < 0.6 else 230
+        cv2.circle(arr, (int(x), int(y)), r, (v, v, v, 255), -1)
+    if rng.random() < 0.35:
+        x = int(rng.integers(0, W)); cv2.line(arr, (x, 0), (x + int(rng.integers(-20, 20)), H), (200, 200, 200, 255), 1)
+    f = 1 + 0.035 * (rng.random() - 0.5)
+    if abs(f - 1) > 0.01:
+        arr[..., :3] = np.clip(arr[..., :3] * f, 0, 255).astype(np.uint8)
 
 
 # --------------------------------------------------------------------------- son
@@ -1492,6 +1591,23 @@ def sons(sr=44100):
     add(at("twist2", 0.6) - 0.5, S(234044), 1.6)
     tf = BEATS[-1]["t0"] + BEATS[-1]["d"]
     add(tf + 0.3 - 0.105, S(157245), 0.9); add(tf + 0.3, R.AMB.sub(2.0, f0=55, f1=25), 0.9)
+    wh = S(683096)
+    for b_ in BEATS:  # chaque changement de scène a son souffle
+        if b_["k"] == 0 and b_["i"] > 0 and not b_["op"].get("rev"):
+            typ = TRANS.get(b_["sc"], "whip")
+            if typ == "glitch": add(b_["t0"] - 0.05, P(S(245646), 1.6), 0.25)
+            elif typ == "flash": add(b_["t0"] - 0.1, P(S(648534)[int(1.5 * sr):], 1.2), 0.4)
+            else: add(b_["t0"] + 0.05 - 0.687, P(wh, 1.15 if typ == "zoom" else 1.0), 0.9, 0.3 if b_["i"] % 2 else -0.3)
+    tic = S(244774)
+    x = at("salon0")
+    while x < at("salon0", 1.0):  # l'horloge du salon
+        add(x, P(tic, 0.55), 0.35, 0.4); x += 0.5
+    feu = P(S(260554), 0.7)
+    x = at("face0")
+    while x < at("machoires0", 1.0):  # crépitement du feu en continu
+        add(x, feu, 0.3, 0.2 * math.sin(x)); x += len(feu) / sr * 0.8
+    for key in ("rev_roi0", "rev_enfant0"):
+        add(at(key) - 1.2, R.AMB.montee(1.2, seed=3), 0.25)
     # silence après la victoire : la nappe s'efface
     tt = np.arange(n) / sr
     t_sil = at("aube0")
@@ -1542,7 +1658,9 @@ def _segment(args):
     for fi in range(f0, f1):
         t = fi / FPS
         c.save(); c.set_source_rgb(0, 0, 0); c.paint(); frame_total(c, t, cb, cr); c.restore(); surf.flush()
-        arr = np.ndarray((H, W, 4), np.uint8, surf.get_data()); R.post(arr, fi, t)
+        arr = np.ndarray((H, W, 4), np.uint8, surf.get_data())
+        if t >= R.DUR: fx_post(arr, t - R.DUR)
+        R.post(arr, fi, t)
         ff.stdin.write(arr.tobytes())
     ff.stdin.close(); ff.wait()
     return out
