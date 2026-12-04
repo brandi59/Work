@@ -25,6 +25,7 @@ import personnages_reel as PR
 
 W, H, FPS = 1080, 1920, 30
 B_RECEPTACLE, R_SOEUR = 11, 13            # index sur les roues : Le Réceptacle (bleue), La Sœur Damnée (rouge)
+TIRAGE = (B_RECEPTACLE, R_SOEUR)
 
 SCRIPT = [
     ("Pensionnat Sainte-Agathe. Un ancien couvent.", "couloir", {}),

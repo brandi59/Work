@@ -1,0 +1,9 @@
+{
+ "_note": "Duos déjà tirés (index roue bleue, index roue rouge) et fichier de l'histoire. tirage.py les exclut.",
+ "duos": [
+  {"bleu": 8, "rouge": 8, "histoire": "histoire.py"},
+  {"bleu": 2, "rouge": 5, "histoire": "histoire_poupee.py"},
+  {"bleu": 14, "rouge": 11, "histoire": "histoire_geant.py"},
+  {"bleu": 11, "rouge": 13, "histoire": "histoire_couvent.py"}
+ ]
+}

@@ -23,6 +23,7 @@ import typo
 
 W, H, FPS = 1080, 1920, 30
 B_FAUCHEUSE, R_GEANT = 14, 11            # index sur les roues : La Faucheuse (bleue), Le Géant qui Sourit (rouge)
+TIRAGE = (B_FAUCHEUSE, R_GEANT)
 
 SCRIPT = [
     ("Camping seul en montagne, au bord d'un lac.", "lac", {}),
