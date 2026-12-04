@@ -1,0 +1,161 @@
+{
+ "voix": "4f2a0684dd0247dda68f339738c780e6 (Le narrateur, Fish Audio s2.1-pro)",
+ "date": "2026-12-04",
+ "clips": [
+  {
+   "nom": "i0",
+   "texte": "La roue bleue a choisi ton sauveur.",
+   "task_id": "06a711f0f1fb4c7e9d2c373685ebca93"
+  },
+  {
+   "nom": "i1",
+   "texte": "La roue rouge a choisi... ton cauchemar.",
+   "task_id": "79020120f12f43dc87612baccd4aa40a"
+  },
+  {
+   "nom": "i2",
+   "texte": "[emphasis] La Pleureuse... contre la Poupée Cousue.",
+   "task_id": "43a30664e74249c5a6d440c97a50bfb1"
+  },
+  {
+   "nom": "i3",
+   "texte": "[whispering] Survivras-tu ?",
+   "task_id": "597e8198b3fd47b0aa54e22caa541c0d"
+  },
+  {
+   "nom": "s0",
+   "texte": "Dimanche matin, vide-grenier du village.",
+   "task_id": "1ea51a1b82cf45ca8e630a7f6245333d"
+  },
+  {
+   "nom": "s1",
+   "texte": "Tu achètes une poupée à ta fille. Deux euros.",
+   "task_id": "e57993e6fee54aa5879428fdee2e381d"
+  },
+  {
+   "nom": "s2",
+   "texte": "[soft] La vendeuse refuse de la toucher.",
+   "task_id": "05e1c5f74c5d4fd7b25e7bb4b6f35241"
+  },
+  {
+   "nom": "s3",
+   "texte": "Sa bouche est cousue... Ses yeux aussi.",
+   "task_id": "da4df0ea078e432fa96f1537cf901403"
+  },
+  {
+   "nom": "s4",
+   "texte": "Le soir, tu la poses sur l'étagère.",
+   "task_id": "ac54ff8f22d9476a9f12413072e5d510"
+  },
+  {
+   "nom": "s5",
+   "texte": "[soft] Deux heures du matin. Le babyphone grésille.",
+   "task_id": "0c26d5e8f8054101888ce910c0afbc26"
+  },
+  {
+   "nom": "s6",
+   "texte": "[whispering] La poupée n'est plus sur l'étagère.",
+   "task_id": "f21684980adf41748152b382c9c18234"
+  },
+  {
+   "nom": "s7",
+   "texte": "[emphasis] Elle est assise sur le lit de ta fille.",
+   "task_id": "d70459d353f34b83bbc806879802d622"
+  },
+  {
+   "nom": "s8",
+   "texte": "Tu allumes : [whispering] elle est sur l'étagère.",
+   "task_id": "9a67011f391d4cc19826acea1bf7c64d"
+  },
+  {
+   "nom": "s9",
+   "texte": "Au réveil... un fil pend de sa bouche.",
+   "task_id": "df2ddaeb8bec4fb08bd6f616b1191778"
+  },
+  {
+   "nom": "s10",
+   "texte": "Ta fille chuchote : [whispering] elle veut ma voix.",
+   "task_id": "37b405062de34217b8088c48655afe8a"
+  },
+  {
+   "nom": "s11",
+   "texte": "[emphasis] La Poupée... Cousue.",
+   "task_id": "f3cbeb43902c495981231dc9ec02f0cb"
+  },
+  {
+   "nom": "s12",
+   "texte": "Chaque nuit, un point de couture se défait.",
+   "task_id": "5b267ddd79bc49d081ee81e1805c5aa4"
+  },
+  {
+   "nom": "s13",
+   "texte": "[soft] La troisième nuit, ta fille ne parle plus.",
+   "task_id": "88e786008c864a5b90bacd39f8b599d7"
+  },
+  {
+   "nom": "s14",
+   "texte": "Dehors, il pleut. [emphasis] La rivière déborde.",
+   "task_id": "e1cd67d5c689499e9435aa719d4a7bca"
+  },
+  {
+   "nom": "s15",
+   "texte": "Sur l'écran, une femme trempée, au pied du lit.",
+   "task_id": "8fb7be6307ec465b93fd05d1e07af56f"
+  },
+  {
+   "nom": "s16",
+   "texte": "[whispering] Elle pleure.",
+   "task_id": "eef19306b296401eb91d7fbade976bd2"
+  },
+  {
+   "nom": "s17",
+   "texte": "[emphasis] La... Pleureuse.",
+   "task_id": "96a9ff2248c44452aa5d2dcae1d38cb0"
+  },
+  {
+   "nom": "s18",
+   "texte": "[soft] On dit qu'elle cherche ses enfants noyés.",
+   "task_id": "0630b8d175c84f41bf80cfda625f81c6"
+  },
+  {
+   "nom": "s19",
+   "texte": "Mais elle ne touche pas à ta fille.",
+   "task_id": "fd6b7f4549ee494aa196bbcda31b6b0e"
+  },
+  {
+   "nom": "s20",
+   "texte": "[angry] Elle arrache la poupée de l'étagère !",
+   "task_id": "3088bf2143734144bc4eece145fab242"
+  },
+  {
+   "nom": "s21",
+   "texte": "[emphasis] La poupée hurle, avec la voix de ta fille !",
+   "task_id": "e7d59385497b4d5d868d00eb32b512b5"
+  },
+  {
+   "nom": "s22",
+   "texte": "[whispering] La rivière l'avale.",
+   "task_id": "ee8445bf64ee46d3a82debfa996d783b"
+  },
+  {
+   "nom": "s23",
+   "texte": "[soft] Au matin, ta fille parle à nouveau.",
+   "task_id": "8facdf8698ec4f9ca311555a065247ec"
+  },
+  {
+   "nom": "s24",
+   "texte": "Dimanche suivant... la vendeuse est revenue.",
+   "task_id": "4b7ed4bf44dc45948f1e70c13c16d833"
+  },
+  {
+   "nom": "s25",
+   "texte": "Sur sa table, une poupée trempée.",
+   "task_id": "d55f6d54c99d4514acb6d371ea8594ca"
+  },
+  {
+   "nom": "s26",
+   "texte": "[whispering] Sa bouche est recousue.",
+   "task_id": "6b9fd0f53d6a4863b1e23a1e060f1151"
+  }
+ ]
+}

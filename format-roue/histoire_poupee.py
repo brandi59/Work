@@ -56,7 +56,25 @@ SCRIPT = [
     ("Sa bouche est recousue.", "recousue", {}),
 ]
 
-VOIX = {}
+VOIX_DIR = os.environ.get("VOIX_DIR_POUPEE", "/tmp/claude-0/s/139923027966/scratchpad/voix/poupee")
+
+def _clip(nom):
+    """Clip de voix sans blancs (téléchargé depuis Fish Audio si absent ; voir voix_poupee.json)."""
+    wav = os.path.join(VOIX_DIR, nom + ".wav")
+    if not os.path.exists(wav):
+        import json
+        man = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "voix_poupee.json")))
+        tid = next(c_["task_id"] for c_ in man["clips"] if c_["nom"] == nom)
+        os.makedirs(VOIX_DIR, exist_ok=True); mp3 = os.path.join(VOIX_DIR, "raw_" + nom + ".mp3")
+        subprocess.run(["curl", "-sf", "-o", mp3, f"https://platform.r2.fish.audio/tasks/{man['date']}/{tid}.mp3"], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", H1.SILENCE, "-ac", "1", "-ar", "44100", wav], check=True)
+    w = wave.open(wav)
+    return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+
+try:
+    VOIX = {n: _clip(n) for n in ["i0", "i1", "i2", "i3"] + [f"s{k}" for k in range(len(SCRIPT))]}
+except Exception as ex:  # pas de voix : version muette
+    print("voix off indisponible :", ex); VOIX = {}
 FIN = 2.4
 MOT = H1.MOT
 _mots, _syll = H1._mots, H1._syll
@@ -652,10 +670,35 @@ def audio_complet(path, cb, cr):
         hr[:, ch] += 0.16 * np.fft.irfft(np.fft.rfft(h[:, ch], L) * np.fft.rfft(ir, L), L)[:len(h)].astype(np.float32)
     hr /= max(1e-6, np.abs(hr).max())
     a[off:] += np.tanh(hr * 1.6) / np.tanh(1.6) * 0.9
+    if VOIX:
+        a = mix_voix(a, sr)
     fin = int(0.6 * sr); a[-fin:] *= np.linspace(1, 0, fin)[:, None]
     a /= max(1e-6, np.abs(a).max()) / 0.95
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a * 32767).astype(np.int16).tobytes())
+
+
+def mix_voix(a, sr):
+    """Voix off (intro sur la roue + histoire), chaîne Bishop/Euphoria, bruitages baissés sous la voix."""
+    v = np.zeros(len(a), np.float32)
+    def pose(t0, sig):
+        i = int(t0 * sr); n = min(len(sig), len(v) - i); v[i:i + n] += sig[:n]
+    for k, t0 in H1.T_INTRO.items():
+        pose(t0 if t0 is not None else R.T_IMPACT + 0.4, VOIX[k])
+    for b in BEATS:
+        pose(R.DUR + b["t0"] + b["v0"], VOIX[f"s{b['i']}"])
+    d = "/tmp/claude-0/s/139923027966/scratchpad/voix"; os.makedirs(d, exist_ok=True)
+    tmp_in, tmp_out = d + "/_pv.wav", d + "/_pv2.wav"
+    with wave.open(tmp_in, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp_in, "-af", H1.CHAINE, "-ar", str(sr), tmp_out], check=True)
+    w = wave.open(tmp_out); vt = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    vt = np.pad(vt, (0, max(0, len(a) - len(vt))))[:len(a)]
+    env = np.convolve(np.abs(vt), np.ones(int(0.05 * sr)) / int(0.05 * sr), mode="same")
+    duck = 1 - 0.55 * np.clip(env / 0.03, 0, 1)
+    duck = np.convolve(duck, np.ones(int(0.12 * sr)) / int(0.12 * sr), mode="same")
+    a = a / max(1e-6, np.abs(a).max()) * 0.42 * duck[:, None] + vt[:, None]
+    return np.tanh(a * 1.15) / np.tanh(1.15)
 
 
 # --------------------------------------------------------------------------- rendu
