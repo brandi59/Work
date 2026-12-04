@@ -79,7 +79,7 @@ if os.path.exists(MANIFESTE) and not os.environ.get("SANS_VOIX"):
         VOIX = {n: _clip(n) for n in ["i0", "i1", "i2", "i3"] + [f"s{k}" for k in range(len(SCRIPT))]}
     except Exception as ex:  # pas de voix : version muette
         print("voix off indisponible :", ex); VOIX = {}
-FIN = 2.6
+FIN = 2.2
 MOT = H1.MOT
 _mots, _syll = H1._mots, H1._syll
 
@@ -90,7 +90,7 @@ def chronologie():
         v = VOIX.get(f"s{i}")
         if v is not None:
             dv = len(v) / 44100; v0 = 0.25 if op.get("rev") else 0.12
-            d = max(2.2, dv + 0.9) if op.get("rev") else dv + v0 + 0.26
+            d = max(2.2, dv + 0.75) if op.get("rev") else dv + v0 + 0.16
             pw = [_syll(w) + (0.8 if w[-1] in ".,:;!?…" else 0) for w in mots]; tot = sum(pw); x = v0; mt = []
             for w_, p_ in zip(mots, pw):
                 l = dv * p_ / tot; mt.append((x, x + l * (_syll(w_) / p_))); x += l
@@ -98,7 +98,7 @@ def chronologie():
             d = 2.2 if op.get("rev") else 0.32 + MOT * n
             if txt.endswith("."): d += 0.08
             v0, mt = 0.1, None
-        d += op.get("pad", 0.0)
+        d += 0.6 * op.get("pad", 0.0)
         beats.append(dict(i=i, txt=txt, sc=sc, op=op, t0=t, d=d, v0=v0, mt=mt))
         t += d
     s0, k = 0.0, 0
