@@ -8,6 +8,7 @@ import cairo
 from personnages import (OUT, ell, shade, fill_outline, glow, glow_eye, body, lit, mix,
                          mimic, pantin, sans_visage, hurleur, skinwalker, croquemitaine)
 from fx import carte_fx, splat, coulure, veines, BLOOD
+from typo import texte_simple, nom_carte, GOTH, METAL
 
 CARD_W, CARD_H = 250, 400
 SERIF = "Cinzel"
@@ -580,7 +581,7 @@ def carte(c, perso, idx, roue_col, t, actif=1.0):
     c.set_source(g); c.fill_preserve(); c.set_source_rgb(*OUT); c.set_line_width(3); c.stroke()
     c.set_source_rgb(*or_); c.set_line_width(2); c.move_to(22, py + 10); c.line_to(W - 22, py + 10); c.stroke()
     c.move_to(22, py + 48); c.line_to(W - 22, py + 48); c.stroke()
-    texte_serif(c, nom, W / 2, py + 29, 24, maxw=W - 40)
+    texte_simple(c, nom_carte(nom), W / 2, py + 28, 31, font=GOTH, fill=(0.98, 0.9, 0.72), sw=4, maxw=W - 36)
     # 6b. reflet doré qui balaie la bordure
     ph = ((t * 0.35 + idx * 0.13) % 1.6) - 0.3
     c.save(); arche(c, 4, 12, W - 8, H - 22); arche(c, win_x, win_y, win_w, win_h); c.rectangle(8, py, W - 16, 58)
@@ -610,7 +611,7 @@ def carte(c, perso, idx, roue_col, t, actif=1.0):
     for sz, col in ((40, OUT), (34, roue_col), (26, mix(roue_col, (0, 0, 0), 0.45))):
         c.rectangle(-sz / 2, -sz / 2, sz, sz); c.set_source_rgb(*col); c.fill()
     c.restore()
-    texte_serif(c, f"{idx + 1:02d}", W / 2, 7, 17, col=(1, 1, 1))
+    texte_simple(c, f"{idx + 1:02d}", W / 2, 7, 19, font=METAL, fill=(1, 1, 1), sw=3)
     c.restore()
     # 8. cartes non sélectionnées assombries
     if actif < 1:

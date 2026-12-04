@@ -11,6 +11,7 @@ import cartes, anime
 BLEUE = cartes.BLEUE + anime.BLEUE_PLUS
 ROUGE = cartes.ROUGE + anime.ROUGE_PLUS
 from fond import fond, ligne_energie, badge_vs
+from typo import titre_fx, texte_simple, GOTH, METAL
 
 W, H, FPS = 1080, 1920, 30
 DUR, SPIN = 7.0, 4.3
@@ -54,8 +55,8 @@ def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
         c.translate(14 * k * math.sin(choc * 90), 10 * k * math.cos(choc * 70))
     fond(c, y0, col, t, vitesse, choc, cy + CARD_H / 2)
     # titres
-    titre(c, petit, W / 2, y0 + 118, 54, fill=(0.88, 0.88, 0.92), sw=8, spacing=14)
-    titre(c, grand, W / 2, y0 + 218, 140, fill=(1, 1, 1), glow=col)
+    texte_simple(c, petit, W / 2, y0 + 108, 64, font=GOTH, fill=(0.93, 0.93, 0.97), sw=9, glow=col, spacing=6)
+    titre_fx(c, grand, W / 2, y0 + 212, 118, "glace" if col is BLEU else "sang", t, maxw=1000, seed=int(y0))
     # cartes (les plus éloignées d'abord)
     n = len(liste); f = offset / STEP; base = math.floor(f)
     ks = sorted(range(-4, 5), key=lambda k: -abs(base + k - f))
@@ -90,15 +91,15 @@ def frame(c, t, cible_b, cible_r):
     off_b = ease_out(t / SPIN) * STEP * (len(BLEUE) * tours + cible_b)
     off_r = ease_out((t - 0.6) / SPIN) * STEP * (len(ROUGE) * tours + cible_r)
     v = lambda tt: (1 - min(max(tt / SPIN, 0), 1)) ** 2.2 if tt > 0 else 0.0
-    c.save(); demi_roue(c, 0, BLEUE, BLEU, "LA ROUE BLEUE", "SAUVEUR", off_b, t, SPIN if t > SPIN else 0, v(t)); c.restore()
-    c.save(); demi_roue(c, H / 2, ROUGE, ROUGE_C, "LA ROUE ROUGE", "CAUCHEMAR", off_r, t,
+    c.save(); demi_roue(c, 0, BLEUE, BLEU, "La Roue Bleue", "SAUVEUR", off_b, t, SPIN if t > SPIN else 0, v(t)); c.restore()
+    c.save(); demi_roue(c, H / 2, ROUGE, ROUGE_C, "La Roue Rouge", "CAUCHEMAR", off_r, t,
                         SPIN + 0.6 if t > SPIN + 0.6 else 0, v(t - 0.6)); c.restore()
     ligne_energie(c, H / 2, t)
-    badge_vs(c, W / 2, H / 2, t, titre)
+    badge_vs(c, W / 2, H / 2, t, lambda c, s, x, y, sz, fill: texte_simple(c, s, x, y, sz * 0.95, font=METAL, fill=fill))
     if t > SPIN + 0.9:
         k = back_out((t - SPIN - 0.9) / 0.35)
-        titre(c, "LA ROUE ROUGE A CHOISI", W / 2, H - 125, 66, sw=12, scale=k)
-        titre(c, "TON CAUCHEMAR.", W / 2, H - 55, 66, fill=(1, 0.2, 0.25), sw=12, scale=k)
+        texte_simple(c, "La roue rouge a choisi", W / 2, H - 150, 74, font=GOTH, fill=(1, 1, 1), sw=11, scale=k)
+        titre_fx(c, "TON CAUCHEMAR", W / 2, H - 70, 70, "sang", t, maxw=980, scale=k, seed=99)
 
 
 def sfx(path, cible_b, cible_r):
