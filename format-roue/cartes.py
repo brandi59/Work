@@ -549,6 +549,23 @@ def carte(c, perso, idx, roue_col, t, actif=1.0):
     c.set_source_surface(surf); c.paint()
     c.restore()
     arche(c, win_x, win_y, win_w, win_h); c.set_source_rgb(*OUT); c.set_line_width(3); c.stroke()
+    # 4b. vitre fissurée (une carte sur trois)
+    if idx % 3 == 0:
+        rnd = random.Random(idx * 13)
+        fx0, fy0 = win_x + rnd.uniform(30, win_w - 30), win_y + rnd.uniform(60, 160)
+        c.set_source_rgba(1, 1, 1, 0.7); c.set_line_width(1.4)
+        for k in range(7):
+            a = k * 2 * math.pi / 7 + rnd.uniform(-0.3, 0.3); x, y = fx0, fy0
+            c.move_to(x, y)
+            for _ in range(3):
+                a += rnd.uniform(-0.4, 0.4); L = rnd.uniform(20, 45)
+                x += L * math.cos(a); y += L * math.sin(a); c.line_to(x, y)
+            c.stroke()
+        for r in (10, 22):
+            c.arc(fx0, fy0, r, 0, 2 * math.pi); c.stroke()
+    # ombre intérieure de la fenêtre
+    for k, a in ((10, 0.35), (5, 0.5)):
+        arche(c, win_x, win_y, win_w, win_h); c.set_source_rgba(0, 0, 0, a); c.set_line_width(k); c.stroke()
     # 5. étoiles
     sy = win_y + win_h - 18
     for i in range(etoiles):
@@ -564,6 +581,29 @@ def carte(c, perso, idx, roue_col, t, actif=1.0):
     c.set_source_rgb(*or_); c.set_line_width(2); c.move_to(22, py + 10); c.line_to(W - 22, py + 10); c.stroke()
     c.move_to(22, py + 48); c.line_to(W - 22, py + 48); c.stroke()
     texte_serif(c, nom, W / 2, py + 29, 24, maxw=W - 40)
+    # 6b. reflet doré qui balaie la bordure
+    ph = ((t * 0.35 + idx * 0.13) % 1.6) - 0.3
+    c.save(); arche(c, 4, 12, W - 8, H - 22); arche(c, win_x, win_y, win_w, win_h); c.rectangle(8, py, W - 16, 58)
+    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.clip()
+    sx0 = ph * (W + H)
+    g = cairo.LinearGradient(sx0 - 60, 0, sx0 + 60, 120)
+    g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(0.5, 1, 1, 0.9, 0.85); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+    c.set_source(g); c.paint(); c.restore()
+    # rivets
+    for (x, y) in ((14, H - 86), (W - 14, H - 86), (14, H - 20), (W - 14, H - 20)):
+        c.arc(x, y, 4.5, 0, 2 * math.pi); shade(c, x, y, 5, (0.8, 0.75, 0.6)); fill_outline(c, 1.5)
+    # 6c. sang qui coule du haut du cadre
+    rouge = roue_col[0] > roue_col[2]
+    rnd = random.Random(idx * 7 + 3)
+    nb = 5 if rouge else 2
+    for k in range(nb):
+        a = math.pi + rnd.uniform(0.15, 0.85) * math.pi
+        r = W / 2 - 4
+        x, y = W / 2 + r * math.cos(a), 12 + r + r * math.sin(a)
+        L = rnd.uniform(25, 70) * (1 + 0.35 * math.sin(t * rnd.uniform(0.6, 1.2) + k))
+        coulure(c, x, y - 3, L, rnd.uniform(2.5, 4.5))
+        if rnd.random() < 0.5:
+            splat(c, x, y, rnd.uniform(6, 10), idx * 100 + k)
     # 7. losange numéroté
     c.save(); c.translate(W / 2, 6)
     c.rotate(math.pi / 4)
@@ -579,7 +619,8 @@ def carte(c, perso, idx, roue_col, t, actif=1.0):
 
 def planche(path, liste, roue_col, t=0.8):
     M = 30
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4 * (CARD_W + M) + M, 2 * (CARD_H + M + 20) + M)
+    rows = (len(liste) + 3) // 4
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4 * (CARD_W + M) + M, rows * (CARD_H + M + 20) + M)
     c = cairo.Context(surf)
     g = cairo.LinearGradient(0, 0, 0, surf.get_height())
     g.add_color_stop_rgb(0, *[v * 0.5 for v in roue_col]); g.add_color_stop_rgb(1, *[v * 0.15 for v in roue_col])
@@ -592,6 +633,7 @@ def planche(path, liste, roue_col, t=0.8):
 
 if __name__ == "__main__":
     import sys
+    from anime import BLEUE_PLUS, ROUGE_PLUS
     d = sys.argv[1] if len(sys.argv) > 1 else "."
-    planche(f"{d}/cartes_bleues.png", BLEUE, (0.25, 0.55, 1))
-    planche(f"{d}/cartes_rouges.png", ROUGE, (0.9, 0.15, 0.2))
+    planche(f"{d}/cartes_bleues.png", BLEUE + BLEUE_PLUS, (0.25, 0.55, 1))
+    planche(f"{d}/cartes_rouges.png", ROUGE + ROUGE_PLUS, (0.9, 0.15, 0.2))

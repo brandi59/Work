@@ -231,6 +231,11 @@ def carte_fx(draw, tint, t, seed=0, bg_fn=None, spray=None, dark=0.7, light=1.0,
 
     # 4. personnage : plus sombre, contraste, éclairage par en dessous + liseré lumineux
     col = col * dark
+    # volume : occlusion sur les bords de la silhouette
+    col *= (0.5 + 0.5 * np.clip(blur(a[..., 0], 9) * 1.4, 0, 1))[..., None]
+    # ombre portée du personnage sur le décor
+    sh = np.roll(np.roll(a[..., 0], 10, axis=0), 8, axis=1)
+    bg *= (1 - 0.55 * blur(sh, 8))[..., None]
     col = np.clip((col - 0.5 * a) * 1.18 + 0.5 * a, 0, None)
     col += (tint * 0.55 + np.array([0.15, 0.0, 0.0], np.float32)) * UPRAMP * a * 0.55
     edge = np.clip(a[..., 0] - blur(a[..., 0], 5), 0, 1)[..., None] * 2.2
@@ -248,6 +253,8 @@ def carte_fx(draw, tint, t, seed=0, bg_fn=None, spray=None, dark=0.7, light=1.0,
     out *= VIGNETTE * flicker(t, seed)
     out += GRAIN[(int(abs(t) * 30) + seed) % len(GRAIN)]
     out = np.clip(out, 0, 1)
+    # aberration chromatique légère
+    out[..., 0] = np.roll(out[..., 0], 1, axis=1); out[..., 2] = np.roll(out[..., 2], -1, axis=1)
     res = np.empty((CH, CW, 4), np.uint8)
     res[..., :3] = (out[..., ::-1] * 255).astype(np.uint8); res[..., 3] = 255
     surf = cairo.ImageSurface.create_for_data(res, cairo.FORMAT_ARGB32, CW, CH)

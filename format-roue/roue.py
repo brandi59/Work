@@ -6,7 +6,10 @@ import math, random, subprocess, sys, wave, os
 import cairo
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cartes import carte, BLEUE, ROUGE, CARD_W, CARD_H
+from cartes import carte, CARD_W, CARD_H
+import cartes, anime
+BLEUE = cartes.BLEUE + anime.BLEUE_PLUS
+ROUGE = cartes.ROUGE + anime.ROUGE_PLUS
 from fond import fond, ligne_energie, badge_vs
 
 W, H, FPS = 1080, 1920, 30
@@ -83,7 +86,7 @@ def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
 
 
 def frame(c, t, cible_b, cible_r):
-    tours = 3
+    tours = 2
     off_b = ease_out(t / SPIN) * STEP * (len(BLEUE) * tours + cible_b)
     off_r = ease_out((t - 0.6) / SPIN) * STEP * (len(ROUGE) * tours + cible_r)
     v = lambda tt: (1 - min(max(tt / SPIN, 0), 1)) ** 2.2 if tt > 0 else 0.0
@@ -108,7 +111,7 @@ def sfx(path, cible_b, cible_r):
     def boom(f0=70, g=0.8):
         n = int(0.8 * sr); tt = np.arange(n) / sr
         return g * np.sin(2 * np.pi * (f0 - 40 * tt) * tt) * np.exp(-tt * 6)
-    for delay, cards, f in ((0, len(BLEUE) * 3 + cible_b, 2600), (0.6, len(ROUGE) * 3 + cible_r, 1700)):
+    for delay, cards, f in ((0, len(BLEUE) * 2 + cible_b, 2600), (0.6, len(ROUGE) * 2 + cible_r, 1700)):
         for k in range(1, cards + 1):
             add(SPIN * (1 - (1 - k / cards) ** (1 / 3.2)) + delay, tick(f))
         add(SPIN + delay, boom())
@@ -132,6 +135,6 @@ def render(out, cible_b=2, cible_r=2):
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "roue.mp4"
-    b = int(sys.argv[2]) if len(sys.argv) > 2 else 2   # LA LLORONA
-    r = int(sys.argv[3]) if len(sys.argv) > 3 else 2   # BLOODY MARY
+    b = int(sys.argv[2]) if len(sys.argv) > 2 else 8   # LE NINJA RENARD
+    r = int(sys.argv[3]) if len(sys.argv) > 3 else 8   # LE ROI DES FLÉAUX
     render(out, b, r); print("ok ->", out)
