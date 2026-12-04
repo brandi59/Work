@@ -72,3 +72,16 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 ## 7. Publication
 - Écrire une description TikTok avec 4 hashtags.
 - Ne jamais mettre `#whattowatch` (ajouté à la main).
+
+## 8. Format « Roue » (histoires inventées, dossier `format-roue/`)
+Quand l'utilisateur demande une nouvelle histoire / un nouveau tirage :
+1. **Tirage au sort** sur les deux roues (`roue.py`) : roue bleue = le **sauveur**, roue rouge = le **cauchemar** (celui qui veut te tuer). Ne pas reprendre un duo déjà utilisé (voir `git log`).
+2. Intro sur la roue (voix) : « La roue bleue a choisi ton sauveur. » / « La roue rouge a choisi… ton cauchemar. » / « [Sauveur]… contre [Cauchemar]. » / « Survivras-tu ? »
+3. **L'histoire doit répondre à « Survivras-tu ? »** : un vrai enjeu de vie ou de mort pour « tu ».
+   - Présenter le cauchemar : il veut **te tuer**, la menace monte (règle de la créature, poursuite, tu es pris).
+   - Au pire moment, **le sauveur arrive** (avec une raison cohérente de te sauver) → **vrai combat** entre les deux (coups, effets, retournement).
+   - Résolution : tu survis (ou l'inverse si c'est plus fort), puis une **chute / twist** finale.
+   - Le sens inverse est possible (le sauveur arrive d'abord, le cauchemar ensuite) tant que c'est cohérent.
+4. Histoire **réaliste** et cohérente, inventée de toutes pièces ; décors dessinés **beaux et réalistes** (éclairage, profondeur, brume, particules).
+5. Valider les images (planche de contrôle) **avant** de générer la voix Fish Audio (pas de crédits gaspillés).
+6. Durée totale 61–80 s ; voix « Le narrateur » (`4f2a0684dd0247dda68f339738c780e6`), recette de la section 2.
