@@ -9,7 +9,9 @@ cd "$(dirname "$0")"
 # 245646 Cartoon Pop (Distorted) · 562292 Heal - Rpg
 # 457046 Horror Pulsating Drone Loop · 22440 Single Heartbeat · 683096 Woosh
 # 471095 Sword clash 1 · 475094 thunder3 · 157245 boom
-for id in 244774 268108 648534 222517 169727 323526 118792 245646 562292 457046 22440 683096 471095 475094 157245; do
+# Histoire : 629987 knock · 260554 fire whoosh · 234044 creepy whispering · 361470 crow caw
+# 445987 biting on bones · 558969 bulb break · 188033 ticking clock · 181773 tearing paper
+for id in 244774 268108 648534 222517 169727 323526 118792 245646 562292 457046 22440 683096 471095 475094 157245 629987 260554 234044 361470 445987 558969 188033 181773; do
   [ -f "$id.wav" ] && continue
   url=$(curl -s "https://freesound.org/apiv2/sounds/$id/?fields=previews" | python3 -c "import sys,json;print(json.load(sys.stdin)['previews']['preview-hq-mp3'])")
   curl -sL -o "$id.mp3" "$url"
