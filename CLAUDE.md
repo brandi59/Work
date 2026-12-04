@@ -82,6 +82,9 @@ Quand l'utilisateur demande une nouvelle histoire / un nouveau tirage :
    - Au pire moment, **le sauveur arrive** (avec une raison cohérente de te sauver) → **vrai combat** entre les deux (coups, effets, retournement).
    - Résolution : tu survis (ou l'inverse si c'est plus fort), puis une **chute / twist** finale.
    - Le sens inverse est possible (le sauveur arrive d'abord, le cauchemar ensuite) tant que c'est cohérent.
+   - C'est un **duel** entre les deux personnages tirés au sort : le montrer en **plusieurs plans** (images/animations du combat), avec des retournements, et **un vainqueur clair**.
+   - Il faut un **vrai dilemme** pour « tu » (un choix qui coûte quelque chose) et que l'histoire **fasse peur** (terreur, tension, chute glaçante).
+   - L'histoire doit **avoir un sens** : chaque scène découle de la précédente, les règles des créatures sont posées puis utilisées.
 4. Histoire **réaliste** et cohérente, inventée de toutes pièces ; décors dessinés **beaux et réalistes** (éclairage, profondeur, brume, particules).
 5. Valider les images (planche de contrôle) **avant** de générer la voix Fish Audio (pas de crédits gaspillés).
 6. Durée totale 61–80 s ; voix « Le narrateur » (`4f2a0684dd0247dda68f339738c780e6`), recette de la section 2.
