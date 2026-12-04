@@ -1,0 +1,161 @@
+{
+ "voix": "4f2a0684dd0247dda68f339738c780e6 (Le narrateur, Fish Audio s2.1-pro)",
+ "date": "2026-12-04",
+ "clips": [
+  {
+   "nom": "i0",
+   "texte": "La roue bleue a choisi ton sauveur.",
+   "task_id": "06a711f0f1fb4c7e9d2c373685ebca93"
+  },
+  {
+   "nom": "i1",
+   "texte": "La roue rouge a choisi... ton cauchemar.",
+   "task_id": "79020120f12f43dc87612baccd4aa40a"
+  },
+  {
+   "nom": "i2",
+   "texte": "[emphasis] La Faucheuse... contre le Géant qui Sourit.",
+   "task_id": "a5193f09a3d746178b7c6b65b308dbcb"
+  },
+  {
+   "nom": "i3",
+   "texte": "[whispering] Survivras-tu ?",
+   "task_id": "597e8198b3fd47b0aa54e22caa541c0d"
+  },
+  {
+   "nom": "s0",
+   "texte": "Camping seul en montagne, au bord d'un lac.",
+   "task_id": "f12c60b72da6474d9f9830e0b67ccb91"
+  },
+  {
+   "nom": "s1",
+   "texte": "[soft] Deux heures du matin. [emphasis] Le sol tremble.",
+   "task_id": "94cc50c757b546599b024b99d7ca58be"
+  },
+  {
+   "nom": "s2",
+   "texte": "Boum. Boum. Des pas... Énormes.",
+   "task_id": "9f901d08462e4c59ab044f9a40d059ba"
+  },
+  {
+   "nom": "s3",
+   "texte": "[whispering] Une ombre géante passe sur ta tente.",
+   "task_id": "b1fa79d0ea50472bb730b0666e8c95c3"
+  },
+  {
+   "nom": "s4",
+   "texte": "Tu sors. Au-dessus des sapins... un visage.",
+   "task_id": "b5428def5a0f4ef9bbee9861c37ec432"
+  },
+  {
+   "nom": "s5",
+   "texte": "[whispering] Il sourit.",
+   "task_id": "0acd416874fe4bbfb0bb120d607cf4fd"
+  },
+  {
+   "nom": "s6",
+   "texte": "[emphasis] Le Géant... qui Sourit.",
+   "task_id": "fe63f1edac384422bdbb4b8cfa918383"
+  },
+  {
+   "nom": "s7",
+   "texte": "Il tue tous ceux qui croisent son regard.",
+   "task_id": "464aaad167a943df9512b33c957817fb"
+  },
+  {
+   "nom": "s8",
+   "texte": "[whispering] Et tu viens de le croiser.",
+   "task_id": "9ccafc2f5eca413e920d21b486aee1fc"
+  },
+  {
+   "nom": "s9",
+   "texte": "Tu cours. Lui ne court pas... il marche.",
+   "task_id": "67fa8fbca1de47c790ae614f6eb97dcb"
+  },
+  {
+   "nom": "s10",
+   "texte": "Sa main arrache les sapins derrière toi.",
+   "task_id": "41e7daddc4cc48d2ae890f925ee17600"
+  },
+  {
+   "nom": "s11",
+   "texte": "Tu tombes dans un vieux cimetière.",
+   "task_id": "215b440a9ca94cf687d7e6cf84300c1a"
+  },
+  {
+   "nom": "s12",
+   "texte": "Ses doigts se referment sur toi.",
+   "task_id": "3e05cbed4cf24c5595daaf295accfc50"
+  },
+  {
+   "nom": "s13",
+   "texte": "[whispering] Son sourire s'ouvre.",
+   "task_id": "38fbdd68622c4f438a83319be988065f"
+  },
+  {
+   "nom": "s14",
+   "texte": "La cloche sonne... Le temps s'arrête.",
+   "task_id": "9668598e41794587a58b335b6c4f7737"
+  },
+  {
+   "nom": "s15",
+   "texte": "[emphasis] La... Faucheuse.",
+   "task_id": "d19804f51dd64675ba55cc40459eb465"
+  },
+  {
+   "nom": "s16",
+   "texte": "Elle te propose un marché.",
+   "task_id": "43c9daa2e4a44bcb99b7fa95245d653f"
+  },
+  {
+   "nom": "s17",
+   "texte": "Elle te sauve... mais quelqu'un que tu aimes mourra à ta place.",
+   "task_id": "1f5e524e36bf4475a87f225346685d25"
+  },
+  {
+   "nom": "s18",
+   "texte": "Tu hésites... puis tu acceptes.",
+   "task_id": "766f2b73eb084b4280696271082a0a91"
+  },
+  {
+   "nom": "s19",
+   "texte": "Le temps reprend. [emphasis] La faux tranche ses doigts.",
+   "task_id": "1016191c47ab48f1913c45ccfe9dcd7b"
+  },
+  {
+   "nom": "s20",
+   "texte": "Le géant hurle et se jette sur elle.",
+   "task_id": "9f3779e7d111436e8f2d8fcf0d2247b6"
+  },
+  {
+   "nom": "s21",
+   "texte": "Il l'écrase contre la chapelle.",
+   "task_id": "2f741c54d4a4417a841f2a0193ca6550"
+  },
+  {
+   "nom": "s22",
+   "texte": "Elle se relève. Elle ne peut pas mourir.",
+   "task_id": "728628a46d3a4904b19799735a16e60f"
+  },
+  {
+   "nom": "s23",
+   "texte": "Un seul coup. [emphasis] Le sourire se fend en deux.",
+   "task_id": "c67854386a7d4bc296f25a20c7439b2a"
+  },
+  {
+   "nom": "s24",
+   "texte": "Le géant s'effondre. La Faucheuse a gagné.",
+   "task_id": "0684bae387f446f689dbe6ef54f05785"
+  },
+  {
+   "nom": "s25",
+   "texte": "[soft] À l'aube, ton téléphone sonne.",
+   "task_id": "dfd08360ccc6417dbcbeb7062fda7e7d"
+  },
+  {
+   "nom": "s26",
+   "texte": "[sad] Ta mère est morte cette nuit... [whispering] À deux heures.",
+   "task_id": "eea240f814d54c2baede147e790ab707"
+  }
+ ]
+}
