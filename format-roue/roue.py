@@ -6,7 +6,8 @@ import math, random, subprocess, sys, wave, os
 import cairo
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cartes import carte, CARD_W, CARD_H
+from cartes import CARD_W, CARD_H
+from formes import carte
 import cartes, anime
 BLEUE = cartes.BLEUE + anime.BLEUE_PLUS
 ROUGE = cartes.ROUGE + anime.ROUGE_PLUS
