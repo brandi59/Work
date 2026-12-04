@@ -154,3 +154,30 @@ def ligne_mixte(c, parts, x, y, size, maxw, scale=1.0, sw=10, t=0.0):
         sg.add_color_stop_rgba(0, 1, 1, 1, 0); sg.add_color_stop_rgba(0.5, 1, 1, 1, 0.7); sg.add_color_stop_rgba(1, 1, 1, 1, 0)
         c.set_source(sg); c.paint(); c.restore(); c.new_path()
     c.restore()
+
+
+def debris(c, cx, cy, choc, col, n=46, seed=0, force=1.0):
+    """Gerbe d'étincelles / braises avec gravité et traînées (impact réaliste)."""
+    if choc is None or choc < 0 or choc > 1.8: return
+    rnd = random.Random(seed)
+    c.save(); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(n):
+        a = rnd.uniform(0, 2 * math.pi); v = rnd.uniform(250, 950) * force; sz = rnd.uniform(1.5, 4.5)
+        vie = rnd.uniform(0.6, 1.5); tt = choc
+        if tt > vie: continue
+        life = 1 - tt / vie
+        drag = 1 - math.exp(-2.2 * tt)
+        x = cx + math.cos(a) * v * drag / 2.2
+        y = cy + math.sin(a) * v * drag / 2.2 + 520 * tt * tt
+        vx = math.cos(a) * v * math.exp(-2.2 * tt); vy = math.sin(a) * v * math.exp(-2.2 * tt) + 1040 * tt
+        chaud = (1, 0.95, 0.75) if i % 3 else (1, 1, 1)
+        for lw, a_, cc in ((sz * 3.2, 0.25, col), (sz, 1.0, chaud)):
+            c.move_to(x, y); c.line_to(x - vx * 0.035, y - vy * 0.035)
+            c.set_source_rgba(*cc, a_ * life); c.set_line_width(lw); c.stroke()
+    # anneau de poussière lumineuse
+    if choc < 0.5:
+        k = choc / 0.5
+        g = cairo.RadialGradient(cx, cy, 10, cx, cy, 80 + 380 * k)
+        g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(0.85, *col, 0.35 * (1 - k)); g.add_color_stop_rgba(1, *col, 0)
+        c.set_source(g); c.arc(cx, cy, 80 + 380 * k, 0, 2 * math.pi); c.fill()
+    c.restore()

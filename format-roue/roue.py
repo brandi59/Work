@@ -3,7 +3,7 @@
 Usage : python3 roue.py <sortie.mp4> [index_bleu] [index_rouge]
 """
 import math, random, subprocess, sys, wave, os
-import cairo
+import cairo, cv2
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cartes import CARD_W, CARD_H
@@ -17,8 +17,14 @@ from typo import titre_fx, texte_simple, GOTH, METAL
 import selection as SEL
 
 W, H, FPS = 1080, 1920, 30
-DUR, SPIN = 8.5, 4.3
-T_FINAL = SPIN + 0.6 + 1.4
+SPIN = 4.3
+T_FINAL = SPIN + 0.6 + 1.4          # titre « X VS Y » sur la roue
+T_TRANS = T_FINAL + 1.0             # les cartes quittent la roue
+T_ARRIVE = T_TRANS + 0.8            # face-à-face en place
+T_CLASH = T_ARRIVE + 0.35           # les cartes s'entrechoquent
+T_IMPACT = T_CLASH + 0.17
+DUR = T_IMPACT + 3.2
+IMPACTS = (SPIN, SPIN + 0.6, T_IMPACT)
 STEP = 236
 BLEU, ROUGE_C = (0.25, 0.55, 1), (0.95, 0.15, 0.2)
 
@@ -50,9 +56,13 @@ def titre(c, s, x, y, size, font="Anton", fill=(1, 1, 1), sw=0, glow=None, spaci
     c.restore()
 
 
-def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
+def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0, sans_choisie=False):
     cy = y0 + 345
     choc = (t - gagne) if gagne else None
+    # zoom « coup de poing » à l'arrêt
+    if choc is not None and choc < 0.4:
+        z = 1 + 0.05 * (1 - choc / 0.4) ** 2
+        c.translate(W / 2, cy + CARD_H / 2); c.scale(z, z); c.translate(-W / 2, -cy - CARD_H / 2)
     # secousse de caméra à l'arrêt
     if choc is not None and choc < 0.45:
         k = (1 - choc / 0.45) ** 2
@@ -68,9 +78,15 @@ def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
     dim = 1 - 0.85 * SEL.ease(choc / 0.4) if choc is not None else 1.0
     grossit = 1 + 0.1 * SEL.back_out(choc / 0.45) if choc is not None else 1.0
     ks = sorted(range(-4, 5), key=lambda k: -abs(base + k - f))
+    flou = vitesse > 0.08               # flou de mouvement réel pendant le tirage
+    if flou:
+        cible = c
+        tmp = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H // 2); c = cairo.Context(tmp); c.translate(0, -y0)
     for k in ks:
         i = base + k; d = i - f
         choisie = choc is not None and abs(d) < 0.01
+        if choisie and sans_choisie:
+            continue
         sc = (1 - 0.16 * min(abs(d), 1.5)) * (grossit if choisie else 1)
         x = W / 2 + d * STEP
         c.save(); c.translate(x, cy + CARD_H / 2 + 12 * min(abs(d), 2)); c.scale(sc, sc)
@@ -86,8 +102,13 @@ def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
             if rouge:
                 SEL.griffes(c, choc, t)
         c.restore()
+    if flou:
+        tmp.flush(); arr = np.ndarray((H // 2, W, 4), np.uint8, tmp.get_data())
+        kb = int(6 + 80 * vitesse); arr[:] = cv2.blur(arr, (kb, 1)); tmp.mark_dirty()
+        c = cible; c.set_source_surface(tmp, 0, y0); c.paint()
     if choc is not None:
         ccx, ccy = W / 2, cy + CARD_H / 2
+        SEL.debris(c, ccx, ccy, choc, col, seed=int(y0))
         if rouge:  # crânes qui surgissent autour de la carte
             for j, (dx, dy, sz) in enumerate(((-205, -150, 0.95), (175, -175, 1.15), (300, -95, 0.85))):
                 SEL.crane(c, ccx + dx, ccy + dy, sz, t, (choc - 0.35 - j * 0.15) / 0.3, j)
@@ -118,14 +139,14 @@ def demi_roue(c, y0, liste, col, petit, grand, offset, t, gagne, vitesse=0.0):
         c.set_source(g); c.rectangle(0, y0, W, H / 2); c.fill()
 
 
-def frame(c, t, cible_b, cible_r):
+def frame_roue(c, t, cible_b, cible_r, sans_choisie=False):
     tours = 2
     off_b = ease_out(t / SPIN) * STEP * (len(BLEUE) * tours + cible_b)
     off_r = ease_out((t - 0.6) / SPIN) * STEP * (len(ROUGE) * tours + cible_r)
     v = lambda tt: (1 - min(max(tt / SPIN, 0), 1)) ** 2.2 if tt > 0 else 0.0
-    c.save(); demi_roue(c, 0, BLEUE, BLEU, "La Roue Bleue", "SAUVEUR", off_b, t, SPIN if t > SPIN else 0, v(t)); c.restore()
+    c.save(); demi_roue(c, 0, BLEUE, BLEU, "La Roue Bleue", "SAUVEUR", off_b, t, SPIN if t > SPIN else 0, v(t), sans_choisie); c.restore()
     c.save(); demi_roue(c, H / 2, ROUGE, ROUGE_C, "La Roue Rouge", "CAUCHEMAR", off_r, t,
-                        SPIN + 0.6 if t > SPIN + 0.6 else 0, v(t - 0.6)); c.restore()
+                        SPIN + 0.6 if t > SPIN + 0.6 else 0, v(t - 0.6), sans_choisie); c.restore()
     ligne_energie(c, H / 2, t)
     badge_vs(c, W / 2, H / 2, t, lambda c, s, x, y, sz, fill: texte_simple(c, s, x, y, sz * 0.95, font=METAL, fill=fill))
     if t > T_FINAL:
@@ -133,6 +154,83 @@ def frame(c, t, cible_b, cible_r):
         nb = BLEUE[cible_b % len(BLEUE)][0]; nr = ROUGE[cible_r % len(ROUGE)][0]
         SEL.ligne_mixte(c, [(nb, GOTH, SEL.GLACE, 1.0), ("  VS  ", METAL, SEL.BLANC, 0.85), (nr, GOTH, SEL.SANG, 1.0)],
                         W / 2, H - 48, 80, 1030, scale=k, sw=11, t=t)
+
+
+def frame(c, t, cible_b, cible_r):
+    if t < T_TRANS:
+        frame_roue(c, t, cible_b, cible_r)
+    else:
+        duel(c, t, cible_b, cible_r)
+
+
+def duel(c, t, cb, cr):
+    """Face-à-face : les deux cartes quittent la roue et s'affrontent autour du VS."""
+    p = SEL.ease((t - T_TRANS) / 0.8)
+    ci = t - T_IMPACT
+    if 0 <= ci < 0.45:  # secousse à l'impact
+        k = (1 - ci / 0.45) ** 2; c.translate(18 * k * math.sin(ci * 95), 12 * k * math.cos(ci * 77))
+    CY = 930
+    c.save(); fond(c, 0, BLEU, t, 0.0, ci if ci >= 0 else None, CY); c.restore()
+    c.save(); fond(c, H / 2, ROUGE_C, t, 0.0, ci if ci >= 0 else None, CY); c.restore()
+    if p < 1:  # la roue s'efface
+        c.push_group(); frame_roue(c, t, cb, cr, sans_choisie=True); c.pop_group_to_source(); c.paint_with_alpha(1 - p)
+    texte_simple(c, "La Roue Bleue", W / 2, 108, 64, font=GOTH, fill=(0.93, 0.93, 0.97), sw=9, glow=BLEU, spacing=6)
+    titre_fx(c, "SAUVEUR", W / 2, 212, 118, "glace", t, maxw=1000, seed=0)
+    ligne_energie(c, H / 2, t)
+    # choc : les cartes foncent l'une vers l'autre puis rebondissent
+    if T_CLASH <= t < T_IMPACT: bump = 60 * SEL.ease((t - T_CLASH) / 0.17)
+    elif t >= T_IMPACT: bump = 60 * (1 - SEL.back_out(ci / 0.5, 1.6))
+    else: bump = 0
+    pos = {}
+    for side, liste, idx, col, y_dep in ((-1, BLEUE, cb, BLEU, 345 + CARD_H / 2), (1, ROUGE, cr, ROUGE_C, H / 2 + 345 + CARD_H / 2)):
+        n = len(liste); perso = liste[idx % n]; rouge = side > 0
+        tx = W / 2 + side * 268 - side * bump
+        x = W / 2 + (tx - W / 2) * p + side * 90 * math.sin(math.pi * p)
+        y = y_dep + (CY - y_dep) * p + 6 * math.sin(t * 2 + side) * p
+        sc = 1.1 + 0.05 * p
+        rot = side * 0.3 * math.sin(math.pi * p) + 0.025 * side * math.sin(t * 1.6) * p
+        c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); c.translate(-CARD_W / 2, -CARD_H / 2)
+        SEL.halo_carte(c, rouge, perso[4], 1, t)
+        carte(c, perso, idx % n, col, t + idx * 1.3, actif=1.0)
+        SEL.liseré(c, rouge, perso[4], 1, t)
+        if rouge: SEL.griffes(c, 5.0, t)
+        c.restore()
+        pos[side] = (x, y, perso, col)
+    badge_vs(c, W / 2, H / 2, t, lambda c, s, x, y, sz, fill: texte_simple(c, s, x, y, sz * 0.95, font=METAL, fill=fill))
+    # textes du face-à-face
+    ka = SEL.back_out((t - T_ARRIVE) / 0.35)
+    if ka > 0:
+        for side, lab, sty, gl in ((-1, "Sauveur", SEL.GLACE, BLEU), (1, "Cauchemar", SEL.SANG, ROUGE_C)):
+            x, y, perso, col = pos[side]
+            texte_simple(c, lab, x, y - 285, 50, font=GOTH, fill=(0.95, 0.95, 1) if side < 0 else (1, 0.85, 0.85),
+                         sw=7, glow=gl, spacing=5, scale=ka)
+            SEL.ligne_mixte(c, [(perso[0], GOTH, sty, 1.0)], x, y + 300, 66, 480, scale=ka, sw=10, t=t)
+        x, y, _, _ = pos[1]
+        SEL.crane(c, x + 128, y - 225, 1.15, t, (t - T_ARRIVE) / 0.3, 1)
+    if ci >= 0:  # étincelles + flash de l'impact
+        SEL.debris(c, W / 2, CY, ci, (1, 0.7, 0.4), n=70, seed=7, force=1.3)
+        fl = math.exp(-ci * 10)
+        c.set_source_rgba(1, 0.95, 0.9, 0.55 * fl); c.paint()
+        kc = SEL.back_out((ci - 0.3) / 0.4)
+        if kc > 0:
+            titre_fx(c, "SURVIVRAS-TU ?", W / 2, 1655, 96, "sang", t, maxw=980, scale=kc, seed=42)
+
+
+# --------------------------------------------------------------- post-traitement
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+_VIG = (1 - 0.42 * np.clip(((_xx - W / 2) / (W * 0.62)) ** 2 + ((_yy - H / 2) / (H * 0.62)) ** 2, 0, 1) ** 1.3)[..., None]
+_GRAIN = [np.random.default_rng(k).normal(0, 7, (H, W, 1)).astype(np.float32) for k in range(6)]
+
+def impact(t):
+    return sum(math.exp(-(t - ti) * 7) for ti in IMPACTS if t >= ti)
+
+def post(arr, fi, t):
+    """Vignettage, grain de film, aberration chromatique sur les impacts."""
+    img = arr[..., :3].astype(np.float32) * _VIG + _GRAIN[fi % len(_GRAIN)]
+    k = int(round(9 * min(1.0, impact(t))))
+    if k:
+        img[..., 2] = np.roll(img[..., 2], k, axis=1); img[..., 0] = np.roll(img[..., 0], -k, axis=1)
+    arr[..., :3] = np.clip(img, 0, 255).astype(np.uint8)
 
 
 SONS = os.environ.get("SONS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sons"))
@@ -177,8 +275,33 @@ def sfx(path, cible_b, cible_r):
     for j in range(3):                                              # crânes qui surgissent
         add(stop_r + 0.35 + j * 0.15, _pitch(pop, 0.62 - 0.06 * j), 0.75, (-0.4, 0.2, 0.5)[j])
     add(T_FINAL - 0.2, _pitch(_son(169727), 1.3)[int(0.6 * sr):], 0.5)  # souffle sur le titre final
-    fade = int(0.6 * sr); a[-fade:] *= np.linspace(1, 0, fade)[:, None]
-    a /= max(1e-6, np.abs(a).max()) / 0.89
+    # --- ambiance, cœur, graves, face-à-face
+    drone = _son(457046); fin = 0.0
+    while fin < DUR:
+        add(fin, drone, 1.6); fin += len(drone) / sr - 0.05
+    tt, iv = 2.3, 0.72                                               # le cœur s'emballe pendant le ralentissement
+    while tt < SPIN - 0.15:
+        add(tt - 0.173, _son(22440), 0.75); tt += iv; iv = max(0.36, iv * 0.86)
+    boom = _son(157245)
+    for ti, g in ((SPIN, 0.6), (SPIN + 0.6, 0.7), (T_IMPACT, 1.0)):
+        add(ti - 0.105, boom, g)
+    wh = _son(683096)                                                # les cartes s'envolent
+    add(T_TRANS + 0.35 - 0.687, wh, 2.2, -0.6); add(T_TRANS + 0.4 - 0.687, _pitch(wh, 0.88), 2.2, 0.6)
+    add(T_IMPACT - 1.0, _son(471095), 0.85)                          # choc des lames
+    add(T_IMPACT - 0.294, _son(475094), 1.0)                         # tonnerre
+    for j, d in enumerate((0.9, 1.45, 2.0)):                         # battements sous « Survivras-tu ? »
+        add(T_IMPACT + d - 0.173, _pitch(_son(22440), 0.92), 0.8 - 0.1 * j)
+    # --- réverbération (salle sombre) + limiteur doux
+    n_ir = int(1.8 * sr); rng = np.random.default_rng(3)
+    env = np.exp(-np.arange(n_ir) / sr * 3.8).astype(np.float32)
+    L = 1 << int(np.ceil(np.log2(len(a) + n_ir)))
+    for ch in range(2):
+        ir = rng.normal(0, 1, n_ir).astype(np.float32) * env; ir /= np.sqrt((ir ** 2).sum())
+        wet = np.fft.irfft(np.fft.rfft(a[:, ch], L) * np.fft.rfft(ir, L), L)[:len(a)]
+        a[:, ch] += 0.22 * wet.astype(np.float32)
+    fin_d = int(0.8 * sr); a[-fin_d:] *= np.linspace(1, 0, fin_d)[:, None]
+    a /= max(1e-6, np.abs(a).max())
+    a = np.tanh(a * 1.8) / np.tanh(1.8) * 0.95
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a * 32767).astype(np.int16).tobytes())
 
@@ -191,7 +314,8 @@ def render(out, cible_b=2, cible_r=2):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
     for fi in range(int(DUR * FPS)):
         c.save(); frame(c, fi / FPS, cible_b, cible_r); c.restore(); surf.flush()
-        ff.stdin.write(surf.get_data())
+        arr = np.ndarray((H, W, 4), np.uint8, surf.get_data()); post(arr, fi, fi / FPS)
+        ff.stdin.write(arr.tobytes())
     ff.stdin.close(); ff.wait(); os.remove(wav)
 
 
