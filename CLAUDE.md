@@ -72,3 +72,33 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 ## 7. Publication
 - Écrire une description TikTok avec 4 hashtags.
 - Ne jamais mettre `#whattowatch` (ajouté à la main).
+
+---
+
+# Workflow pubs TikTok Shop (affiliation)
+
+> Dès qu'un produit est envoyé (capture de fiche ou lien) : tout faire automatiquement, sans rien redemander. Les sections 1 à 7 ci-dessus ne s'appliquent pas aux pubs, sauf mention contraire.
+
+## A. Recherche (avant d'écrire)
+1. Lire la fiche : nom exact, prix, livraison, promo, caractéristiques.
+2. Vérifier les caractéristiques et les prix de comparaison sur des sources fiables (WebSearch) ; ne jamais inventer.
+3. Trouver avec **Tokscript** les vidéos TikTok qui performent sur ce produit / cette niche : relever accroches, durée, structure. S'en inspirer pour faire mieux et différent, ne jamais copier un créateur.
+
+## B. Visuels
+- Sources autorisées : photos et vidéos de la fiche produit, médias officiels de la marque, animation 2D faite par Claude (HTML/SVG → Playwright → ffmpeg).
+- Ne jamais réutiliser les vidéos d'autres créateurs.
+- Si l'utilisateur fournit des rushs filmés : les privilégier (format UGC qui vend le mieux).
+
+## C. Texte
+- **10 à 15 secondes**, ton « pote qui recommande », pas « pub ».
+- Accroche dans la première seconde : situation ou question, sans nom de produit ni prix.
+- Un seul argument fort + une preuve, le prix en chute, fin douce (« le lien est en bas »).
+- Pas de faux témoignage (« je l'utilise ») si l'utilisateur n'a pas testé : utiliser « POV ».
+- Allégations santé : uniquement les allégations autorisées ; comparaison de prix : prix vérifiés, jamais barrés, mention « produits non équivalents / non affilié ».
+
+## D. Livrables
+- **3 versions** par produit : même corps, 3 accroches différentes (situation / question / choc).
+- Voix : clone « Brandon » (`64854779388d437591ac30c617816cc4`), modèle **s3-pro** avec indications de jeu entre crochets (ex. `[hyped]`, `[playful]`), puis la même chaîne ffmpeg que la section 2.
+- Sous-titres : style section 4. Bruitages : 8 à 12, calés sur les animations.
+- Look natif TikTok, première image accrocheuse, mentions légales en petit en bas.
+- Envoyer les 3 MP4 + une description avec 4 hashtags.
