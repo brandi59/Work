@@ -88,6 +88,10 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - Sources autorisées : photos et vidéos de la fiche produit, médias officiels de la marque, animation 2D faite par Claude (HTML/SVG → Playwright → ffmpeg).
 - Ne jamais réutiliser les vidéos d'autres créateurs.
 - Si l'utilisateur fournit des rushs filmés : les privilégier (format UGC qui vend le mieux).
+- **Style par défaut : dessin animé 2D avec personnage(s)** dans un décor lié à l'accroche.
+- **Niveau de détail exigé (demande du 13/12)** : personnages et décors beaucoup plus détaillés que les formes plates simples.
+  - Personnages : proportions réalistes (cou, épaules, mains avec doigts), ombres et lumières (2-3 tons par couleur), cheveux avec mèches, vêtements avec plis/coutures/motifs, expressions riches (sourcils, paupières, bouche), animations secondaires (clignement, respiration, cheveux qui bougent).
+  - Décors : profondeur (premier plan / plan moyen / arrière-plan), textures (bois, tissu, papier peint), objets du quotidien, lumière d'ambiance (lampes, reflets, ombres portées), petits éléments animés (flammes, neige, reflets, poussières).
 
 ## C. Texte
 - **10 à 15 secondes**, ton « pote qui recommande », pas « pub ».
