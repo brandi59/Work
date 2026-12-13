@@ -97,8 +97,9 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - Un seul argument fort + une preuve, le prix en chute, fin douce (« le lien est en bas »).
 - **Prix avec coupons** (demande du 13/12) : toujours parler du prix, et du prix après coupons quand il est plus bas. Ex. prix affiché 40 € → « Moi je l'ai à 25 € avec les coupons, fonce sur l'offre ! »
   - Toujours parler des coupons dans le texte, à chaque vidéo.
-  - Avec une capture qui montre le prix après coupons (coupon, panier ou paiement) : annoncer ce prix exact (« Moi je l'ai à 25 € avec les coupons »).
-  - Sans capture : en parler quand même, mais sans chiffre inventé (« Et avec les coupons, tu peux le payer encore moins cher, fonce sur l'offre ! »).
+  - Phrase type demandée : « Et avec les coupons, tu peux le toucher à 25 balles à la place de 40 ! » (prix après coupons, puis prix affiché).
+  - Le prix après coupons vient de l'utilisateur : capture (coupon, panier, paiement) ou simple chiffre écrit avec le produit. Ne jamais l'inventer.
+  - S'il n'a pas été donné : demander uniquement ce chiffre, en une ligne, avant de générer la voix.
   - Mention en petit à l'écran : « Prix avec coupons constaté le JJ/MM, selon éligibilité, susceptible d'évoluer ».
 - Pas de faux témoignage (« je l'utilise ») si l'utilisateur n'a pas testé : utiliser « POV ».
 - Allégations santé : uniquement les allégations autorisées ; comparaison de prix : prix vérifiés, jamais barrés, mention « produits non équivalents / non affilié ».
