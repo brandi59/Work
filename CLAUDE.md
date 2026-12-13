@@ -95,6 +95,9 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
   - Exemples validés : « Grosse merde, t'offres encore des chocolats à ta copine pour Noël ? » ; « T'entends ton voisin et il te casse les couilles ? »
   - Claude écrit lui-même tout le texte (accroche + corps + fin), sans attendre de script : phrases courtes, rythme rapide, zéro blabla, chaque mot doit donner envie de rester.
 - Un seul argument fort + une preuve, le prix en chute, fin douce (« le lien est en bas »).
+- **Prix avec coupons** (demande du 13/12) : toujours parler du prix, et du prix après coupons quand il est plus bas. Ex. prix affiché 40 € → « Moi je l'ai à 25 € avec les coupons, fonce sur l'offre ! »
+  - Le prix après coupons doit être réel : le prendre sur la capture envoyée par l'utilisateur (coupon, panier ou page de paiement). Sans capture qui le montre, ne pas l'inventer : parler du prix affiché.
+  - Mention en petit à l'écran : « Prix avec coupons constaté le JJ/MM, selon éligibilité, susceptible d'évoluer ».
 - Pas de faux témoignage (« je l'utilise ») si l'utilisateur n'a pas testé : utiliser « POV ».
 - Allégations santé : uniquement les allégations autorisées ; comparaison de prix : prix vérifiés, jamais barrés, mention « produits non équivalents / non affilié ».
 
