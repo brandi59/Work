@@ -108,6 +108,18 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - Pas de faux témoignage (« je l'utilise ») si l'utilisateur n'a pas testé : utiliser « POV ».
 - Allégations santé : uniquement les allégations autorisées ; comparaison de prix : prix vérifiés, jamais barrés, mention « produits non équivalents / non affilié ».
 
+## C bis. Dynamisme et conversion (demande du 13/12)
+- **Rythme** : un changement visuel toutes les 1 à 1,5 s (coupe, zoom, nouvel élément) ; jamais d'image figée.
+- **Caméra vivante** : zooms « punch » sur les mots clés, petites secousses aux impacts, transitions rapides (whip, glissé, flash) entre les scènes.
+- **Texte cinétique** : mots clés qui claquent à l'écran (prix, bénéfice), en plus des sous-titres.
+- **Produit montré tôt** : la vraie photo du produit apparaît avant 3 s.
+- **Conversion** :
+  - bénéfice concret d'abord, puis preuve sociale réelle de la fiche (ventes, note, classement, boutique officielle) ;
+  - révélation du prix animée (prix affiché, puis prix avec coupons qui tombe) ;
+  - urgence seulement si elle est vraie (« livré avant Noël », promo limitée affichée sur la fiche) ;
+  - appel à l'action visuel : animation d'un doigt qui tape sur le panier orange en bas, avec flèche ;
+  - fin qui boucle sur le début pour pousser au revisionnage.
+
 ## D. Livrables
 - **1 seule vidéo** par produit (demande du 13/12), avec une accroche choc.
 - Voix : clone « Brandon » (`64854779388d437591ac30c617816cc4`), modèle **s3-pro** avec indications de jeu entre crochets (ex. `[hyped]`, `[playful]`), puis la même chaîne ffmpeg que la section 2.
