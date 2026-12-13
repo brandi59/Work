@@ -91,13 +91,15 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 
 ## C. Texte
 - **10 à 15 secondes**, ton « pote qui recommande », pas « pub ».
-- Accroche dans la première seconde : situation ou question, sans nom de produit ni prix.
+- **Accroche toujours CHOC** (demande du 13/12) : une phrase provocante, cash et familière, qui interpelle directement le spectateur et le pique sur une situation de sa vie, dans la première seconde. Gros mots et ton vanne autorisés. Sans nom de produit.
+  - Exemples validés : « Grosse merde, t'offres encore des chocolats à ta copine pour Noël ? » ; « T'entends ton voisin et il te casse les couilles ? »
+  - Claude écrit lui-même tout le texte (accroche + corps + fin), sans attendre de script : phrases courtes, rythme rapide, zéro blabla, chaque mot doit donner envie de rester.
 - Un seul argument fort + une preuve, le prix en chute, fin douce (« le lien est en bas »).
 - Pas de faux témoignage (« je l'utilise ») si l'utilisateur n'a pas testé : utiliser « POV ».
 - Allégations santé : uniquement les allégations autorisées ; comparaison de prix : prix vérifiés, jamais barrés, mention « produits non équivalents / non affilié ».
 
 ## D. Livrables
-- **1 seule vidéo** par produit (demande du 13/12) : choisir l'accroche la plus forte (situation, question ou choc).
+- **1 seule vidéo** par produit (demande du 13/12), avec une accroche choc.
 - Voix : clone « Brandon » (`64854779388d437591ac30c617816cc4`), modèle **s3-pro** avec indications de jeu entre crochets (ex. `[hyped]`, `[playful]`), puis la même chaîne ffmpeg que la section 2.
 - Sous-titres : style section 4. Bruitages : 8 à 12, calés sur les animations.
 - Look natif TikTok, première image accrocheuse, mentions légales en petit en bas.
