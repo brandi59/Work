@@ -97,8 +97,8 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - Allégations santé : uniquement les allégations autorisées ; comparaison de prix : prix vérifiés, jamais barrés, mention « produits non équivalents / non affilié ».
 
 ## D. Livrables
-- **3 versions** par produit : même corps, 3 accroches différentes (situation / question / choc).
+- **1 seule vidéo** par produit (demande du 13/12) : choisir l'accroche la plus forte (situation, question ou choc).
 - Voix : clone « Brandon » (`64854779388d437591ac30c617816cc4`), modèle **s3-pro** avec indications de jeu entre crochets (ex. `[hyped]`, `[playful]`), puis la même chaîne ffmpeg que la section 2.
 - Sous-titres : style section 4. Bruitages : 8 à 12, calés sur les animations.
 - Look natif TikTok, première image accrocheuse, mentions légales en petit en bas.
-- Envoyer les 3 MP4 + une description avec 4 hashtags.
+- Envoyer le MP4 + une description avec 4 hashtags.
