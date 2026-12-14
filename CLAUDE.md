@@ -125,6 +125,12 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - **Personnage** : corps entier ou plan américain qui bouge (bras articulés coude/poignet, gestes qui pointent, tiennent, attrapent), poses qui changent à chaque phrase, synchro labiale (bouche qui s'ouvre sur la voix), ombrage doux sur visage et vêtements, accessoires, contour légèrement épais façon cartoon pro ; jamais un buste figé.
 - **Transitions** : une transition différente à chaque changement de scène (zoom traversant, rideau/volet, glissé avec flou de mouvement, rotation, masque en cercle, coupe sur le son), toujours calée sur un mot ou un bruitage ; jamais deux fois la même d'affilée.
 
+## C quater. Encore un cran au-dessus (demande du 14/12)
+- **Texte** : 11 à 13 s ; accroche choc lue en moins de 2 s ; aucun mot de remplissage ; une chute qui fait sourire ; dernière phrase qui rappelle l'accroche (boucle).
+- **Personnage** : au moins 2 personnages quand l'accroche s'y prête (copine, voisin…) qui réagissent ; bouche à plusieurs formes (O, A, M) ; regard qui suit les objets ; gestes avec anticipation et rebond ; vêtements et cheveux qui suivent le mouvement ; lumière de la scène sur le personnage (contre-jour, ombre au sol).
+- **Fond** : étalonnage propre à chaque scène ; rayons de lumière et poussières ; reflets ; objets de premier plan qui passent devant la caméra.
+- **Transitions** : raccords d'objet à objet (match cut), balayages avec traînées de vitesse, flash de lumière ; chacune calée sur un bruitage montant (whoosh) ou un impact.
+
 ## D. Livrables
 - **1 seule vidéo** par produit (demande du 13/12), avec une accroche choc.
 - Voix : clone « Brandon » (`64854779388d437591ac30c617816cc4`), modèle **s3-pro** avec indications de jeu entre crochets (ex. `[hyped]`, `[playful]`), puis la même chaîne ffmpeg que la section 2.
