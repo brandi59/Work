@@ -120,6 +120,11 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
   - appel à l'action visuel : animation d'un doigt qui tape sur le panier orange en bas, avec flèche ;
   - fin qui boucle sur le début pour pousser au revisionnage.
 
+## C ter. Niveau visuel supérieur (demande du 14/12)
+- **Fond** : vraie perspective (sol et murs en point de fuite), parallaxe sur 3 plans qui bougent à des vitesses différentes, éclairage cohérent (ombres portées, contre-jour, reflets au sol), flou de profondeur sur l'arrière-plan, textures fines (grain, matière), éléments vivants en continu.
+- **Personnage** : corps entier ou plan américain qui bouge (bras articulés coude/poignet, gestes qui pointent, tiennent, attrapent), poses qui changent à chaque phrase, synchro labiale (bouche qui s'ouvre sur la voix), ombrage doux sur visage et vêtements, accessoires, contour légèrement épais façon cartoon pro ; jamais un buste figé.
+- **Transitions** : une transition différente à chaque changement de scène (zoom traversant, rideau/volet, glissé avec flou de mouvement, rotation, masque en cercle, coupe sur le son), toujours calée sur un mot ou un bruitage ; jamais deux fois la même d'affilée.
+
 ## D. Livrables
 - **1 seule vidéo** par produit (demande du 13/12), avec une accroche choc.
 - Voix : clone « Brandon » (`64854779388d437591ac30c617816cc4`), modèle **s3-pro** avec indications de jeu entre crochets (ex. `[hyped]`, `[playful]`), puis la même chaîne ffmpeg que la section 2.
