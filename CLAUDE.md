@@ -131,6 +131,11 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - **Fond** : étalonnage propre à chaque scène ; rayons de lumière et poussières ; reflets ; objets de premier plan qui passent devant la caméra.
 - **Transitions** : raccords d'objet à objet (match cut), balayages avec traînées de vitesse, flash de lumière ; chacune calée sur un bruitage montant (whoosh) ou un impact.
 
+## C quinquies. Jamais deux pubs qui se ressemblent (demande du 15/12)
+- **Nouveau décor à chaque vidéo** : lieu différent (extérieur, magasin, rue, cuisine…), jamais la même chambre ni le même salon d'une pub à l'autre.
+- **Nouvelles transitions à chaque vidéo** : ne pas reprendre l'enchaînement de la pub précédente (ex. zoom dans un objet + balayage + rideaux).
+- **Plus de réalisme** : éclairage d'ambiance, profondeur de champ, brume, reflets au sol, grain léger, tenues adaptées au lieu (bonnet, écharpe dehors…).
+
 ## D. Livrables
 - **1 seule vidéo** par produit (demande du 13/12), avec une accroche choc.
 - Voix : clone « Brandon » (`64854779388d437591ac30c617816cc4`), modèle **s3-pro** avec indications de jeu entre crochets (ex. `[hyped]`, `[playful]`), puis la même chaîne ffmpeg que la section 2.
