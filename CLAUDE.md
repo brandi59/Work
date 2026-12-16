@@ -163,7 +163,7 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 ## Voix
 - Lui : clone « Brandon » (`64854779388d437591ac30c617816cc4`). Elle : voix Fish Audio « Pomni » (`8a864774240d4515bd7a230dadb799ed`). Modèle s3-pro, indications de jeu entre crochets.
 - Une génération par personnage (le multi-voix en un seul appel mélange les voix), puis découpe et recollage dans l'ordre, 0,12 s entre répliques, chaîne ffmpeg de la section 2, `atempo` ≤ 1,1.
-- Volume (demande du 16/12) : la voix d'elle environ 3 dB plus basse que celle de lui, réglée sur la piste finale (après la chaîne ffmpeg), puis tout le mix ramené à −13 LUFS.
+- Volume (demande du 16/12) : la voix d'elle environ 5 dB plus basse que celle de lui, réglée sur la piste finale (après la chaîne ffmpeg), puis tout le mix ramené à −13 LUFS.
 
 ## Image
 - Nouveau décor et nouvelles transitions à chaque pub (section C quinquies).
