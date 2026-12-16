@@ -142,3 +142,30 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - Sous-titres : style section 4. Bruitages : 8 à 12, calés sur les animations.
 - Look natif TikTok, première image accrocheuse, mentions légales en petit en bas.
 - Envoyer le MP4 + une description avec 4 hashtags.
+
+---
+
+# Workflow pubs dialogue (branche `claude/pubs-dialogue`, demande du 16/12)
+
+> Format à part, utilisé seulement quand l'utilisateur demande une pub en dialogue / embrouille (souvent à partir d'un lien de vidéo d'inspiration). Les règles des pubs TikTok Shop (A à D) s'appliquent, sauf ce qui suit. Modèle et scripts : `pubs-dialogue/`.
+
+## Inspiration
+- Si un lien est fourni : récupérer la transcription (Tokscript) et analyser la mécanique (accroche, montée de l'embrouille, retournement, présentation du produit à deux voix, chute).
+- Reprendre la mécanique, jamais les répliques, les images ni les personnages du créateur.
+
+## Dialogue
+- Embrouille de couple entre nos deux personnages (lui / elle), inventée par Claude selon le produit.
+- Accroche choc dès la 1re seconde (gros mot autorisé), répliques très courtes du tac au tac.
+- Le produit règle l'embrouille ; l'autre personnage pose les questions (« y a quoi dedans ? », « ça coûte combien ? »).
+- Infos uniquement tirées de la fiche (contenu, prix, coupons, livraison) ; chute finale qui rappelle le début (boucle).
+- Durée : 25 à 30 s maximum.
+
+## Voix
+- Lui : clone « Brandon » (`64854779388d437591ac30c617816cc4`). Elle : voix Fish Audio « Pomni » (`8a864774240d4515bd7a230dadb799ed`). Modèle s3-pro, indications de jeu entre crochets.
+- Une génération par personnage (le multi-voix en un seul appel mélange les voix), puis découpe et recollage dans l'ordre, 0,12 s entre répliques, chaîne ffmpeg de la section 2, `atempo` ≤ 1,1.
+
+## Image
+- Nouveau décor et nouvelles transitions à chaque pub (section C quinquies).
+- Caméra qui suit celui qui parle (champ / contrechamp), bouche synchronisée seulement sur le personnage qui parle, l'autre réagit.
+- Étiquette « 👨 LUI » / « 👩 ELLE » au-dessus des sous-titres ; mot prononcé en jaune.
+- Bruitages : 8 à 12 + une ambiance de fond adaptée au décor.

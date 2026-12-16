@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton.ttf)}
+@font-face{font-family:M;font-weight:600;src:url(fonts/Mont600.ttf)}
+@font-face{font-family:M;font-weight:900;src:url(fonts/Mont900.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1020}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:M}
+.abs{position:absolute;left:0;top:0;will-change:transform,opacity;transform-origin:50% 50%}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0}
+.layer svg{position:absolute;left:0;top:0}
+.tt{background:#fff;color:#111;font-family:M;font-weight:900;border-radius:22px;padding:14px 30px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center}
+.tt.red{background:#fe2c55;color:#fff}.tt.blk{background:#111;color:#fff}
+.chip{display:flex;align-items:center;gap:16px;background:#fff;border-radius:60px;padding:14px 34px 14px 18px;font-family:M;font-weight:900;font-size:50px;color:#111;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.chip .i{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;font-family:'Noto Color Emoji'}
+#teaser{width:330px;height:300px;border-radius:26px;overflow:hidden;border:8px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.45);background:#fff}
+#teaser img{width:100%;height:100%;object-fit:cover}
+#teaser .lb{position:absolute;left:0;right:0;bottom:0;background:#fe2c55;color:#fff;font-family:M;font-weight:900;font-size:30px;text-align:center;padding:4px 0}
+#s3bg{position:absolute;inset:-60px;background:url(assets/photo.jpg) center/cover;filter:blur(26px) brightness(.55)}
+#s3card{position:absolute;left:140px;top:300px;width:800px;height:700px;border-radius:40px;overflow:hidden;border:12px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+#s3card img{width:100%;height:100%;object-fit:cover}
+#s3shine{position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:rotate(18deg)}
+#big{width:1080px;top:1030px;text-align:center;font-family:Anton;font-size:170px;line-height:1;color:#fff;-webkit-text-stroke:14px #3a0a1a;paint-order:stroke fill}
+#big small{display:block;font-family:M;font-weight:900;font-size:58px;-webkit-text-stroke:10px #3a0a1a}
+#price{width:1080px;text-align:center;font-family:Anton;font-size:320px;line-height:1;color:#ffd1dc;-webkit-text-stroke:18px #3a0a1a;paint-order:stroke fill;text-shadow:0 0 60px rgba(255,150,180,.8),0 16px 0 rgba(0,0,0,.35)}
+#price small{font-size:170px}
+#priceL{font-family:M;font-weight:900;font-size:40px;color:#fff;background:#3a0a1a;border-radius:24px;padding:8px 26px;white-space:nowrap}
+#bar{width:1080px;height:200px}
+#bar .in{position:absolute;left:60px;right:60px;top:20px;height:150px;border-radius:40px;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.45);display:flex;align-items:center;padding:0 26px;gap:24px;font-family:M;font-weight:900;font-size:40px;color:#111}
+#bar .cart{width:110px;height:110px;border-radius:28px;background:#ff7a00;display:flex;align-items:center;justify-content:center;font-size:62px;font-family:'Noto Color Emoji';position:relative}
+#bar .tx small{display:block;font-size:30px;color:#fe2c55}
+#bar .buy{margin-left:auto;background:#fe2c55;color:#fff;border-radius:26px;padding:22px 30px;font-size:38px}
+#ripple{position:absolute;left:55px;top:55px;width:110px;height:110px;margin:-55px;border-radius:50%;border:8px solid #ff7a00;opacity:0}
+#finger{font-size:130px;font-family:'Noto Color Emoji'}
+#flash{width:1080px;height:1920px;background:#fff;opacity:0}
+#subs{width:1080px;top:0;text-align:center;font-family:M;font-weight:900;font-size:92px;letter-spacing:-2px;line-height:1;color:#fff;-webkit-text-stroke:20px #000;paint-order:stroke fill;text-transform:uppercase;white-space:nowrap;transform-origin:50% 50%}
+#subs .in{display:inline-block}#subs span{display:inline-block;margin:0 14px}#subs span.on{color:#ffd60a}
+.disc{left:40px;width:1000px;top:1800px;text-align:center;font-size:18px;font-weight:600;color:#fff;background:rgba(0,0,0,.5);border-radius:14px;padding:6px 10px;line-height:1.3}
+canvas{position:absolute;left:0;top:0}
+</style>
+<script src="env.js"></script>
+</head>
+<body><div id="stage">
+
+<!-- ================= SCENE 1 : salon (soir) ================= -->
+<div class="layer" id="s1"><svg width="1080" height="1920" viewBox="0 0 1080 1920">
+ <defs>
+  <pattern id="wp" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#e8d3b8"/><path d="M45 10 c 12 14 12 26 0 36 c -12 -10 -12 -22 0 -36z M0 55 c 12 14 12 26 0 36 M90 55 c -12 14 -12 26 0 36" fill="#dcc3a2"/></pattern>
+  <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a8a"/><stop offset=".6" stop-color="#ff8a6a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+  <radialGradient id="lampw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7a8a"/><stop offset="1" stop-color="#2f5664"/></linearGradient>
+  <radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+  <filter id="bl6"><feGaussianBlur stdDeviation="6"/></filter><filter id="bl14"><feGaussianBlur stdDeviation="14"/></filter><filter id="bl2"><feGaussianBlur stdDeviation="2"/></filter>
+ </defs>
+ <g id="s1cam">
+ <g id="s1back">
+  <polygon points="-300,-200 1380,-200 850,250 230,250" fill="#f4e6d2"/>
+  <polygon points="-300,-200 230,250 230,1150 -300,1800" fill="#cdb393"/>
+  <polygon points="1380,-200 850,250 850,1150 1380,1800" fill="#c4a988"/>
+  <rect x="230" y="250" width="620" height="900" fill="url(#wp)"/>
+  <polygon points="230,250 850,250 850,268 230,268" fill="#fff" opacity=".6"/>
+  <!-- window on left wall (perspective) -->
+  <polygon points="40,430 190,488 190,880 40,960" fill="url(#sunset)"/>
+  <polygon points="40,700 80,680 120,705 190,690 190,880 40,960" fill="#3a2a5a" opacity=".7"/>
+  <polygon points="40,430 190,488 190,880 40,960" fill="none" stroke="#fff" stroke-width="12"/>
+  <line x1="115" y1="459" x2="115" y2="920" stroke="#fff" stroke-width="8"/>
+  <path d="M20 400 C 40 600, 10 800, 30 1010 L 70 1000 C 60 800, 80 600, 70 420Z" fill="#9a3a4a"/>
+  <path d="M190 470 C 205 650, 185 850, 205 905 L 225 895 C 215 800, 225 650, 215 480Z" fill="#8a2f3e"/>
+  <!-- floor in perspective -->
+  <polygon points="-300,1800 230,1150 850,1150 1380,1800 1380,2200 -300,2200" fill="#9a6a44"/>
+  <g id="planks" stroke="#7a5030" stroke-width="3"></g>
+  <polygon points="300,1230 780,1230 900,1420 180,1420" fill="#b84a5a" opacity=".9"/>
+  <polygon points="320,1245 760,1245 870,1405 210,1405" fill="none" stroke="#f2c14e" stroke-width="6" opacity=".8"/>
+ </g>
+ <g id="s1mid">
+  <!-- posters -->
+  <rect x="300" y="380" width="170" height="220" rx="4" fill="#2a2a3a"/><rect x="312" y="392" width="146" height="196" fill="#f2b8a0"/><circle cx="385" cy="470" r="40" fill="#e8706a"/><path d="M312 588 L360 520 L400 560 L458 500 L458 588Z" fill="#6a8aa0"/>
+  <rect x="620" y="360" width="190" height="150" rx="4" fill="#c9a14a"/><rect x="632" y="372" width="166" height="126" fill="#f6efe2"/><path d="M640 480 q 40 -60 80 -20 q 40 -40 70 10" stroke="#3a6a5a" stroke-width="6" fill="none"/>
+  <!-- shelf -->
+  <rect x="560" y="640" width="260" height="16" fill="#6a4426"/><rect x="580" y="580" width="22" height="60" fill="#e23a3a"/><rect x="604" y="590" width="18" height="50" fill="#3a6fd0"/><rect x="624" y="575" width="24" height="65" fill="#f2c14e"/><path d="M740 640 l8 -40 h40 l8 40z" fill="#fff"/><path d="M768 600 q -30 -40 -10 -60 q 10 30 10 60z M768 600 q 30 -40 10 -60 q -10 30 -10 60z" fill="#4f8f4f"/>
+  <!-- sofa -->
+  <path d="M250 900 Q 250 860 300 860 L 780 860 Q 830 860 830 900 L 830 1010 L 250 1010Z" fill="url(#sofa)" stroke="#1f3a44" stroke-width="5"/>
+  <path d="M230 960 Q 230 930 260 930 L 300 930 L 300 1110 L 230 1110Z M850 960 Q 850 930 820 930 L 780 930 L 780 1110 L 850 1110Z" fill="#3a6672" stroke="#1f3a44" stroke-width="5"/>
+  <path d="M290 1000 L 790 1000 L 790 1080 L 290 1080Z" fill="#41707e" stroke="#1f3a44" stroke-width="5"/><line x1="540" y1="1000" x2="540" y2="1080" stroke="#1f3a44" stroke-width="4"/>
+  <rect x="300" y="900" width="120" height="100" rx="24" fill="#f2c14e" transform="rotate(-8 360 950)"/><rect x="660" y="900" width="120" height="100" rx="24" fill="#e8706a" transform="rotate(8 720 950)"/>
+  <rect x="270" y="1110" width="16" height="40" fill="#3a2a1a"/><rect x="796" y="1110" width="16" height="40" fill="#3a2a1a"/>
+  <!-- floor lamp -->
+  <circle id="l1glow" cx="900" cy="640" r="260" fill="url(#lampw)"/>
+  <rect x="895" y="680" width="10" height="560" fill="#2a2a2a"/><ellipse cx="900" cy="1240" rx="50" ry="12" fill="#2a2a2a"/>
+  <path d="M840 600 L960 600 L990 690 L810 690Z" fill="#fff0d0" stroke="#c9a070" stroke-width="4"/>
+ </g>
+ <ellipse cx="540" cy="1800" rx="330" ry="50" fill="#000" opacity=".25"/>
+ </g>
+ <g id="s1front">
+  <g filter="url(#bl14)"><path d="M-80 1920 C -60 1600, 40 1450, 120 1400 C 90 1550, 60 1700, 40 1920Z" fill="#2f6a3a"/><path d="M-40 1920 C 40 1650, 170 1560, 240 1560 C 160 1650, 110 1800, 100 1920Z" fill="#3a7a44"/><path d="M60 1920 C 80 1700, 140 1620, 200 1600 C 170 1700, 150 1800, 160 1920Z" fill="#2a5a32"/></g>
+  <g filter="url(#bl14)"><ellipse cx="1060" cy="1830" rx="170" ry="120" fill="#e8706a"/><ellipse cx="1040" cy="1800" rx="120" ry="70" fill="#f28a80" opacity=".7"/></g>
+ </g>
+ <rect x="0" y="0" width="1080" height="1920" fill="url(#vg)"/>
+</svg></div>
+
+<!-- ================= SCENE 2 : chambre (nuit) ================= -->
+<div class="layer" id="s2"><svg width="1080" height="1920" viewBox="0 0 1080 1920">
+ <defs>
+  <pattern id="wp2" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#4a3a6a"/><path d="M40 0 V80" stroke="#55457a" stroke-width="18"/></pattern>
+  <pattern id="duv" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="#f2e6ea"/><circle cx="25" cy="25" r="9" fill="#e8b4c0"/><circle cx="75" cy="75" r="9" fill="#e8b4c0"/></pattern>
+  <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1238"/><stop offset="1" stop-color="#2f2f6e"/></linearGradient>
+  <radialGradient id="roseGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0b0" stop-opacity=".9"/><stop offset=".4" stop-color="#ffb0a0" stop-opacity=".45"/><stop offset="1" stop-color="#ff9090" stop-opacity="0"/></radialGradient>
+  <radialGradient id="petal" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#ffe8dc"/><stop offset=".6" stop-color="#ffb8a8"/><stop offset="1" stop-color="#f08878"/></radialGradient>
+  <radialGradient id="petalOff" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#d8b0b0"/><stop offset="1" stop-color="#9a6a72"/></radialGradient>
+  <radialGradient id="fl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c0"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vg2" cx=".5" cy=".45" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+  <filter id="b14"><feGaussianBlur stdDeviation="14"/></filter><filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>
+ <g id="s2cam">
+ <g id="s2back">
+  <polygon points="-300,-200 1380,-200 840,260 240,260" fill="#3a2e58"/>
+  <polygon points="-300,-200 240,260 240,1120 -300,1800" fill="#33284e"/>
+  <polygon points="1380,-200 840,260 840,1120 1380,1800" fill="#2e2446"/>
+  <rect x="240" y="260" width="600" height="860" fill="url(#wp2)"/>
+  <!-- window right wall -->
+  <polygon points="890,420 1030,370 1030,860 890,830" fill="url(#night)"/>
+  <circle cx="975" cy="470" r="30" fill="#fdf2c4"/><circle cx="988" cy="462" r="26" fill="#1b2152"/>
+  <g id="snow2" fill="#fff"></g>
+  <polygon points="890,420 1030,370 1030,860 890,830" fill="none" stroke="#d8d0e8" stroke-width="10"/>
+  <!-- fairy lights -->
+  <path id="wire" d="M250 330 Q 400 420 540 340 Q 680 420 830 330" stroke="#2a2a2a" stroke-width="3" fill="none"/>
+  <g id="fairy"></g>
+  <!-- floor -->
+  <polygon points="-300,1800 240,1120 840,1120 1380,1800 1380,2200 -300,2200" fill="#5a4038"/>
+  <g id="planks2" stroke="#46302a" stroke-width="3"></g>
+ </g>
+ <g id="s2mid">
+  <!-- bed in perspective -->
+  <rect x="300" y="700" width="480" height="300" rx="40" fill="#6a4a7a" stroke="#2a1a3a" stroke-width="6"/>
+  <g fill="#5a3a6a"><circle cx="380" cy="780" r="8"/><circle cx="460" cy="780" r="8"/><circle cx="540" cy="780" r="8"/><circle cx="620" cy="780" r="8"/><circle cx="700" cy="780" r="8"/><circle cx="420" cy="860" r="8"/><circle cx="500" cy="860" r="8"/><circle cx="580" cy="860" r="8"/><circle cx="660" cy="860" r="8"/></g>
+  <polygon points="280,980 800,980 920,1300 160,1300" fill="url(#duv)" stroke="#2a1a3a" stroke-width="6"/>
+  <polygon points="160,1300 920,1300 920,1360 160,1360" fill="#d8c8d0" stroke="#2a1a3a" stroke-width="6"/>
+  <rect x="330" y="930" width="180" height="90" rx="30" fill="#fff" stroke="#c8b8c8" stroke-width="4"/><rect x="570" y="930" width="180" height="90" rx="30" fill="#fff" stroke="#c8b8c8" stroke-width="4"/>
+  <path d="M220 1150 q 200 -40 380 10 q 120 30 260 -20" stroke="#d8a0b8" stroke-width="6" fill="none" opacity=".6"/>
+ </g>
+ <!-- nightstand + LAMP (front-mid) -->
+ <g id="s2stand">
+  <polygon points="700,1230 1040,1230 1080,1290 660,1290" fill="#8a5a36" stroke="#2a1a10" stroke-width="5"/>
+  <rect x="680" y="1290" width="380" height="330" fill="#7a4e2e" stroke="#2a1a10" stroke-width="5"/>
+  <rect x="710" y="1320" width="320" height="120" rx="8" fill="#6a4226" stroke="#2a1a10" stroke-width="4"/><circle cx="870" cy="1380" r="10" fill="#e0b85a"/>
+  <!-- usb charger cube + cable -->
+  <path id="cable" d="M905 1250 C 960 1260, 990 1300, 1000 1290" stroke="#111" stroke-width="8" fill="none"/>
+  <g transform="translate(-80 0)"><g id="plug"><rect x="992" y="1270" width="40" height="22" rx="4" fill="#ddd" stroke="#333" stroke-width="3"/><rect x="1028" y="1275" width="16" height="12" fill="#999"/></g>
+  <g id="port"><rect x="1050" y="1255" width="60" height="50" rx="8" fill="#f4f4f4" stroke="#333" stroke-width="4"/><rect x="1056" y="1274" width="10" height="12" fill="#111"/><circle id="led" cx="1090" cy="1268" r="5" fill="#444"/></g></g>
+  <!-- lamp -->
+  <g id="lamp">
+   <circle id="lampGlow" cx="870" cy="980" r="420" fill="url(#roseGlow)" opacity="0"/>
+   <rect x="810" y="1235" width="130" height="18" rx="3" fill="#1a1a1a"/>
+   <path d="M875 1240 C 870 1180, 880 1120, 860 1060 C 850 1020, 820 990, 800 960 M860 1060 C 880 1020, 910 1000, 930 960 M866 1110 C 900 1090, 930 1070, 960 1050 M858 1090 C 830 1070, 800 1060, 780 1040 M800 960 C 790 930, 800 900, 790 880 M930 960 C 945 930, 930 900, 945 870 M870 1010 C 870 960, 880 920, 870 880" stroke="#1a1a1a" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <g id="roses"></g>
+  </g>
+ </g>
+ <ellipse id="s2shadow" cx="360" cy="1800" rx="300" ry="46" fill="#000" opacity=".3"/>
+ </g>
+ <rect id="dark" x="0" y="0" width="1080" height="1920" fill="#05051e" opacity=".55"/>
+ <g id="s2front"><g filter="url(#b14)"><ellipse cx="80" cy="1850" rx="220" ry="140" fill="#e8d0e0"/><ellipse cx="60" cy="1820" rx="150" ry="80" fill="#fff" opacity=".6"/></g></g>
+ <rect id="vig2" x="0" y="0" width="1080" height="1920" fill="url(#vg2)"/>
+</svg></div>
+
+<!-- ================= CHARACTER (rig) ================= -->
+<div class="layer" id="charL"><svg width="1080" height="1920" viewBox="0 0 1080 1920">
+ <defs>
+  <pattern id="flan" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#b8323a"/><rect width="56" height="16" y="20" fill="#2a1a1a" opacity=".55"/><rect height="56" width="16" x="20" fill="#2a1a1a" opacity=".55"/><rect width="56" height="3" y="44" fill="#e8a0a0" opacity=".5"/><rect height="56" width="3" x="44" fill="#e8a0a0" opacity=".5"/></pattern>
+  <pattern id="jean" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#3a5a8a"/><path d="M0 30 L30 0" stroke="#33507c" stroke-width="3"/></pattern>
+  <linearGradient id="sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2a47a"/><stop offset=".4" stop-color="#f6c7a0"/><stop offset=".75" stop-color="#efb88e"/><stop offset="1" stop-color="#d3936a"/></linearGradient>
+  <linearGradient id="skA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9976c"/><stop offset=".5" stop-color="#f3c29a"/><stop offset="1" stop-color="#d9976c"/></linearGradient>
+  <radialGradient id="ir" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7a5a3a"/><stop offset="1" stop-color="#2a1a0c"/></radialGradient>
+  <linearGradient id="hr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2416"/><stop offset="1" stop-color="#1a0e06"/></linearGradient>
+  <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+ </defs>
+ <g id="rig">
+  <!-- legs -->
+  <path d="M400 1420 L 395 1960 L 530 1960 L 540 1500 L 550 1960 L 685 1960 L 680 1420Z" fill="url(#jean)" stroke="#1a2a44" stroke-width="5"/>
+  <path d="M540 1500 L540 1960 M430 1500 q 10 200 0 460 M650 1500 q -10 200 0 460" stroke="#2a4470" stroke-width="4" fill="none"/>
+  <path d="M400 1420 L 395 1960 L 430 1960 L 440 1420Z" fill="#000" opacity=".18"/>
+  <!-- torso: tee + open flannel -->
+  <g id="torso">
+   <path d="M410 800 C 370 830, 360 1000, 380 1430 L 700 1430 C 720 1000, 710 830, 670 800 C 620 780, 460 780, 410 800Z" fill="#f4f4f2" stroke="#2a1a14" stroke-width="5"/>
+   <path d="M470 1100 q 70 20 140 0 M480 1250 q 60 14 120 0" stroke="#d8d8d4" stroke-width="5" fill="none"/>
+   <path d="M410 800 C 360 830, 345 1000, 360 1440 L 470 1440 C 470 1200, 480 950, 500 820 L 470 790Z" fill="url(#flan)" stroke="#2a1a14" stroke-width="5"/>
+   <path d="M670 800 C 720 830, 735 1000, 720 1440 L 610 1440 C 610 1200, 600 950, 580 820 L 610 790Z" fill="url(#flan)" stroke="#2a1a14" stroke-width="5"/>
+   <path d="M470 790 L 500 820 L 520 760Z M610 790 L 580 820 L 560 760Z" fill="#8a2028" stroke="#2a1a14" stroke-width="4"/>
+   <rect x="380" y="800" width="320" height="640" fill="url(#shade)"/>
+   <rect x="372" y="1410" width="336" height="36" fill="#3a2414" stroke="#1a0e06" stroke-width="4"/><rect x="520" y="1412" width="40" height="32" rx="4" fill="#c9a14a" stroke="#8a6a2a" stroke-width="3"/>
+   <path d="M470 1440 L 470 1300 M610 1440 L 610 1300" stroke="#2a1a14" stroke-width="3" opacity=".4"/>
+   <g fill="#f2f2f2" stroke="#999" stroke-width="2"><circle cx="488" cy="1000" r="6"/><circle cx="484" cy="1150" r="6"/><circle cx="480" cy="1300" r="6"/></g>
+  </g>
+  <!-- neck -->
+  <path d="M500 690 L500 800 Q 540 830 580 800 L580 690Z" fill="#e0a27a" stroke="#2a1a14" stroke-width="5"/>
+  <path d="M500 720 Q 540 760 580 720 L580 750 Q 540 790 500 750Z" fill="#c4825a" opacity=".55"/>
+  <!-- HEAD -->
+  <g id="head">
+   <ellipse cx="420" cy="560" rx="26" ry="40" fill="#e8aa80" stroke="#2a1a14" stroke-width="5"/><path d="M418 545 q -10 16 2 32" stroke="#c4825a" stroke-width="5" fill="none"/>
+   <ellipse cx="660" cy="560" rx="26" ry="40" fill="#dca076" stroke="#2a1a14" stroke-width="5"/><path d="M662 545 q 10 16 -2 32" stroke="#b8784e" stroke-width="5" fill="none"/>
+   <path d="M425 520 C 420 420, 470 380, 540 380 C 610 380, 660 420, 655 520 C 655 620, 630 680, 585 712 C 560 728, 520 728, 495 712 C 450 680, 425 620, 425 520Z" fill="url(#sk)" stroke="#2a1a14" stroke-width="6"/>
+   <path d="M470 640 C 490 715, 590 715, 610 640 C 605 690, 580 722, 540 726 C 500 722, 475 690, 470 640Z" fill="#3a2416" opacity=".35"/>
+   <!-- hair: curly top -->
+   <g id="hair" fill="url(#hr)" stroke="#120a04" stroke-width="3">
+    <path d="M424 520 C 418 470, 426 440, 440 430 L 440 520Z M656 520 C 662 470, 654 440, 640 430 L 640 520Z"/>
+    <circle cx="450" cy="430" r="34"/><circle cx="490" cy="395" r="38"/><circle cx="540" cy="385" r="40"/><circle cx="590" cy="395" r="38"/><circle cx="630" cy="430" r="34"/>
+    <circle cx="470" cy="360" r="30"/><circle cx="520" cy="345" r="32"/><circle cx="570" cy="348" r="32"/><circle cx="612" cy="368" r="28"/><circle cx="545" cy="420" r="30"/><circle cx="500" cy="430" r="26"/><circle cx="588" cy="430" r="26"/>
+   </g>
+   <g id="curls" stroke="#5a3a24" stroke-width="4" fill="none" stroke-linecap="round"><path d="M470 360 q 10 -10 20 0"/><path d="M520 345 q 10 -10 20 0"/><path d="M570 350 q 10 -10 20 0"/><path d="M490 400 q 10 -10 20 0"/><path d="M590 400 q 10 -10 20 0"/><path d="M540 390 q 10 -10 20 0"/></g>
+   <!-- brows -->
+   <path id="bL" d="M462 488 Q 492 472 522 484" stroke="#1a0e06" stroke-width="13" fill="none" stroke-linecap="round"/>
+   <path id="bR" d="M558 484 Q 588 472 618 488" stroke="#1a0e06" stroke-width="13" fill="none" stroke-linecap="round"/>
+   <!-- eyes -->
+   <g id="eyes">
+    <g><path d="M460 530 Q 492 500 524 530 Q 492 556 460 530Z" fill="#fff" stroke="#2a1a14" stroke-width="4"/><circle id="irL" cx="492" cy="530" r="16" fill="url(#ir)"/><circle id="puL" cx="492" cy="530" r="7" fill="#0a0603"/><circle cx="486" cy="523" r="5" fill="#fff"/></g>
+    <g><path d="M556 530 Q 588 500 620 530 Q 588 556 556 530Z" fill="#fff" stroke="#2a1a14" stroke-width="4"/><circle id="irR" cx="588" cy="530" r="16" fill="url(#ir)"/><circle id="puR" cx="588" cy="530" r="7" fill="#0a0603"/><circle cx="582" cy="523" r="5" fill="#fff"/></g>
+   </g>
+   <g id="lids" fill="#eab089" stroke="#2a1a14" stroke-width="4"><path d="M458 530 Q 492 496 526 530 L526 500 L458 500Z"/><path d="M554 530 Q 588 496 622 530 L622 500 L554 500Z"/></g>
+   <!-- nose -->
+   <path d="M540 540 Q 532 580 522 592 Q 540 606 560 592" stroke="#b8784e" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M546 548 Q 552 572 556 584" stroke="#ffe0c8" stroke-width="5" fill="none" opacity=".7"/>
+   <ellipse id="chL" cx="468" cy="605" rx="30" ry="15" fill="#f08080" opacity=".35"/><ellipse id="chR" cx="612" cy="605" rx="30" ry="15" fill="#f08080" opacity=".35"/>
+   <!-- mouth (lipsync) -->
+   <g id="mouth">
+    <path id="mOut" d="" fill="#5a1418" stroke="#2a0a0a" stroke-width="5"/>
+    <clipPath id="mClip"><path id="mClipP" d=""/></clipPath>
+    <g clip-path="url(#mClip)"><rect id="teeth" x="490" y="630" width="100" height="16" fill="#fff"/><ellipse id="tongue" cx="540" cy="690" rx="30" ry="16" fill="#e2566a"/></g>
+   </g>
+   <path id="sweat" d="M650 470 c-12 25 -8 45 8 45 c16 0 18 -20 -8 -45z" fill="#8fd6ff" opacity="0"/>
+  </g>
+  <!-- ARMS (articulated) -->
+  <g id="armR" transform="translate(410 830)">
+   <g id="aR1"><path d="M-46 -10 C -50 80, -44 170, -36 245 L 36 245 C 44 170, 48 80, 44 -10 C 30 -40, -30 -40, -46 -10Z" fill="url(#flan)" stroke="#2a1a14" stroke-width="5"/>
+    <g id="aR2" transform="translate(0 240)"><rect x="-40" y="-14" width="80" height="34" rx="14" fill="#8a2028" stroke="#2a1a14" stroke-width="5"/><path d="M-32 14 C -34 90, -30 160, -26 210 L 26 210 C 30 160, 34 90, 32 14Z" fill="url(#skA)" stroke="#2a1a14" stroke-width="5"/>
+     <g id="aR3" transform="translate(0 210)"><g id="holdR"></g><g id="handR"></g></g></g></g>
+  </g>
+  <g id="armL" transform="translate(670 830) scale(-1 1)">
+   <g id="aL1"><path d="M-46 -10 C -50 80, -44 170, -36 245 L 36 245 C 44 170, 48 80, 44 -10 C 30 -40, -30 -40, -46 -10Z" fill="url(#flan)" stroke="#2a1a14" stroke-width="5"/>
+    <g id="aL2" transform="translate(0 240)"><rect x="-40" y="-14" width="80" height="34" rx="14" fill="#8a2028" stroke="#2a1a14" stroke-width="5"/><path d="M-32 14 C -34 90, -30 160, -26 210 L 26 210 C 30 160, 34 90, 32 14Z" fill="url(#skA)" stroke="#2a1a14" stroke-width="5"/>
+     <g id="aL3" transform="translate(0 210)"><g id="holdL"></g><g id="handL"></g></g></g></g>
+  </g>
+ </g>
+ <g id="fly"><ellipse cx="0" cy="0" rx="9" ry="7" fill="#111"/><ellipse id="fw1" cx="-8" cy="-8" rx="10" ry="5" fill="#cde" opacity=".8"/><ellipse id="fw2" cx="8" cy="-8" rx="10" ry="5" fill="#cde" opacity=".8"/></g>
+ <g id="petals"></g>
+</svg></div>
+
+<!-- ================= SCENE 3 : preuves ================= -->
+<div class="layer" id="s3"><div id="s3bg"></div><div id="s3card"><img src="assets/photo.jpg"><div id="s3shine"></div></div>
+ <div class="abs" id="big"></div><div class="abs chip" id="cStar"><div class="i" style="background:#fff3cf">⭐</div>4,3 / 5 · 6,2K avis</div></div>
+
+<!-- ================= OVERLAYS ================= -->
+<div class="abs" id="teaser"><img src="assets/lamp.jpg"><div class="lb">🌹 La solution</div></div>
+<div class="abs tt red" id="h0" style="font-size:80px">Grosse merde 💀</div>
+<div class="abs tt red" id="j3" style="font-size:64px">🥀 J+3</div>
+<div class="abs tt" id="h1" style="font-size:52px">Des fleurs qui crèvent en 3 jours ?! 🥀</div>
+<div class="abs tt blk" id="h2" style="font-size:64px">Offre-lui ça 🌹</div>
+<div class="abs chip" id="cUsb"><div class="i" style="background:#e8f0ff">🔌</div>Branché en USB</div>
+<div class="abs" id="price">27<small>€</small></div>
+<div class="abs" id="priceL">+ 3,99 € de livraison</div>
+<div class="abs chip" id="cFane"><div class="i" style="background:#ffe0ea">🌹</div>Elles ne fanent jamais</div>
+<div class="abs tt" id="link" style="font-size:68px">Le lien est en bas 👇</div>
+<div class="abs" id="bar"><div class="in"><div class="cart">🛒<div id="ripple"></div></div><div class="tx">Lampe rosier LED<small>27,35 €</small></div><div class="buy">Acheter</div></div></div>
+<div class="abs" id="finger">👆</div>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div class="abs" id="flash"></div>
+<div class="abs" id="subs"></div>
+<div class="abs disc">Prix affiché 27,35 € le 14/12 (jusqu'à 27,73 € selon le modèle) + 3,99 € de livraison. Ventes et note selon la fiche. Expédié depuis l'étranger, livraison estimée du 21 au 28 déc. Roses artificielles. Lien affilié.</div>
+</div>
+<script src="anim.js"></script>
+</body></html>
