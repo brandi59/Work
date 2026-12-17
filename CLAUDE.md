@@ -143,6 +143,15 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - Look natif TikTok, première image accrocheuse, mentions légales en petit en bas.
 - Envoyer le MP4 + une description avec 4 hashtags.
 
+## E. Conformité TikTok Shop (sanction du 17/12)
+- La pub medicube 100 % dessin animé a été sanctionnée (−4 points, visibilité réduite, produits retirés) : « images fixes, diaporama, animation statique ». **Ne plus livrer de pub 100 % animée destinée à un lien produit.**
+- **Base obligatoire** : de vraies images filmées du produit en action, de préférence par l'utilisateur (mains, visage, déballage, utilisation, résultat), plan qui bouge en permanence.
+- Dès qu'un produit arrive sans rushs : demander en une ligne les rushs avec une liste de 8 à 12 plans courts (2-3 s) à filmer au téléphone, en même temps que le prix avec coupons. Si la fiche propose « Produit d'essai gratuit », le rappeler.
+- Montage par Claude : coupes rapides des rushs, voix (Brandon ou la vraie voix de l'utilisateur), sous-titres section 4, bruitages, prix et appel à l'action animés, zooms et secousses sur les vrais plans.
+- Personnages animés : seulement en accroche (2 s max) ou en petite incrustation (moins de la moitié de l'écran), jamais comme image principale.
+- Interdit : capture d'écran de la fiche, photo produit fixe en plein écran, diaporama de photos, texte animé seul en plein écran.
+- Rappeler d'utiliser la **pré-vérification** TikTok avant de publier.
+
 ---
 
 # Workflow pubs dialogue (branche `claude/pubs-dialogue`, demande du 16/12)
