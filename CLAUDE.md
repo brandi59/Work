@@ -149,4 +149,11 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - **Personnages à l'écran tout le temps** : ils tiennent, montrent, ouvrent et utilisent le produit eux-mêmes (le produit dans leurs mains, pas en carte plein écran) ; les scènes « produit seul » et « prix seul » sont remplacées par des scènes où les personnages réagissent.
 - **Photos produit** : jamais en plein écran ni immobiles ; toujours petites, en mouvement (rotation, flottement, parallaxe) et intégrées au décor ou dans une main.
 - **Pas de diaporama** : pas d'enchaînement de cartes/photos ni de texte animé seul plein écran ; les infos (prix, contenu, livraison) apparaissent en petit autour des personnages.
+- **Animation beaucoup plus poussée (demande du 17/12)** :
+  - personnages en action physique à chaque réplique : ils marchent, se tournent, sautent, se penchent, s'approchent l'un de l'autre, se bousculent pendant l'embrouille ;
+  - au moins 2 à 3 gestes différents par réplique (pointer, croiser les bras, mains sur les hanches, attraper, lancer, taper du pied), avec anticipation et rebond ;
+  - corps entier qui bouge (pas seulement bras et tête) : hanches, épaules, jambes, cheveux et vêtements qui suivent ;
+  - le produit manipulé en continu : sorti d'un sac, ouvert, secoué, appliqué, tendu à l'autre, arraché des mains ;
+  - caméra qui ne s'arrête jamais (travelling, zooms, changements d'angle toutes les 1 à 2 s) ;
+  - décor vivant au premier plan et en fond (passants, voitures, animaux, objets qui tombent, lumières qui clignotent).
 - Rappeler à l'utilisateur la **pré-vérification** TikTok avant de publier ; le risque de sanction reste possible avec une vidéo 100 % animée.
