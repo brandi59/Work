@@ -88,6 +88,7 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - Sources autorisées : photos et vidéos de la fiche produit, médias officiels de la marque, animation 2D faite par Claude (HTML/SVG → Playwright → ffmpeg).
 - Ne jamais réutiliser les vidéos d'autres créateurs.
 - Si l'utilisateur fournit des rushs filmés : les privilégier (format UGC qui vend le mieux).
+- **Photos en bonne qualité (demande du 17/12)** : si la capture de la fiche est floue ou petite, chercher soi-même (WebSearch) le même produit en haute définition (site officiel de la marque, revendeurs officiels, médias presse de la marque), vérifier que c'est exactement le même modèle (couleur, contenance, contenu du lot), puis détourer les photos ; ne pas se contenter de la capture.
 - **Style par défaut : dessin animé 2D avec personnage(s)** dans un décor lié à l'accroche.
 - **Niveau de détail exigé (demande du 13/12)** : personnages et décors beaucoup plus détaillés que les formes plates simples.
   - Personnages : proportions réalistes (cou, épaules, mains avec doigts), ombres et lumières (2-3 tons par couleur), cheveux avec mèches, vêtements avec plis/coutures/motifs, expressions riches (sourcils, paupières, bouche), animations secondaires (clignement, respiration, cheveux qui bougent).
