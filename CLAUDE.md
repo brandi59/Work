@@ -173,7 +173,7 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - Embrouille de couple entre nos deux personnages (lui / elle), inventée par Claude selon le produit.
 - Accroche choc dès la 1re seconde (gros mot autorisé), répliques très courtes du tac au tac.
 - Accroche type (demandée) : elle lance « Grosse merde… », il répond « Ohhhh ta gueule ! » avec le visage énervé (zoom sur la tête, rouge, fumée).
-- **Insultes en argot des jeunes (demande du 19/12)** : références que disent les jeunes sur TikTok (aura −1000, zéro rizz, crampté, PNJ, le seum, wesh, sah, mytho, frérot, gênant, cramé, en PLS, flop…), plutôt que des insultes « de vieux » ; allusions et vannes sur le sexe ou le cul autorisées, sans propos explicite ni insulte sexiste ou raciste.
+- **Insultes (demande du 20/12)** : insultes classiques et cash (grosse merde, gros porc, abruti, ta gueule…) et allusions au cul / au sexe, comme dans les pubs Nuxe, Peel Shot et Yazira. Pas d'argot « jeune » (aura, rizz, crampté, PNJ… jugé nul le 20/12). Sans propos explicite ni insulte sexiste ou raciste.
 - Le produit règle l'embrouille ; l'autre personnage pose les questions (« y a quoi dedans ? », « ça coûte combien ? »).
 - Infos uniquement tirées de la fiche (contenu, prix, coupons, livraison) ; chute finale qui rappelle le début (boucle).
 - Durée : 25 à 30 s maximum.
