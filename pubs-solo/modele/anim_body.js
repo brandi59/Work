@@ -21,29 +21,29 @@ function init(words){
  T.T2a=T.et-0.36;T.T2m=T.et-0.06;T.T2b=T.et+0.3;
  T.T3a=T.livraison-0.34;T.T3m=T.livraison-0.06;T.T3b=T.livraison+0.3;
  const L0=[-8,12,0,'open'],HIPS=[38,-85,0,'fist'],UP=[20,-150,-30,'fist'],SHR=[40,-120,10,'open'],HOLD=[60,-100,0,'fist'],PT=[85,-20,0,'point'],PTU=[25,-120,0,'point'],OPEN=[60,-135,0,'open'],PUMPF=[100,-80,0,'fist'],HAIR=[160,65,0,'fist'],HAIR2=[166,55,-10,'fist'],SHOW=[110,-70,-10,'fist'],FACE=[150,-110,0,'open'],CATCH=[150,-40,0,'open'];
- GUY=[{t:0,dx:-60,tilt:-10,lx:0,r:HOLD,l:PT,ex:'angry'},
-  {t:T.merde,dx:0,tilt:10,lx:0,r:SHOW,l:PT,ex:'smug'},
-  {t:T.cheveux,dx:-30,tilt:-8,lx:14,r:HOLD,l:FACE,ex:'cringe'},
-  {t:T.petard,dx:-60,tilt:12,lx:18,r:UP,l:SHR,ex:'panic'},
-  {t:T.matins,dx:20,tilt:-6,lx:0,r:HOLD,l:HIPS,ex:'awk'},
-  {t:T.toi,dx:80,tilt:-12,lx:-10,r:SHR,l:SHR,ex:'cringe'},
-  {t:T.engueuler,dx:60,tilt:10,lx:0,r:HOLD,l:PT,ex:'smug'},
-  {t:T.ca-0.05,dx:0,tilt:8,lx:0,r:UP,l:OPEN,ex:'wow'},
-  {t:T.brosse,dx:-40,tilt:-6,lx:16,r:SHOW,l:PTU,ex:'proud'},
-  {t:T.boutique,dx:-70,tilt:6,lx:0,r:HOLD,l:PUMPF,ex:'happy'},
-  {t:T.passes,dx:-10,tilt:-4,lx:0,r:HAIR,l:HIPS,ex:'smug'},
-  {t:T.lisse,dx:10,tilt:8,lx:0,r:HAIR2,l:OPEN,ex:'love'},
-  {t:T.ecran,dx:40,tilt:-8,lx:16,r:SHOW,l:PTU,ex:'wow'},
-  {t:T.gant,dx:70,tilt:6,lx:-12,r:HOLD,l:OPEN,ex:'happy'},
-  {t:T.pochette,dx:30,tilt:-6,lx:0,r:HOLD,l:PUMPF,ex:'proud'},
-  {t:T.et,dx:0,tilt:10,lx:0,r:HOLD,l:PTU,ex:'wink'},
-  {t:T.coupons+0.1,dx:-30,tilt:-6,lx:0,r:HOLD,l:OPEN,ex:'wow'},
-  {t:T.p36,dx:-40,tilt:8,lx:0,r:HOLD,l:PUMPF,ex:'happy'},
-  {t:T.p43,dx:-70,tilt:-10,lx:0,r:HOLD,l:HIPS,ex:'smug'},
-  {t:T.livraison,dx:0,tilt:-6,lx:0,r:HOLD,l:OPEN,ex:'happy'},
-  {t:T.fonce,dx:50,tilt:10,lx:0,r:HOLD,l:PT,ex:'wow'},
-  {t:T.lien,dx:20,tilt:-4,lx:0,r:HOLD,l:[10,-40,0,'point'],ex:'smile'},
-  {t:T.last+0.1,dx:-20,tilt:8,lx:0,r:HOLD,l:HIPS,ex:'wink'}];
+ GUY=[{t:0,dx:0,tilt:-3,lx:0,r:HOLD,l:PT,ex:'angry'},
+  {t:T.merde,dx:0,tilt:2,lx:0,r:SHOW,l:PT,ex:'smug'},
+  {t:T.cheveux,dx:0,tilt:-2,lx:14,r:HOLD,l:FACE,ex:'cringe'},
+  {t:T.petard,dx:0,tilt:3,lx:18,r:UP,l:SHR,ex:'panic'},
+  {t:T.matins,dx:0,tilt:-2,lx:0,r:HOLD,l:HIPS,ex:'awk'},
+  {t:T.toi,dx:0,tilt:-3,lx:-10,r:SHR,l:SHR,ex:'cringe'},
+  {t:T.engueuler,dx:0,tilt:2,lx:0,r:HOLD,l:PT,ex:'smug'},
+  {t:T.ca-0.05,dx:0,tilt:2,lx:0,r:UP,l:OPEN,ex:'wow'},
+  {t:T.brosse,dx:0,tilt:-2,lx:16,r:SHOW,l:PTU,ex:'proud'},
+  {t:T.boutique,dx:0,tilt:1,lx:0,r:HOLD,l:PUMPF,ex:'happy'},
+  {t:T.passes,dx:0,tilt:-1,lx:0,r:HAIR,l:HIPS,ex:'smug'},
+  {t:T.lisse,dx:0,tilt:2,lx:0,r:HAIR2,l:OPEN,ex:'love'},
+  {t:T.ecran,dx:0,tilt:-2,lx:16,r:SHOW,l:PTU,ex:'wow'},
+  {t:T.gant,dx:0,tilt:1,lx:-12,r:HOLD,l:OPEN,ex:'happy'},
+  {t:T.pochette,dx:0,tilt:-2,lx:0,r:HOLD,l:PUMPF,ex:'proud'},
+  {t:T.et,dx:0,tilt:2,lx:0,r:HOLD,l:PTU,ex:'wink'},
+  {t:T.coupons+0.1,dx:0,tilt:-2,lx:0,r:HOLD,l:OPEN,ex:'wow'},
+  {t:T.p36,dx:0,tilt:2,lx:0,r:HOLD,l:PUMPF,ex:'happy'},
+  {t:T.p43,dx:0,tilt:-3,lx:0,r:HOLD,l:HIPS,ex:'smug'},
+  {t:T.livraison,dx:0,tilt:-2,lx:0,r:HOLD,l:OPEN,ex:'happy'},
+  {t:T.fonce,dx:0,tilt:2,lx:0,r:HOLD,l:PT,ex:'wow'},
+  {t:T.lien,dx:0,tilt:-1,lx:0,r:HOLD,l:[10,-40,0,'point'],ex:'smile'},
+  {t:T.last+0.1,dx:0,tilt:2,lx:0,r:HOLD,l:HIPS,ex:'wink'}];
  GIRL=[{t:0,r:L0,l:L0,ex:'smile'}];
  window.HOPS=[];
  window.CAMK=[{t:0,fx:540,fy:760,z:1.22,r:-1.5},{t:T.T1m,fx:540,fy:960,z:1.02,r:2},{t:T.T2m,fx:540,fy:820,z:1.28,r:-2},{t:T.T3m,fx:540,fy:900,z:1.1,r:0}];
@@ -53,7 +53,7 @@ function init(words){
  cue(T.gant-0.05,'pop',-9);cue(T.T2a,'magicwhoosh',-6);cue(T.coupons+0.05,'swoosh',-6);cue(T.p36-0.05,'chaching',-7);cue(T.T3a,'box',-6);cue(T.lien-0.05,'pop',-9);
  return END;
 }
-function handPos(L,t){const po=poseAt(L,t);const wob=Math.sin(t*2.1)*3;const [a1,a2,a3]=po.r;const d1=dirR(a1+wob*0.5),d2=dirR(a1+wob*0.5+a2),d3=dirR(a1+wob*0.5+a2+a3+wob);
+function handPos(L,t){const po=poseAt(L,t);const wob=Math.sin(t*2.1)*1;const [a1,a2,a3]=po.r;const d1=dirR(a1+wob*0.5),d2=dirR(a1+wob*0.5+a2),d3=dirR(a1+wob*0.5+a2+a3+wob);
  return [410+(240*d1[0]+210*d2[0]+36*d3[0]),830+(240*d1[1]+210*d2[1]+36*d3[1]),po];}
 function hop(t){let d=0;for(const [h,w,a] of HOPS){const p=(t-h)/0.32;if(p>0&&p<1)d-=a*Math.sin(Math.PI*p);}return d;}
 function camAt(t){let i=0;while(i+1<CAMK.length&&t>=CAMK[i+1].t)i++;const c=CAMK[i],p=CAMK[Math.max(0,i-1)];const e=i?eio(P(t,c.t-0.05,c.t+0.3)):1;const o={};for(const k of ['fx','fy','z','r'])o[k]=lerp(p[k],c[k],e);return o;}
@@ -95,9 +95,9 @@ function render(t){
  const talk=!!W.find(w=>t>=w.s-0.02&&t<w.e+0.05);
  const po=drawChar('',t,GUY,talk,SC);
  const sxs=1,sys=1;
- const r=$('rig');r.setAttribute('transform',`translate(${po.dx||0} ${DY}) translate(540 1920) scale(${SC}) translate(-540 -1920) translate(0 ${-Math.abs(Math.sin(t*14))*16*walk}) translate(540 1990) rotate(${Math.sin(t*14)*2*walk+Math.sin(t*1.6)*1.2}) scale(${sxs} ${sys}) translate(-540 -1990)`);
- A('torso','transform',`translate(540 1430) rotate(${-vel*0.8+Math.sin(t*2.4)*0.6}) scale(1 ${1+Math.sin(t*2.4)*0.012}) translate(-540 -1430)`);
- A('bhair','transform',`rotate(${vel*2+Math.sin(t*1.7)*2-sq*30} 540 400)`);
+ const r=$('rig');r.setAttribute('transform',`translate(${po.dx||0} ${DY}) translate(540 1920) scale(${SC}) translate(-540 -1920) translate(540 1990) rotate(0) scale(${sxs} ${sys}) translate(-540 -1990)`);
+ A('torso','transform',`translate(540 1430) rotate(0) scale(1 ${1+Math.sin(t*2.4)*0.012}) translate(-540 -1430)`);
+ A('bhair','transform',`rotate(${Math.sin(t*1.7)*1} 540 400)`);
  const brow=[T.merde,T.petard,T.ca,T.lisse,T.p36,T.fonce].reduce((a,k)=>a+gs((t-k-0.05)*7),0);
  ['bL','bR'].forEach(id=>{const e=$(id);e.setAttribute('transform',`translate(0 ${-16*brow}) `+(e.getAttribute('transform')||''));});
  $('charL').style.filter=`drop-shadow(-16px -10px 24px rgba(255,236,190,.6)) drop-shadow(0 26px 22px rgba(60,40,20,.3))`;

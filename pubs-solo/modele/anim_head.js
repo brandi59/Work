@@ -47,10 +47,10 @@ function drawChar(x,t,L,talk,sc){
  const po=poseAt(L,t);const breath=Math.sin(t*2.4+(x?1.3:0));
  A('rig'+x,'transform',`translate(${po.dx} ${(po.dy||0)+breath*2}) translate(540 1920) scale(${sc}) translate(-540 -1920)`);
  A('torso'+x,'transform',`translate(540 1430) scale(${1+breath*0.008} ${1+breath*0.012}) translate(-540 -1430)`);
- const hr=po.tilt+(talk?Math.sin(t*3.3)*2.5:Math.sin(t*1.5+(x?2:0))*1.5);
+ const hr=po.tilt+(talk?Math.sin(t*3.3)*1:Math.sin(t*1.5+(x?2:0))*0.6);
  A('head'+x,'transform',`translate(0 ${breath*3}) rotate(${hr} 540 720)`);
  A('bhair'+x,'transform',`rotate(${-hr*0.5+Math.sin(t*1.7)*1.5} 540 400)`);
- const [a1,a2,a3,hR]=po.r,[b1,b2,b3,hL]=po.l;const wob=Math.sin(t*2.1+(x?1:0))*3;
+ const [a1,a2,a3,hR]=po.r,[b1,b2,b3,hL]=po.l;const wob=Math.sin(t*2.1+(x?1:0))*1;
  A('aR1'+x,'transform',`rotate(${a1+wob*0.5})`);A('aR2'+x,'transform',`translate(0 240) rotate(${a2})`);const hs=x?' scale(0.8)':'';A('aR3'+x,'transform',`translate(0 210) rotate(${a3+wob})${hs}`);
  A('aL1'+x,'transform',`rotate(${b1-wob*0.5})`);A('aL2'+x,'transform',`translate(0 240) rotate(${b2})`);A('aL3'+x,'transform',`translate(0 210) rotate(${b3-wob})${hs}`);
  ['R','L'].forEach((s,k)=>{const h=k?hL:hR;if(CH[x].h[s]!==h){$('hand'+s+x).innerHTML=HAND[h];CH[x].h[s]=h;}});
