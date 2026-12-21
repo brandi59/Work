@@ -21,35 +21,32 @@ function init(words){
  T.T2a=T.et-0.36;T.T2m=T.et-0.06;T.T2b=T.et+0.3;
  T.T3a=T.livraison-0.34;T.T3m=T.livraison-0.06;T.T3b=T.livraison+0.3;
  const L0=[-8,12,0,'open'],HIPS=[38,-85,0,'fist'],UP=[20,-150,-30,'fist'],SHR=[40,-120,10,'open'],HOLD=[60,-100,0,'fist'],PT=[85,-20,0,'point'],PTU=[25,-120,0,'point'],OPEN=[60,-135,0,'open'],PUMPF=[100,-80,0,'fist'],HAIR=[160,65,0,'fist'],HAIR2=[166,55,-10,'fist'],SHOW=[110,-70,-10,'fist'],FACE=[150,-110,0,'open'],CATCH=[150,-40,0,'open'];
- GUY=[{t:0,dx:-60,tilt:-10,lx:0,sp:1,r:HOLD,l:PT,ex:'angry'},
-  {t:T.merde,dx:0,tilt:10,lx:0,sp:1.4,cr:0.3,r:SHOW,l:PT,ex:'smug'},
-  {t:T.cheveux,dx:-30,tilt:-8,lx:14,sp:0.6,r:HOLD,l:FACE,ex:'cringe',tn:-0.6},
-  {t:T.petard,dx:-60,tilt:12,lx:18,sp:1,r:UP,l:SHR,ex:'panic'},
-  {t:T.matins,dx:20,tilt:-6,lx:0,sp:0.8,r:HOLD,l:HIPS,ex:'awk',tn:0.5},
-  {t:T.toi,dx:80,tilt:-12,lx:-10,sp:1.2,cr:0.4,r:SHR,l:SHR,ex:'cringe'},
-  {t:T.engueuler,dx:60,tilt:10,lx:0,sp:1,r:HOLD,l:PT,ex:'smug'},
-  {t:T.ca-0.05,dx:0,tilt:8,lx:0,sp:1.6,cr:0.5,r:UP,l:OPEN,ex:'wow'},
-  {t:T.brosse,dx:-40,tilt:-6,lx:16,sp:1,r:SHOW,l:PTU,ex:'proud',tn:-0.4},
-  {t:T.boutique,dx:-70,tilt:6,lx:0,sp:0.8,r:HOLD,l:PUMPF,ex:'happy'},
-  {t:T.passes,dx:-10,tilt:-4,lx:0,sp:1,r:HAIR,l:HIPS,ex:'smug'},
-  {t:T.lisse,dx:10,tilt:8,lx:0,sp:1.2,r:HAIR2,l:OPEN,ex:'love'},
-  {t:T.ecran,dx:40,tilt:-8,lx:16,sp:0.8,r:SHOW,l:PTU,ex:'wow',tn:0.5},
-  {t:T.gant,dx:70,tilt:6,lx:-12,sp:1,r:HOLD,l:OPEN,ex:'happy'},
-  {t:T.pochette,dx:30,tilt:-6,lx:0,sp:1.2,r:HOLD,l:PUMPF,ex:'proud'},
-  {t:T.et,dx:0,tilt:10,lx:0,sp:1,r:HOLD,l:PTU,ex:'wink'},
-  {t:T.coupons+0.1,dx:-30,tilt:-6,lx:0,sp:1.4,cr:0.5,r:CATCH,l:OPEN,ex:'wow'},
-  {t:T.p36,dx:-40,tilt:8,lx:0,sp:1,r:HOLD,l:PUMPF,ex:'happy'},
-  {t:T.p43,dx:-70,tilt:-10,lx:0,sp:0.8,r:HOLD,l:HIPS,ex:'smug',tn:-0.5},
-  {t:T.livraison,dx:0,tilt:-6,lx:0,sp:1,r:HOLD,l:OPEN,ex:'happy'},
-  {t:T.fonce,dx:50,tilt:10,lx:0,sp:1.6,cr:0.4,r:HOLD,l:PT,ex:'wow'},
-  {t:T.lien,dx:20,tilt:-4,lx:0,sp:1,r:HOLD,l:[10,-40,0,'point'],ex:'smile'},
-  {t:T.last+0.1,dx:-20,tilt:8,lx:0,sp:1,r:HOLD,l:HIPS,ex:'wink'}];
+ GUY=[{t:0,dx:-60,tilt:-10,lx:0,r:HOLD,l:PT,ex:'angry'},
+  {t:T.merde,dx:0,tilt:10,lx:0,r:SHOW,l:PT,ex:'smug'},
+  {t:T.cheveux,dx:-30,tilt:-8,lx:14,r:HOLD,l:FACE,ex:'cringe'},
+  {t:T.petard,dx:-60,tilt:12,lx:18,r:UP,l:SHR,ex:'panic'},
+  {t:T.matins,dx:20,tilt:-6,lx:0,r:HOLD,l:HIPS,ex:'awk'},
+  {t:T.toi,dx:80,tilt:-12,lx:-10,r:SHR,l:SHR,ex:'cringe'},
+  {t:T.engueuler,dx:60,tilt:10,lx:0,r:HOLD,l:PT,ex:'smug'},
+  {t:T.ca-0.05,dx:0,tilt:8,lx:0,r:UP,l:OPEN,ex:'wow'},
+  {t:T.brosse,dx:-40,tilt:-6,lx:16,r:SHOW,l:PTU,ex:'proud'},
+  {t:T.boutique,dx:-70,tilt:6,lx:0,r:HOLD,l:PUMPF,ex:'happy'},
+  {t:T.passes,dx:-10,tilt:-4,lx:0,r:HAIR,l:HIPS,ex:'smug'},
+  {t:T.lisse,dx:10,tilt:8,lx:0,r:HAIR2,l:OPEN,ex:'love'},
+  {t:T.ecran,dx:40,tilt:-8,lx:16,r:SHOW,l:PTU,ex:'wow'},
+  {t:T.gant,dx:70,tilt:6,lx:-12,r:HOLD,l:OPEN,ex:'happy'},
+  {t:T.pochette,dx:30,tilt:-6,lx:0,r:HOLD,l:PUMPF,ex:'proud'},
+  {t:T.et,dx:0,tilt:10,lx:0,r:HOLD,l:PTU,ex:'wink'},
+  {t:T.coupons+0.1,dx:-30,tilt:-6,lx:0,r:HOLD,l:OPEN,ex:'wow'},
+  {t:T.p36,dx:-40,tilt:8,lx:0,r:HOLD,l:PUMPF,ex:'happy'},
+  {t:T.p43,dx:-70,tilt:-10,lx:0,r:HOLD,l:HIPS,ex:'smug'},
+  {t:T.livraison,dx:0,tilt:-6,lx:0,r:HOLD,l:OPEN,ex:'happy'},
+  {t:T.fonce,dx:50,tilt:10,lx:0,r:HOLD,l:PT,ex:'wow'},
+  {t:T.lien,dx:20,tilt:-4,lx:0,r:HOLD,l:[10,-40,0,'point'],ex:'smile'},
+  {t:T.last+0.1,dx:-20,tilt:8,lx:0,r:HOLD,l:HIPS,ex:'wink'}];
  GIRL=[{t:0,r:L0,l:L0,ex:'smile'}];
  window.HOPS=[];
- window.CAMK=[{t:0,fx:540,fy:760,z:1.35,r:2},{t:T.cheveux,fx:500,fy:1100,z:0.98,r:-2},{t:T.toi,fx:640,fy:820,z:1.4,r:3},
-  {t:T.T1m,fx:540,fy:1080,z:0.96,r:-1},{t:T.boutique,fx:470,fy:860,z:1.25,r:2},{t:T.passes,fx:520,fy:640,z:1.5,r:-3},{t:T.ecran,fx:600,fy:1000,z:1.45,r:2},{t:T.gant,fx:580,fy:1100,z:1.0,r:-2},
-  {t:T.T2m,fx:520,fy:820,z:1.3,r:2},{t:T.p36,fx:480,fy:1080,z:0.98,r:-2},{t:T.p43,fx:460,fy:800,z:1.35,r:3},
-  {t:T.T3m,fx:540,fy:1050,z:1.0,r:-1},{t:T.fonce,fx:580,fy:820,z:1.3,r:2},{t:T.lien,fx:540,fy:1080,z:1.02,r:0}];
+ window.CAMK=[{t:0,fx:540,fy:760,z:1.22,r:-1.5},{t:T.T1m,fx:540,fy:960,z:1.02,r:2},{t:T.T2m,fx:540,fy:820,z:1.28,r:-2},{t:T.T3m,fx:540,fy:900,z:1.1,r:0}];
  window.SPK=[];
  const c=window.SFX=[];const cue=(t,name,gain)=>c.push({t:+Math.max(0,t).toFixed(3),name,gain});
  cue(0,'impact',-7);cue(T.petard-0.05,'zap',-9);cue(T.T1a,'whoosh',-5);cue(T.ca+0.05,'pophi',-7);cue(T.brosse-0.05,'sparkle',-9);cue(T.passes,'dryer',-10);
@@ -61,7 +58,7 @@ function handPos(L,t){const po=poseAt(L,t);const wob=Math.sin(t*2.1)*3;const [a1
 function hop(t){let d=0;for(const [h,w,a] of HOPS){const p=(t-h)/0.32;if(p>0&&p<1)d-=a*Math.sin(Math.PI*p);}return d;}
 function camAt(t){let i=0;while(i+1<CAMK.length&&t>=CAMK[i+1].t)i++;const c=CAMK[i],p=CAMK[Math.max(0,i-1)];const e=i?eio(P(t,c.t-0.05,c.t+0.3)):1;const o={};for(const k of ['fx','fy','z','r'])o[k]=lerp(p[k],c[k],e);return o;}
 function sqAt(t){let s=0,air=0;for(const [h,w,a] of HOPS){const d=(t-h)/0.32;if(d>-0.45&&d<0)s-=0.09*Math.sin(Math.PI*(d+0.45)/0.45);else if(d>=0&&d<1){s+=0.07*Math.sin(Math.PI*d);air=Math.max(air,Math.sin(Math.PI*d));}else if(d>=1&&d<1.35)s-=0.1*Math.sin(Math.PI*(d-1)/0.35);}return [s,air];}
-const LG=$('legs');
+const LG=null;
 function legs(t,po,walk,crouch,air){const sp=(po.sp==null?1:po.sp);let h='';
  h+=`<ellipse cx="540" cy="${1990+crouch*0}" rx="${260*(1-air*0.4)}" ry="26" fill="#000" opacity="${0.28*(1-air*0.5)}"/>`;
  for(const s of [-1,1]){const hx=540+s*68,hy=1425;const ph=t*9+(s>0?Math.PI:0);const lift=walk*Math.max(0,Math.sin(ph))+air*0.7;
@@ -74,11 +71,11 @@ function legs(t,po,walk,crouch,air){const sp=(po.sp==null?1:po.sp);let h='';
 function render(t){
  const first=t<0.03;
  const shot=t<T.T1m?'A':(t<T.T2m?'B':(t<T.T3m?'C':'D'));
- const SC=0.74,LIFT=150;
+ const SC=0.9,LIFT=0;
  const po0=poseAt(GUY,t);const pv=poseAt(GUY,t+0.06);const vel=((pv.dx||0)-(po0.dx||0));const walk=Math.min(1,Math.abs(vel)/3);
- const [sq,air]=sqAt(t);const gHop=hop(t)*1.4;const crouch=Math.min(1,(po0.cr||0)+Math.max(0,-sq)*4);
- const cm=camAt(t);let fx=cm.fx+(po0.dx||0)*0.5,fy=cm.fy,z=cm.z,rot=cm.r+Math.sin(t*1.3)*0.8;
- z+=0.1*gs((t-T.merde-0.1)*5)+0.08*gs((t-T.p36-0.1)*5);
+ const [sq,air]=sqAt(t);const gHop=hop(t)*1.4;const crouch=0;
+ const cm=camAt(t);let fx=cm.fx,fy=cm.fy,z=cm.z,rot=cm.r+Math.sin(t*1.3)*0.8;
+ z+=0.12*gs((t-T.merde-0.1)*5)+0.1*gs((t-T.petard)*5)+0.12*gs((t-T.brosse-0.15)*3)+0.1*gs((t-T.lisse)*4)+0.12*gs((t-T.p36-0.1)*5)+0.08*gs((t-T.fonce)*5);fy+=lerp(0,-60,P(t,T.T1m,T.T2a))*(t>T.T1m&&t<T.T2m?1:0);
  const shk=[0,T.merde,T.petard,T.T1m,T.ca+0.3,T.T2m,T.p36+0.3,T.T3m,T.fonce+0.3].reduce((a,k)=>a+(t>=k?Math.max(0,1-(t-k)/0.3):0),0);
  const sx=Math.sin(t*97)*12*shk,sy=Math.cos(t*83)*9*shk;const drift=Math.sin(t*0.7)*18,dy2=Math.cos(t*0.5)*8;
  const cam=(k,zz)=>`translate(${sx+drift*k}px,${sy+dy2*k}px) translate(${fx}px,${fy}px) rotate(${rot*k}deg) scale(${zz}) translate(${-fx}px,${-fy}px)`;
@@ -96,9 +93,9 @@ function render(t){
  A('fcup','transform',`translate(${Math.sin(t*0.6)*40} ${Math.sin(t*0.9)*10})`);A('crois','transform',`translate(${Math.sin(t*0.5)*30} 0)`);
  // character
  const talk=!!W.find(w=>t>=w.s-0.02&&t<w.e+0.05);
- const po=drawChar('',t,GUY,talk,SC);legs(t,po,walk,crouch,air);
- const tn=po.tn||0;const sxs=(1-sq*0.5)*(1-0.14*Math.abs(tn)),sys=1+sq;
- const r=$('rig');r.setAttribute('transform',`translate(${po.dx||0} ${DY}) translate(540 1920) scale(${SC}) translate(-540 -1920) translate(540 1990) rotate(${Math.sin(t*14)*2*walk+Math.sin(t*1.6)*1.2-vel*0.6}) scale(${sxs} ${sys}) translate(-540 -1990)`);
+ const po=drawChar('',t,GUY,talk,SC);
+ const sxs=1,sys=1;
+ const r=$('rig');r.setAttribute('transform',`translate(${po.dx||0} ${DY}) translate(540 1920) scale(${SC}) translate(-540 -1920) translate(0 ${-Math.abs(Math.sin(t*14))*16*walk}) translate(540 1990) rotate(${Math.sin(t*14)*2*walk+Math.sin(t*1.6)*1.2}) scale(${sxs} ${sys}) translate(-540 -1990)`);
  A('torso','transform',`translate(540 1430) rotate(${-vel*0.8+Math.sin(t*2.4)*0.6}) scale(1 ${1+Math.sin(t*2.4)*0.012}) translate(-540 -1430)`);
  A('bhair','transform',`rotate(${vel*2+Math.sin(t*1.7)*2-sq*30} 540 400)`);
  const brow=[T.merde,T.petard,T.ca,T.lisse,T.p36,T.fonce].reduce((a,k)=>a+gs((t-k-0.05)*7),0);
@@ -111,7 +108,7 @@ function render(t){
  if(shot==='A'){rR=Math.sin(t*2)*6+(t>T.petard-0.1&&t<T.matins?Math.sin(t*18)*14:0);}
  if(shot==='B'){pR=back(P(t,T.T1m,T.T1m+0.3));spin=eio(P(t,T.brosse-0.1,T.brosse+0.4))*360;
   const br=t>T.passes-0.1&&t<T.ecran-0.1;rR=br?45+Math.sin(t*14)*16:Math.sin(t*2)*5+(t>T.ecran-0.1&&t<T.gant?-30:0);}
- if(shot==='C'){const p=P(t,T.coupons,T.p36-0.05);thr=Math.sin(Math.PI*p)*420;spin=eio(p)*720;rR=Math.sin(t*3)*6;}
+ if(shot==='C'){const p=P(t,T.coupons,T.p36-0.05);thr=0;spin=eio(P(t,T.p36-0.15,T.p36+0.3))*360;rR=Math.sin(t*3)*6;}
  if(shot==='D'){rR=Math.sin(t*2.6)*8;}
  {const pc=$('propR').children;pc[0].setAttribute('opacity',comb?0:1);pc[1].setAttribute('opacity',comb?1:0);}
  A('propR','transform',`translate(${hx} ${hy-thr}) rotate(${rR+spin}) scale(${pR*(comb?0.9:1.05)}) translate(0 -10)`);
@@ -141,7 +138,7 @@ function render(t){
  // accessories pop out
  for(let i=0;i<3;i++){const t0=[T.gant,T.pinces,T.pochette][i];if(t<t0-0.05||t>T.T2a)continue;const p=eo(P(t,t0-0.05,t0+0.35));const [a,b]=scr(hx,hy-200);CV.font='86px "Noto Color Emoji"';CV.globalAlpha=1-P(t,T.T2a-0.3,T.T2a);CV.fillText(ICONS[i],a-40+(i-1)*190*p,b-40-200*p+Math.sin(t*4+i)*10);}CV.globalAlpha=1;
  // motion trail on throw
- if(shot==='C'&&t>T.coupons&&t<T.p36){const [a,b]=scr(hx,hy-thr*1);CV.strokeStyle='rgba(255,140,200,.6)';CV.lineWidth=18;CV.lineCap='round';CV.beginPath();CV.moveTo(a,b);const [a2,b2]=scr(hx,hy-Math.sin(Math.PI*P(t-0.08,T.coupons,T.p36-0.05))*420);CV.lineTo(a2,b2);CV.stroke();}
+ if(false){const [a,b]=scr(hx,hy-thr*1);CV.strokeStyle='rgba(255,140,200,.6)';CV.lineWidth=18;CV.lineCap='round';CV.beginPath();CV.moveTo(a,b);const [a2,b2]=scr(hx,hy-Math.sin(Math.PI*P(t-0.08,T.coupons,T.p36-0.05))*420);CV.lineTo(a2,b2);CV.stroke();}
  SPK.length=0;{const [a,b]=scr(hx,hy-150);SPK.push({t:T.T1m+0.05,x:a,y:b});SPK.push({t:T.brosse,x:a,y:b});SPK.push({t:T.lisse,x:a,y:b-150});SPK.push({t:T.p36,x:a,y:b});}
  sparkles(t);
  for(let i=0;i<8;i++){const h=$('hrt'+i);const st=T.lisse+i*0.08;const p=P(t,st,st+1.1);const on=(t>st&&t<T.ecran+0.4);const [a,b]=scr(540,420);S(h,{x:a-120+Math.sin(i*2.1)*200,y:b-p*380-i*14,s:on?0.6+0.4*Math.sin(p*3):0,o:on?1-p:0});}

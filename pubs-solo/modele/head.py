@@ -11,7 +11,6 @@ def suf(s,x):
     return s
 from girl import make_girl
 girl=suf(make_girl(ch),'_g')
-i=ch.index('<!-- legs -->');j=ch.index('<!-- torso');ch=ch[:i]+'<g id="legs"></g>'+ch[j:]
 ch=ch.replace('<g id="curls"','''<clipPath id="hsClip"><rect id="hsRect" x="370" y="280" width="340" height="0"/></clipPath><g id="hairS" clip-path="url(#hsClip)">
 <path d="M410 600 C396 470 420 330 540 306 C660 330 684 470 670 600 L644 600 C646 520 640 470 622 446 C590 430 560 440 520 452 C486 462 462 478 446 500 C440 530 438 560 436 600Z" fill="url(#hr)" stroke="#120a04" stroke-width="4"/>
 <path d="M446 500 C470 430 540 400 640 430 C600 400 520 392 470 420 C450 440 444 470 446 500Z" fill="#2a1608" opacity=".55"/>

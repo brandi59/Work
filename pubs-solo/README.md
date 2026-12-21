@@ -18,7 +18,7 @@ Aperçu : `node render.js 1 t1,t2`. Rendu : `node render.js 1 && python3 mix.py 
 Mix final réglé à environ −14 LUFS (ici `volume=-1.2dB`).
 
 ## Mise à jour du 21/12 (modèle brosse Landot)
-- Jambes articulées (`legs()` dans `anim_body.js`) : marche, accroupi, ombre au sol ; personnage en pied (`SC=0.74`, `LIFT=150`).
-- Caméra par plans clés (`CAMK`) : changement d'axe toutes les 1 à 2 s.
+- Style des vidéos Inessance et Tbest : personnage à mi-corps (`SC=0.9`), 4 plans de caméra (`CAMK`), zooms sur les mots forts.
 - Pas de sauts : `HOPS` reste vide.
-- Coiffure lisse (`hairS`) révélée sous la brosse, exemple d'image fidèle à la parole.
+- Coiffure lisse (`hairS`) révélée sous la brosse et bulle de pensée pour la copine : exemples d'images fidèles aux paroles.
+- La fonction `legs()` reste dans le code mais n'est pas utilisée.
