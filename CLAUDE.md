@@ -173,13 +173,17 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - **Changer à chaque vidéo** : le décor (lié à l'accroche), les 3 transitions, l'accessoire de l'accroche (billet, objet du problème…), les poses et les bruitages (10 à 12).
 - Pas d'étiquette « LUI / ELLE » ; sous-titres de la section 4 ; mentions légales en petit en bas.
 - **Animations encore plus poussées (demande du 21/12)**, à appliquer dès la vidéo suivante :
-  - **Jambes et déplacements** : vraies jambes articulées (pas, marche, saut, accroupi, appui sur une jambe) ; il entre dans le cadre, traverse le décor, se retourne de trois quarts ou de profil ; jamais planté au même endroit plus de 2 s.
-  - **Physique cartoon** : étirement et écrasement sur les sauts et les impacts, anticipation avant chaque geste, rebond à l'arrivée, flou de mouvement sur les bras et le produit rapides.
+  - **Jambes et déplacements** : vraies jambes articulées (pas, marche, accroupi, appui sur une jambe) ; il entre dans le cadre, traverse le décor, se retourne de trois quarts ou de profil ; jamais planté au même endroit plus de 2 s.
+  - **Physique cartoon** : étirement et écrasement sur les impacts et les gestes brusques, anticipation avant chaque geste, rebond à l'arrivée, flou de mouvement sur les bras et le produit rapides.
   - **Produit en action** : il l'ouvre (couvercle, bouchon), le lance et le rattrape, le fait tourner, le rapproche de la caméra (gros plan dans la main), l'utilise ou le montre en vrai à chaque argument.
   - **Interaction avec le décor** : il s'appuie sur un objet, montre une enseigne, éclabousse une flaque, fait réagir un élément du fond (porte, lumière, passant qui se retourne).
   - **Visage** : regard qui suit le produit et la caméra, sourcils qui jouent sur chaque mot fort, clin d'œil, grimaces marquées sur l'accroche.
   - **Mouvements secondaires** : cheveux, vêtements et accessoires qui suivent avec du retard ; respiration et balancement permanents.
   - **Caméra** : travellings qui suivent ses déplacements, plans rapprochés sur les mains au moment du produit, changements d'axe toutes les 1 à 2 s.
+- **Les images collent aux paroles (demande du 21/12)** : chaque phrase montre exactement ce qu'elle dit, avec le résultat visible.
+  - Exemple : une brosse lissante rend vraiment les cheveux lisses (les boucles disparaissent sous la brosse et restent lisses ensuite).
+  - Une situation qui concerne quelqu'un d'autre (« ta copine… ») est montrée sur cette personne (bulle, image), pas sur le personnage.
+- **Pas de sauts (demande du 21/12)** : il ne saute jamais. Il marche, se penche, s'accroupit, se tourne et fait des gestes.
 
 ---
 
