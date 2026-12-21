@@ -176,4 +176,5 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 - **Les images collent aux paroles (demande du 21/12)** : chaque phrase montre exactement ce qu'elle dit, avec le résultat visible.
   - Exemple : une brosse lissante rend vraiment les cheveux lisses (les boucles disparaissent sous la brosse et restent lisses ensuite).
   - Une situation qui concerne quelqu'un d'autre (« ta copine… ») est montrée sur cette personne (bulle, image), pas sur le personnage.
+- **Corps stable (demande du 21/12)** : il reste au centre, sans glisser de gauche à droite, sans pencher ni se balancer ; seuls les bras, le visage, la bouche et une légère respiration bougent.
 - **Pas de sauts (demande du 21/12)** : il ne saute jamais. Il marche, se penche, s'accroupit, se tourne et fait des gestes.
