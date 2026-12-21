@@ -17,6 +17,7 @@ html=f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}
 .bub{{transform-origin:0 100%}}
 .bub .bin{{position:relative;background:#fff;border:6px solid #2a1a14;border-radius:50px;padding:12px 28px;font-family:M;font-weight:900;font-size:46px;color:#111;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.35)}}
 #spk{{font-family:M;font-weight:900;font-size:34px;color:#fff;padding:8px 22px;border-radius:30px;white-space:nowrap;border:4px solid #000}}
+.acc{{transform-origin:50% 50%;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4)) drop-shadow(0 0 3px #fff)}}
 </style><script src="env.js"></script></head><body><div id="stage">
 <div class="layer" id="scene">
 {room}
@@ -43,13 +44,16 @@ html=f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}
 <div class="abs chip" id="k0" style="font-size:40px"><div class="i" style="background:#e8f0ff">✅</div>Boutique officielle Landot</div>
 <div class="abs chip" id="k1" style="font-size:40px"><div class="i" style="background:#ffe0ec">🪮</div>Tu brosses, ça lisse</div>
 <div class="abs chip" id="k2" style="font-size:40px"><div class="i" style="background:#fff0c0">🌡️</div>Chaleur réglable à l'écran</div>
-<div class="abs chip" id="k3" style="font-size:40px"><div class="i" style="background:#e0f5e8">🧤</div>Gant + pinces + pochette</div>
+<div class="abs chip" id="k3" style="font-size:40px"><div class="i" style="background:#e0f5e8"><img src="assets/gant.png" style="height:44px"></div>Gant + pinces + pochette</div>
 <div class="abs" id="p33">Prix affiché dès 42,99 €</div>
 <div class="abs" id="p27">36,99 €<small>avec les coupons</small></div>
 <div class="abs chip" id="k6" style="font-size:40px"><div class="i" style="background:#e0f5e8">🚚</div>Livraison gratuite</div>
 <div class="abs tt" id="link" style="font-size:66px">Le lien est en bas 👇</div>
 <div class="abs" id="bar"><div class="in"><div class="cart">🛒<div id="ripple"></div></div><div class="tx">Brosse lissante Landot<small>dès 36,99 € avec coupons · livraison gratuite</small></div><div class="buy">Acheter</div></div></div>
 <div class="abs" id="finger">👆</div>
+<div class="abs acc" id="acc0"><img src="assets/gant.png" style="width:190px"></div>
+<div class="abs acc" id="acc1"><img src="assets/pinces.png" style="width:230px"></div>
+<div class="abs acc" id="acc2"><img src="assets/pochette.png" style="width:120px"></div>
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div class="abs" id="flash"></div>
 <canvas id="grain" width="540" height="960"></canvas>

@@ -49,8 +49,8 @@ function init(words){
  window.CAMK=[{t:0,fx:540,fy:760,z:1.22,r:-1.5},{t:T.T1m,fx:540,fy:960,z:1.02,r:2},{t:T.T2m,fx:540,fy:820,z:1.28,r:-2},{t:T.T3m,fx:540,fy:900,z:1.1,r:0}];
  window.SPK=[];
  const c=window.SFX=[];const cue=(t,name,gain)=>c.push({t:+Math.max(0,t).toFixed(3),name,gain});
- cue(0,'impact',-7);cue(T.petard-0.05,'zap',-9);cue(T.T1a,'whoosh',-5);cue(T.ca+0.05,'pophi',-7);cue(T.brosse-0.05,'sparkle',-9);cue(T.passes,'dryer',-10);
- cue(T.gant-0.05,'pop',-9);cue(T.T2a,'magicwhoosh',-6);cue(T.coupons+0.05,'swoosh',-6);cue(T.p36-0.05,'chaching',-7);cue(T.T3a,'box',-6);cue(T.lien-0.05,'pop',-9);
+ cue(0,'impact',-7);cue(T.petard-0.05,'zap',-9);cue(T.T1a,'whoosh',-5);cue(T.brosse-0.05,'sparkle',-9);cue(T.passes,'dryer',-10);
+ cue(T.gant-0.05,'pop',-9);cue(T.T2a,'magicwhoosh',-6);cue(T.pinces-0.05,'pop',-9);cue(T.pochette-0.05,'pophi',-9);cue(T.p36-0.05,'chaching',-7);cue(T.T3a,'box',-6);cue(T.lien-0.05,'pop',-9);
  return END;
 }
 function handPos(L,t){const po=poseAt(L,t);const wob=Math.sin(t*2.1)*1;const [a1,a2,a3]=po.r;const d1=dirR(a1+wob*0.5),d2=dirR(a1+wob*0.5+a2),d3=dirR(a1+wob*0.5+a2+a3+wob);
@@ -135,8 +135,12 @@ function render(t){
  // temperature display gag
  if(t>T.ecran-0.05&&t<T.gant){const k=popIO(t,T.ecran-0.05,T.gant-0.1,0.25);const [a,b]=scr(hx+60,hy-260);CV.save();CV.translate(a+120,b);CV.scale(k.s,k.s);CV.globalAlpha=k.o;
   CV.fillStyle='#1a1a22';CV.beginPath();CV.roundRect(-90,-50,180,100,20);CV.fill();CV.fillStyle='#ff7ab0';CV.font='bold 60px Anton';CV.textAlign='center';CV.fillText(Math.round(lerp(140,200,P(t,T.ecran,T.chaleur+0.4)))+'°',0,22);CV.restore();}
- // accessories pop out
- for(let i=0;i<3;i++){const t0=[T.gant,T.pinces,T.pochette][i];if(t<t0-0.05||t>T.T2a)continue;const p=eo(P(t,t0-0.05,t0+0.35));const [a,b]=scr(hx,hy-200);CV.font='86px "Noto Color Emoji"';CV.globalAlpha=1-P(t,T.T2a-0.3,T.T2a);CV.fillText(ICONS[i],a-40+(i-1)*190*p,b-40-200*p+Math.sin(t*4+i)*10);}CV.globalAlpha=1;
+ // accessories (real product photos) fly out of his hand to their spot
+ {const [a,bb]=scr(700,1150);const SL=[[870,800,-8],[870,1060,10],[1010,930,-4]];
+  [T.gant,T.pinces,T.pochette].forEach((t0,k)=>{const e=$('acc'+k);const p=P(t,t0-0.08,t0+0.32);const out=P(t,T.T2m-0.1,T.T2m+0.05);
+   if(p<=0||out>=1){e.style.opacity=0;return;}const q=back2(p);const w=e.offsetWidth,h=e.offsetHeight;
+   const x=lerp(a,SL[k][0],eo(p))-w/2,y=lerp(bb,SL[k][1],eo(p))-Math.sin(Math.PI*p)*60-h/2+Math.sin(t*2.5+k)*8;
+   S(e,{x,y,s:Math.max(0.2,q)*(1-out),o:cl(p*4)*(1-out),r:SL[k][2]+Math.sin(t*2+k)*5+(1-p)*90});});}
  // motion trail on throw
  if(false){const [a,b]=scr(hx,hy-thr*1);CV.strokeStyle='rgba(255,140,200,.6)';CV.lineWidth=18;CV.lineCap='round';CV.beginPath();CV.moveTo(a,b);const [a2,b2]=scr(hx,hy-Math.sin(Math.PI*P(t-0.08,T.coupons,T.p36-0.05))*420);CV.lineTo(a2,b2);CV.stroke();}
  SPK.length=0;{const [a,b]=scr(hx,hy-150);SPK.push({t:T.T1m+0.05,x:a,y:b});SPK.push({t:T.brosse,x:a,y:b});SPK.push({t:T.lisse,x:a,y:b-150});SPK.push({t:T.p36,x:a,y:b});}
