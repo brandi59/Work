@@ -158,3 +158,17 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
   - caméra qui ne s'arrête jamais (travelling, zooms, changements d'angle toutes les 1 à 2 s) ;
   - décor vivant au premier plan et en fond (passants, voitures, animaux, objets qui tombent, lumières qui clignotent).
 - Rappeler à l'utilisateur la **pré-vérification** TikTok avant de publier ; le risque de sanction reste possible avec une vidéo 100 % animée.
+
+## F. Format par défaut : pub solo « Inessance » (demande du 21/12)
+> Pour chaque produit envoyé, garder ce script et l'adapter au produit, sauf si l'utilisateur demande une pub en dialogue. Modèle et scripts : `pubs-solo/` (branche `claude/pubs-dialogue`).
+- **Image** : seulement l'homme à l'écran, il parle face caméra (bouche synchronisée) et tient puis manipule le produit ; pas de femme, pas de dialogue.
+- **Voix** : clone « Brandon » seul, s3-pro, un seul appel avec indications de jeu, puis chaîne de la section 2 (atempo 1,06 environ). Durée de 15 à 20 s.
+- **Structure du texte** (modèle : « Gros radin, t'as que dix balles pour le cadeau de Noël de ta copine ? Ça tombe bien ! Coffret Mademoiselle Inessance : eau de parfum 50 ml et lait de douche, fabriqué en France. 9,79 € au lieu de 13,99 € ! Et avec les coupons, tu peux le toucher encore moins cher. Livraison gratuite. Fonce, le lien est en bas ! ») :
+  1. Accroche choc avec une insulte et une situation de vie liée au produit (« Gros radin… », « Grosse merde… »).
+  2. « Ça tombe bien ! »
+  3. Nom du produit, puis 2 ou 3 éléments concrets de la fiche (contenu, contenance, origine, point fort).
+  4. Prix : « X € au lieu de Y € » uniquement si la fiche l'affiche, sinon le prix seul.
+  5. Coupons : la phrase de la section C si l'utilisateur donne un prix, « encore moins cher » s'il n'en donne pas, rien si « pas de coupon ».
+  6. Livraison gratuite si elle est vraie, puis « Fonce, le lien est en bas ! ».
+- **Changer à chaque vidéo** : le décor (lié à l'accroche), les 3 transitions, l'accessoire de l'accroche (billet, objet du problème…), les poses et les bruitages (10 à 12).
+- Pas d'étiquette « LUI / ELLE » ; sous-titres de la section 4 ; mentions légales en petit en bas.
