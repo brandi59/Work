@@ -16,3 +16,9 @@ Assemblage :
 Aperçu : `node render.js 1 t1,t2`. Rendu : `node render.js 1 && python3 mix.py 1 <nom>`.
 
 Mix final réglé à environ −14 LUFS (ici `volume=-1.2dB`).
+
+## Mise à jour du 21/12 (modèle brosse Landot)
+- Jambes articulées (`legs()` dans `anim_body.js`) : marche, accroupi, ombre au sol ; personnage en pied (`SC=0.74`, `LIFT=150`).
+- Caméra par plans clés (`CAMK`) : changement d'axe toutes les 1 à 2 s.
+- Pas de sauts : `HOPS` reste vide.
+- Coiffure lisse (`hairS`) révélée sous la brosse, exemple d'image fidèle à la parole.

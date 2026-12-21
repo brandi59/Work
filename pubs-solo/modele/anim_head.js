@@ -40,7 +40,7 @@ function mouthD(sm,op,ro){const w=46+sm*10-ro*20,cy=650,cyc=cy-sm*12+ro*4;const 
 const dirR=th=>{const r=th*Math.PI/180;return [-Math.sin(r),Math.cos(r)];};
 function poseAt(L,t){let i=0;while(i+1<L.length&&t>=L[i+1].t)i++;const cur=L[i],prev=L[Math.max(0,i-1)];
  const pl=i===0?1:P(t,cur.t-0.1,cur.t+0.3);const p=back2(pl),pe=eio(pl);
- const o={};['dx','dy','tilt','lx'].forEach(k=>o[k]=lerp(prev[k]||0,cur[k]||0,pe));
+ const o={};['dx','dy','tilt','lx','sp','cr','tn'].forEach(k=>o[k]=lerp(prev[k]||0,cur[k]||0,pe));
  o.r=cur.r.map((v,j)=>j<3?lerp(prev.r[j],v,p):(pl>.5?v:prev.r[j]));o.l=cur.l.map((v,j)=>j<3?lerp(prev.l[j],v,p):(pl>.5?v:prev.l[j]));
  o.ex=cur.ex;o.exP=prev.ex;o.exp=pe;return o;}
 function drawChar(x,t,L,talk,sc){
