@@ -164,6 +164,7 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 > Pour chaque produit envoyé, garder ce script et l'adapter au produit, sauf si l'utilisateur demande une pub en dialogue. Modèle et scripts : `pubs-solo/` (branche `claude/pubs-dialogue`).
 - **Image** : seulement l'homme à l'écran, il parle face caméra (bouche synchronisée) et tient puis manipule le produit ; pas de femme, pas de dialogue.
 - **Voix** : clone « Brandon » seul, s3-pro, un seul appel avec indications de jeu, puis chaîne de la section 2 (atempo 1,06 environ). Durée de 15 à 20 s.
+- **Pas de cris (demande du 23/12)** : Brandon ne crie jamais ; ton posé, complice ou moqueur, sans `[shouting]`, `[loud]` ni `[furious]`.
 - **Structure du texte** (modèle : « Gros radin, t'as que dix balles pour le cadeau de Noël de ta copine ? Ça tombe bien ! Coffret Mademoiselle Inessance : eau de parfum 50 ml et lait de douche, fabriqué en France. 9,79 € au lieu de 13,99 € ! Et avec les coupons, tu peux le toucher encore moins cher. Livraison gratuite. Fonce, le lien est en bas ! ») :
   1. Accroche choc qui commence toujours par « Gros radin, … » (demande du 21/12), suivie d'une situation de vie liée au produit.
   2. « Ça tombe bien ! »
@@ -194,7 +195,8 @@ Ne pas demander d'ID de projet : tout se fait à partir du lien TikTok.
 ## Dialogue
 - Embrouille de couple entre nos deux personnages (lui / elle), inventée par Claude selon le produit.
 - Accroche choc dès la 1re seconde (gros mot autorisé), répliques très courtes du tac au tac.
-- Accroche type (demandée) : elle lance « Gros radin… » (demande du 21/12, à la place de « Grosse merde… »), il répond « Ohhhh ta gueule ! » avec le visage énervé (zoom sur la tête, rouge, fumée).
+- Accroche type (demandée) : elle lance « Gros radin… » (demande du 21/12, à la place de « Grosse merde… »), il répond « Ohhhh ta gueule… ».
+- **Lui ne crie jamais (demande du 23/12)** : voix calme, blasée ou sûre d'elle, même sur « Ohhhh ta gueule » ; indications de jeu du type `[annoyed, dry, calm voice, not shouting]`, jamais `[shouting]`, `[furious]` ni `[exploding]` ; pas de visage rouge ni de fumée sur lui.
 - **Insultes (demande du 20/12)** : insultes classiques et cash (grosse merde, gros porc, abruti, ta gueule…) et allusions au cul / au sexe, comme dans les pubs Nuxe, Peel Shot et Yazira. Pas d'argot « jeune » (aura, rizz, crampté, PNJ… jugé nul le 20/12). Sans propos explicite ni insulte sexiste ou raciste.
 - Le produit règle l'embrouille ; l'autre personnage pose les questions (« y a quoi dedans ? », « ça coûte combien ? »).
 - Infos uniquement tirées de la fiche (contenu, prix, coupons, livraison) ; chute finale qui rappelle le début (boucle).
